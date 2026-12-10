@@ -260,3 +260,16 @@ test('OP-02 desktop, error image fallback, dark/LTR and contained layout',async(
   await expect(page.locator('#open-picker')).toBeFocused();
   expect(errors).toEqual([]);
 });
+
+test('polish: mobile scroll affordance and distinct zero are accessible',async({page})=>{
+  const errors=await openLab(page,320);
+  await expect(page.locator('#scroll-hint')).toBeVisible();
+  await expect(page.locator('.table-wrap')).toHaveAttribute('aria-describedby','scroll-hint');
+  await expect(page.locator('[data-row-id="00072"] .quantity-zero')).toHaveText('۰');
+  await expect(page.locator('[data-row-id="00072"] .quantity-zero')).toHaveCSS('font-weight','700');
+  await page.locator('#next').click();
+  await expect(page.locator('[data-row-id="PR-00210"]')).toContainText('نامشخص');
+  await expect(page.locator('[data-row-id="PR-00210"] .quantity-zero')).toHaveCount(0);
+  await noRootOverflow(page);
+  expect(errors).toEqual([]);
+});
