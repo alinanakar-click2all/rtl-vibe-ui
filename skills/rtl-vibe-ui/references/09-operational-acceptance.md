@@ -171,3 +171,17 @@ Record the environment, browser version, viewport, motion mode, font source, loc
 | OP-07-A | Fictional scopes A/B, deferred responses, Chromium 400px | Only B visible after late A | Not yet executed | Browser | NOT RUN | Host API scope isolation unverified |
 
 Use **NOT RUN** until evidence exists. A list of test files, a code sample, or a previous unrelated green CI run does not convert an unexecuted case to PASS.
+
+## Executable companion lab (selected scenarios only)
+
+The standalone [operational lab](../examples/operational-lab.html) demonstrates selected cases from OP-01, OP-02, OP-03 and OP-07 using fictional records, in-memory drafts and deterministic delayed mock responses. To run it in a browser, serve the repository root through a local static HTTP server (ES modules should not be opened through a file:// URL).
+
+The repository Playwright suite loads these same files using a strictly allowlisted intercepted test origin; it needs no live API, external font or ERP network. From the repository root, after installing browser-check dependencies:
+
+~~~bash
+npm --prefix browser-check test -- operational-lab.spec.mjs
+~~~
+
+The lab covers hidden-tab validation, picker cancellation and focus, normalized code search, scope-isolated drafts, delayed response rejection, stable row actions, pagination/sorting, loading/error/empty states, and a contained mobile table with stable image slots. Desktop and mobile evidence is written to ignored browser-check/artifacts/.
+
+It does not implement a calendar picker, persistent offline queue, real authorization, real uploads, reports/export, or a full operational product. OP-01 through OP-07 remain scenario specifications; the selected assertions are not evidence that every step or environment in those scenarios passed. Consult the CI run for the actual execution outcome.
