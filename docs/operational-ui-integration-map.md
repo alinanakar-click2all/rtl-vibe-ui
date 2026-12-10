@@ -82,3 +82,15 @@ The independent operational lab now provides a multi-tab draft, a modal picker, 
 | Multi-tab draft / picker | Hidden-tab error focus, Escape and cancel without mock writes, notes and selection, paging, closed-instance rejection | Calendar picker, server validation and persistence |
 | Scope and request lifetime | Separate in-memory drafts, old scope/page/query rejection, obsolete row action rejected | Live authorization, durable offline state and server concurrency |
 | Responsive catalog | Mixed code/search, zero/missing, sorting, paging, refresh failure, 320/400px overflow, image dimensions and retained focus | Real image upload, touch-device/screen-reader manual verification |
+
+## Recovery companion: selected additional executable cases
+
+| Scenario | Example / assertion | Remaining host responsibilities |
+| --- | --- | --- |
+| OP-03 | Persian date-only, keyboard, leap boundary, month invalidation | Product calendar policy, full keyboard/APG and assistive-tech review |
+| OP-04 | Mock role, prerequisite and explicit confirmation/cancel | Server permission and record-version enforcement |
+| OP-05 / OP-07 | Memory-only local/queue/uncertain/accepted/complete, immutable retry, scope separation | Durable encrypted storage, actual connectivity, API idempotency |
+| Evidence | Synthetic image selection/removal, cancel and scope separation | File validation, actual upload lifetime, access policy |
+| OP-06 | Delayed period and closed-dialog response rejection, zero vs missing, error and CSV | Authorized server export, printable/PDF layout and real report job cancellation |
+
+Executable companions cover selected cases across all seven OP scenario families, not every step or environment. Unit and browser evidence must be verified against the current commit.

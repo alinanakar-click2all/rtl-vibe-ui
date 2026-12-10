@@ -210,3 +210,7 @@ Use [09 — acceptance scenarios](09-operational-acceptance.md) for seven reprod
 ## 15. Executable teaching example
 
 Use the [standalone operational lab](../examples/operational-lab.html) to examine a multi-tab form with a modal selector, a scoped fictional directory, and deterministic late-response simulation. It uses the [fixture helpers](../examples/operational-fixtures.mjs), plain HTML/CSS and ES modules, with no server API, personal data or production dependencies. Serve it over local HTTP; see [09 — acceptance scenarios](09-operational-acceptance.md) for running selected Playwright checks. Treat the example as a teaching fixture, not a component library or business implementation.
+
+## 16. Recovery and reporting teaching example
+
+The [recovery lab](../examples/recovery-lab.html) demonstrates selected calendar, uncertain-command, evidence, period-preview and guarded-decision interactions. Use its bounded [date-only adapter](../examples/persian-date-fixture.mjs) and [mock queue](../examples/recovery-fixtures.mjs) as teaching fixtures only. The supported calendar range is explicit; production calendar policy and ICU compatibility must be verified by the consuming application. The mock receiver models one specific immutable-body retry contract. See [09](09-operational-acceptance.md) for precise limitations and test commands.

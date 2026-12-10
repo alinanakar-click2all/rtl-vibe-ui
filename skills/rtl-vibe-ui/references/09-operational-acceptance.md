@@ -185,3 +185,14 @@ npm --prefix browser-check test -- operational-lab.spec.mjs
 The lab covers hidden-tab validation, picker cancellation and focus, normalized code search, scope-isolated drafts, delayed response rejection, stable row actions, pagination/sorting, loading/error/empty states, and a contained mobile table with stable image slots. Desktop and mobile evidence is written to ignored browser-check/artifacts/.
 
 It does not implement a calendar picker, persistent offline queue, real authorization, real uploads, reports/export, or a full operational product. OP-01 through OP-07 remain scenario specifications; the selected assertions are not evidence that every step or environment in those scenarios passed. Consult the CI run for the actual execution outcome.
+
+## Executable recovery companion (selected OP-03/04/05/06/07 cases)
+
+The [recovery lab](../examples/recovery-lab.html) adds a bounded Persian date-only picker (1390–1420, using Intl/ICU), an in-memory command/retry model, fictional multi-image selection, period-scoped mock report preview and downloadable fixed-fixture CSV, and a guarded review decision. Run from a static HTTP server. Its browser checks use the same local-only intercepted origin pattern:
+
+```bash
+npm --prefix browser-check test -- recovery-lab.spec.mjs
+node --test tests/recovery-ui.test.mjs
+```
+
+The date-only adapter uses UTC as an internal conversion coordinate, not as the stored business date. The time-zone day helper is separately tested with explicit instants. The simulated connection switch is not browser/OS offline mode; queue state is not durable. The fake receiver demonstrates one idempotency contract, not production deduplication. Images are generated SVG fixtures, not uploaded files. Export is a fixed synthetic CSV, not a general spreadsheet-injection-safe exporter or verified print/PDF feature. The review role and write counter are mock-only, not authorization. Actual execution results belong to the relevant CI run; manual screen reader, real API, storage and cross-browser integration remain separate gates.

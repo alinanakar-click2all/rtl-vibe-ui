@@ -51,7 +51,7 @@ jobs:
         run: node --test tests/audit-rtl.test.mjs
 
       - name: Run fictional operational UI fixture tests
-        run: node --test tests/operational-ui.test.mjs
+        run: node --test tests/operational-ui.test.mjs tests/recovery-ui.test.mjs
 
       - name: Run RTL audit
         run: node scripts/audit-rtl.mjs skills/rtl-vibe-ui/assets --check
