@@ -395,3 +395,19 @@ test('dashboard: page exposes Persian language and RTL direction', async ({ page
 - W3C WAI Forms Tutorials: https://www.w3.org/WAI/tutorials/forms/
 - MDN `<dialog>`: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 - MDN `dir`: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir
+
+## Operational focus and recovery extension (optional)
+
+For a multi-tab form, reveal the invalid panel **before** focusing its
+control; keep the associated error and a clear repair action available. A
+name/code selector needs keyboard selection, Escape, cancellation without
+writes and focus restoration to the opener. Long tables must retain their
+header/value relationships and make the last column keyboard/touch
+reachable. In a review queue, disclosure and prerequisites must be
+understandable without color alone. Fixed headers and mobile bars must not
+fully cover keyboard focus at the supported zoom.
+
+Browser mock tests can show the UI interaction contract but do not validate
+server-side permission, audit trails or screen-reader behavior in the live
+product. See [08 — §§5–7, 9 and 12](08-operational-workflows.md) and
+[09 — acceptance scenarios](09-operational-acceptance.md).
