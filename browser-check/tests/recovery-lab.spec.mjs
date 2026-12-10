@@ -182,3 +182,67 @@ for(const width of [320,1440])test("recovery fixture responsive and theme "+widt
   await screenshot(page,"dark-"+width);
   expect(errors).toEqual([]);
 });
+
+test("audit: scope-owned review cannot repeat after switching away and back",async({page})=>{
+  const errors=await open(page);
+  async function approve(){
+    await page.locator("#review-details summary").click();
+    await page.locator("#review-ready").check();
+    await page.locator("#review-confirm").click();
+    await page.locator("#apply-review").click();
+  }
+  await approve();
+  await expect(page.locator("#review-details summary")).toBeFocused();
+  await page.locator("#scope").selectOption("B");
+  await approve();
+  await page.locator("#scope").selectOption("A");
+  await page.locator("#review-details summary").click();
+  await page.locator("#review-ready").check();
+  await expect(page.locator("#review-confirm")).toBeDisabled();
+  expect(await page.evaluate(()=>window.recoveryLab.reviewWrites())).toBe(2);
+  expect(errors).toEqual([]);
+});
+test("audit: detached queue actions are inert and replacement focus is retained",async({page})=>{
+  const errors=await open(page);
+  await page.locator("#save-local").click();
+  const entry=page.locator(".command");
+  await page.evaluate(()=>{window.oldQueueButton=document.querySelector(".command button");});
+  await entry.getByRole("button",{name:"قرار دادن در صف"}).click();
+  await expect(entry.getByRole("button",{name:"ارسال فرضی"})).toBeFocused();
+  await page.evaluate(()=>window.oldQueueButton.click());
+  await expect(entry).toHaveAttribute("data-state","queued");
+  await page.evaluate(()=>{window.oldQueueButton=document.querySelector(".command button");});
+  await page.locator("#scope").selectOption("B");
+  await page.evaluate(()=>window.oldQueueButton.click());
+  await expect(entry).toHaveCount(0);
+  await page.locator("#scope").selectOption("A");
+  await page.evaluate(()=>window.oldQueueButton.click());
+  expect(await page.evaluate(()=>window.recoveryLab.counts())).toEqual({attempts:0,effects:0});
+  await entry.getByRole("button",{name:"ارسال فرضی"}).click();
+  await expect(entry.getByRole("button",{name:"اعلام تکمیل آزمایشی"})).toBeFocused();
+  await entry.getByRole("button",{name:"اعلام تکمیل آزمایشی"}).click();
+  await expect(entry).toBeFocused();
+  expect(errors).toEqual([]);
+});
+test("audit: calendar keyboard crosses year and scoped date and command drafts are isolated",async({page})=>{
+  const errors=await open(page);
+  await page.locator("#open-calendar").click();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("[data-day='1']")).toBeFocused();
+  await expect(page.locator("#apply-date")).toBeDisabled();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("[data-day='30']")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.locator("#apply-date").click();
+  await page.locator("#command-note").fill("پیش‌نویس الف");
+  await page.locator("#scope").selectOption("B");
+  await expect(page.locator("#date-value")).toHaveValue("");
+  await expect(page.locator("#command-note")).toHaveValue("درخواست نمونه");
+  await page.locator("#command-note").fill("پیش‌نویس ب");
+  await page.locator("#scope").selectOption("A");
+  await expect(page.locator("#date-value")).toHaveValue("1399/12/30");
+  await expect(page.locator("#command-note")).toHaveValue("پیش‌نویس الف");
+  expect(errors).toEqual([]);
+});
