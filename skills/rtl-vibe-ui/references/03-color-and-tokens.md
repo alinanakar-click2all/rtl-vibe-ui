@@ -362,3 +362,16 @@ Before shipping a color-token change, verify:
 - [MDN — Forced colors](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/forced-colors) — Windows High Contrast adaptations.
 
 **Implementation note:** This is reference documentation. It does not change `demo.html`, the current token asset, or the audit script. Those files require dedicated code patches, compilation, and visual tests in later stages.
+
+## Operational status extension (optional)
+
+A workflow may expose **local saved**, **queued**, **server accepted**,
+**domain completed**, **uncertain**, **stale**, **failed** and **blocked**.
+Give each state a stable textual label and appropriate semantic token;
+do not assign the same success color/copy to different business outcomes.
+Offline status and incomplete authorization are different causes.
+Preserve existing brand tokens, light/dark/system preference and readable
+foreground/focus colors. A selected accent must not be the only state cue.
+
+See [08 — §§8–9 and 12](08-operational-workflows.md);
+review [OP-04 / OP-05](09-operational-acceptance.md) in both themes.
