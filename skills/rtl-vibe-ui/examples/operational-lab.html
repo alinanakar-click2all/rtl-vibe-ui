@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTL Vibe UI — آزمایشگاه رابط عملیاتی</title>
+  <link rel="stylesheet" href="./operational-lab.css">
+</head>
+<body>
+  <header class="top">
+    <div><p class="eyebrow">RTL Vibe UI / Operational lab</p><h1>آزمایشگاه رابط عملیاتی</h1></div>
+    <div class="top-actions">
+      <label for="scope">محیط آزمایشی</label>
+      <select id="scope"><option value="A">شعبه نمونه الف</option><option value="B">شعبه نمونه ب</option></select>
+      <button id="theme" type="button" aria-pressed="false">پوسته تیره</button>
+      <button id="direction" type="button" aria-pressed="false">چیدمان LTR</button>
+    </div>
+    <p id="scope-status" role="status">محیط فعال: الف؛ داده‌های ساختگی</p>
+  </header>
+  <main>
+    <p class="notice">نمونه مستقل و آموزشی؛ هیچ اتصال به ERP، ثبت واقعی یا مجوز عملیاتی وجود ندارد.</p>
+    <section class="card" aria-labelledby="form-heading">
+      <div class="section-head"><div><p class="eyebrow">OP-03 / OP-07</p><h2 id="form-heading">پیش‌نویس چندبخشی</h2></div><span class="pill" id="draft-scope">الف</span></div>
+      <form id="draft" novalidate>
+        <div role="tablist" aria-label="بخش‌های فرم" class="tabs">
+          <button role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true" tabindex="0" type="button">اطلاعات پایه</button>
+          <button role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1" type="button">یادداشت و کالا</button>
+        </div>
+        <section id="panel-info" role="tabpanel" aria-labelledby="tab-info">
+          <label for="title">عنوان درخواست (الزامی)</label>
+          <input id="title" name="title" required aria-describedby="title-error">
+          <p id="title-error" class="error" hidden>عنوان درخواست را وارد کنید.</p>
+        </section>
+        <section id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+          <label for="notes">یادداشت</label>
+          <textarea id="notes" rows="3"></textarea>
+          <label for="selected">کالای انتخاب‌شده</label>
+          <input id="selected" readonly>
+          <button id="open-picker" type="button">انتخاب کالا</button>
+        </section>
+        <div class="actions">
+          <button class="primary" type="submit" id="submit-draft">ثبت آزمایشی</button>
+          <p role="status" id="form-status"></p>
+        </div>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="directory-heading">
+      <div class="section-head"><div><p class="eyebrow">OP-02 / OP-07</p><h2 id="directory-heading">فهرست کالا</h2></div><button id="refresh" type="button">بازخوانی</button></div>
+      <label for="search">جست‌وجو با نام یا کد</label>
+      <input id="search" type="search" placeholder="مثلاً کتاب یا PR-00109" dir="auto">
+      <p class="status" id="list-status" role="status"></p>
+      <p class="hint" id="scroll-hint">برای دیدن ستون آخر، جدول را در محدوده خودش پیمایش کنید.</p>
+      <div class="table-wrap" role="region" aria-label="فهرست کالا، قابل پیمایش" tabindex="0" aria-describedby="scroll-hint">
+        <table>
+          <caption class="sr-only">کالاهای ساختگی محیط فعال</caption>
+          <thead><tr><th scope="col">تصویر</th><th scope="col">نام کالا</th><th scope="col" id="code-header" aria-sort="none"><button id="sort-code" type="button">کد کالا</button></th><th scope="col">موجودی (عدد)</th><th scope="col">اقدام</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="actions pager"><button id="prev" type="button" disabled>قبلی</button><span id="page-label" aria-live="polite"></span><button id="next" type="button" disabled>بعدی</button></div>
+      <p id="row-status" role="status"></p>
+    </section>
+    <section class="card simulator" aria-labelledby="sim-heading">
+      <h2 id="sim-heading">کنترل شبیه‌سازی پاسخ‌ها</h2>
+      <p class="hint">برای بازسازی پاسخ خارج از ترتیب، درخواست بعدی را معوق کنید، محیط یا جست‌وجو را تغییر دهید و سپس پاسخ را آزاد کنید.</p>
+      <div class="actions"><button id="hold-list" type="button">تعویق درخواست فهرست بعدی</button><button id="hold-picker" type="button">تعویق درخواست انتخاب‌گر بعدی</button><button id="fail-list" type="button">خطای بازخوانی بعدی</button></div>
+      <p id="sim-status" role="status"></p><div id="pending" class="pending"></div>
+    </section>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="section-head"><h2 id="picker-title">انتخاب کالای آزمایشی</h2><button id="close-picker" type="button" aria-label="بستن انتخاب‌گر">بستن</button></div>
+    <label for="picker-search">نام یا کد کالا</label>
+    <input id="picker-search" type="search" autofocus dir="auto">
+    <p id="picker-status" role="status"></p>
+    <div id="picker-results" class="picker-results"></div>
+    <div class="actions"><button id="picker-prev" type="button" disabled>قبلی</button><span id="picker-page"></span><button id="picker-next" type="button" disabled>بعدی</button></div>
+    <button id="cancel-picker" type="button">انصراف</button>
+  </dialog>
+  <script type="module" src="./operational-lab.mjs"></script>
+</body>
+</html>
