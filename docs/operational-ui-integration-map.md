@@ -72,3 +72,13 @@ These are gates, not a declaration that all phases have been executed.
 - Keep the current v1.0.1 release intact; decide future version and scope separately after review and tests.
 
 **Owner review questions:** Does each added rule preserve the host data/domain contract? Is there a reproducible fixture? Is the claim backed by a matching test level? Are the design and licensing boundaries respected?
+
+## Selected executable browser coverage (review branch)
+
+The independent operational lab now provides a multi-tab draft, a modal picker, two fictional scope contexts, an asynchronous paged directory, deterministic response controls and stable simulated image slots. The new Playwright file is browser-check/tests/operational-lab.spec.mjs. Its ten cases target subsets of OP-01/02/03/07; the complete seven scenario specifications remain broader than this fixture. Actual results are recorded by CI, not inferred from source presence.
+
+| Added executable example | Selected checks | Still outside this fixture |
+| --- | --- | --- |
+| Multi-tab draft / picker | Hidden-tab error focus, Escape and cancel without mock writes, notes and selection, paging, closed-instance rejection | Calendar picker, server validation and persistence |
+| Scope and request lifetime | Separate in-memory drafts, old scope/page/query rejection, obsolete row action rejected | Live authorization, durable offline state and server concurrency |
+| Responsive catalog | Mixed code/search, zero/missing, sorting, paging, refresh failure, 320/400px overflow, image dimensions and retained focus | Real image upload, touch-device/screen-reader manual verification |
