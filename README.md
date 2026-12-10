@@ -36,6 +36,7 @@
 
 - [قراردادهای UI عملیاتی](skills/rtl-vibe-ui/references/08-operational-workflows.md)
 - [۷ سناریوی پذیرش مبتنی بر دادهٔ آزمایشی](skills/rtl-vibe-ui/references/09-operational-acceptance.md)
+- [آزمایشگاه تعاملی مستقل (راهنمای اجرای محلی)](skills/rtl-vibe-ui/references/09-operational-acceptance.md#executable-companion-lab-selected-scenarios-only)
 - [ماتریس نگاشت قابلیت‌ها و محدودیت شواهد](docs/operational-ui-integration-map.md)
 
 ## نصب
