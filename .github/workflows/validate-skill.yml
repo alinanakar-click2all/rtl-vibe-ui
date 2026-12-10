@@ -95,7 +95,7 @@ jobs:
         working-directory: browser-check
         run: npx playwright install --with-deps chromium
 
-      - name: Test official demo, analytics and mobile orders table in Chromium
+      - name: Test official demo and isolated operational UI lab in Chromium
         working-directory: browser-check
         run: npm test
 
