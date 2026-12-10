@@ -407,3 +407,15 @@ Until each remaining reference has been repaired and validated, treat its incomp
 - Tailwind CSS — Border radius utilities: https://tailwindcss.com/docs/border-radius
 
 _This document is an engineering reference, not a certification report. All snippets require integration and runtime validation in the target application._
+
+## Operational RTL extension (optional)
+
+When an interface is scoped by a fictional organization/workspace, distinguish
+**document direction** from **data ownership**. Changing scope does not change
+the meaning of stored identifiers or the canonical format of numbers. Keep
+the active scope discoverable and invalidate old-scope responses, drafts and
+selectors according to their owners. Authorization remains server-owned.
+
+For a concrete mixed-script name/code test and a late scope-response test,
+see [08 — operational workflows, §§1–2 and 7](08-operational-workflows.md)
+and [09 — OP-01 / OP-02 / OP-07](09-operational-acceptance.md).
