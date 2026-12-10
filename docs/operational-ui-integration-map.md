@@ -57,8 +57,8 @@ The integration goal is **portable interaction patterns** for fictional admin/wo
 
 1. **Foundation integration (this review branch):** retain original seven guides, add 08 operational contracts and 09 acceptance scenarios, route via SKILL.md, extend the checklist, and log changes as Unreleased. No changes to the demo UI, production API, design tokens, existing screenshots or release/tag.
 2. **Focused fixture tests:** independent mock-level proof for search digits/ID, exact decimal representation, stale request guards and command retry identity. Report precise executed unit cases; this is **not** an ERP integration test.
-3. **Future browser fixtures:** choose two or three high-value examples from OP-02, OP-03 and OP-07, preferably in a separate sandbox instead of crowding demo.html. Add deterministic Playwright focus, out-of-order-response and cancellation assertions and screenshots at documented viewports. Run with fixed font, motion, clock and time zone.
-4. **Future host acceptance:** run real framework/API permissions, offline persistence and recovery, date picker keyboard tests, and manual screen-reader/zoom verification in the consuming product. Only then make environment-specific claims.
+3. **Selected browser fixtures (implemented):** the separate operational and recovery labs cover selected cases across OP-01–07 without crowding demo.html. CI #40 passed 36 Chromium cases at d922dd7, including 18 existing demo cases, 10 operational cases and 8 recovery cases. This is mock-level evidence; full scenario coverage is not implied.
+4. **Future host acceptance:** verify real framework/API permissions, durable offline persistence and recovery, full calendar keyboard/assistive-technology behavior, and manual screen-reader/zoom verification in the consuming product. Only then make environment-specific claims.
 
 These are gates, not a declaration that all phases have been executed.
 
@@ -94,3 +94,8 @@ The independent operational lab now provides a multi-tab draft, a modal picker, 
 | OP-06 | Delayed period and closed-dialog response rejection, zero vs missing, error and CSV | Authorized server export, printable/PDF layout and real report job cancellation |
 
 Executable companions cover selected cases across all seven OP scenario families, not every step or environment. Unit and browser evidence must be verified against the current commit.
+
+
+## Final audit hardening
+
+The review branch now adds regression cases for scope-owned review decisions (including A → B → A), detached queue actions and focus after list replacement, calendar keyboard movement across month/year boundaries, and separate date and command drafts. These cases are pending evidence from the CI run for the exact updated head; earlier CI #40 does not validate these changes. The labs remain in-memory teaching examples. Manual assistive-technology testing, real host integration, durable storage, upload and print/PDF are NOT RUN.
