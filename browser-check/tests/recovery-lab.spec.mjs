@@ -246,3 +246,29 @@ test("audit: calendar keyboard crosses year and scoped date and command drafts a
   await expect(page.locator("#command-note")).toHaveValue("پیش‌نویس الف");
   expect(errors).toEqual([]);
 });
+
+test("polish: calendar at 320px and disabled contrast in both themes",async({page})=>{
+  const errors=await open(page,320);
+  const contrast=async locator=>locator.evaluate(el=>{
+    const css=getComputedStyle(el);
+    const luminance=color=>{
+      const rgb=color.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>{const s=v/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4;});
+      return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+    };
+    const a=luminance(css.color),b=luminance(css.backgroundColor);
+    return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  });
+  for(const theme of ["light","dark"]){
+    if(theme==="dark")await page.locator("#theme").click();
+    await page.locator("#open-calendar").click();
+    const dialog=page.locator("#calendar");
+    expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    const day=page.locator("[data-day='1']");
+    expect((await day.boundingBox()).height).toBeGreaterThanOrEqual(40);
+    await expect(page.locator("#apply-date")).toBeDisabled();
+    expect(await contrast(page.locator("#apply-date"))).toBeGreaterThanOrEqual(4.5);
+    await screenshot(page,"calendar-320-"+theme);
+    await page.keyboard.press("Escape");
+  }
+  expect(errors).toEqual([]);
+});
