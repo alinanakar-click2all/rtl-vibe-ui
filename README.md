@@ -30,6 +30,14 @@
 |:---:|:---:|
 | <a href="docs/images/demo-desktop.png"><img src="docs/images/demo-desktop.png" width="750" alt="اسکرین‌شات واقعی داشبورد RTL Vibe UI در دسکتاپ با کارت‌های آماری، نمودار فروش و سفارش‌ها"></a> | <a href="docs/images/demo-mobile.png"><img src="docs/images/demo-mobile.png" width="145" alt="اسکرین‌شات واقعی واکنش‌گرای داشبورد RTL Vibe UI در موبایل"></a> |
 
+## راهنمای تکمیلی برای رابط‌های عملیاتی
+
+علاوه بر قواعد پایهٔ RTL، اسکیل یک مسیر **اختیاری و مستقل از ERP** برای رابط‌های داده‌محور و چندمرحله‌ای دارد: فرم چندتب، جست‌وجو و عدد دقیق، پاسخ‌های دیررس، آفلاین، انتخاب‌گر، گزارش و بازیابی خطا. نمونه‌ها ساختگی‌اند و جای آزمون واقعی محصول یا کنترل مجوز در سرور را نمی‌گیرند.
+
+- [قراردادهای UI عملیاتی](skills/rtl-vibe-ui/references/08-operational-workflows.md)
+- [۷ سناریوی پذیرش مبتنی بر دادهٔ آزمایشی](skills/rtl-vibe-ui/references/09-operational-acceptance.md)
+- [ماتریس نگاشت قابلیت‌ها و محدودیت شواهد](docs/operational-ui-integration-map.md)
+
 ## نصب
 
 ```bash
