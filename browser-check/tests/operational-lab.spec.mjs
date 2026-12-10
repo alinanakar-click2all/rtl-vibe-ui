@@ -117,8 +117,12 @@ test('OP-07 stale picker response after close/reopen cannot replace current resu
   await hold(page,'picker');
   await page.locator('#picker-search').fill('00072');
   const id=await pendingId(page,'picker');
+  await expect(page.locator('#picker-search')).toHaveValue('00072');
   await page.keyboard.press('Escape');
+  await expect(page.locator('#picker')).toBeHidden();
+  await expect(page.locator('#open-picker')).toBeFocused();
   await page.locator('#open-picker').click();
+  await expect(page.locator('#picker')).toBeVisible();
   await page.locator('#picker-search').fill('PR-00310');
   await expect(page.locator('[data-picker-id="PR-00310"]')).toBeVisible();
   await release(page,id);

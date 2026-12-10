@@ -273,6 +273,14 @@ $("open-picker").addEventListener("click",()=>{
   $("picker-search").focus();
   loadPicker();
 });
+// A nonempty native search input may consume Escape to clear its text.
+// Handle the dialog's dismissal contract before that browser default.
+$("picker").addEventListener("keydown",event=>{
+  if (event.key!=="Escape" || event.isComposing || !pickerActive) return;
+  event.preventDefault();
+  event.stopPropagation();
+  closePicker();
+}, { capture:true });
 $("picker").addEventListener("cancel",event=>{ event.preventDefault(); closePicker(); });
 $("picker").addEventListener("close",()=>{ if (!$("picker").open && pickerActive) closePicker(); });
 $("close-picker").addEventListener("click",()=>closePicker());
