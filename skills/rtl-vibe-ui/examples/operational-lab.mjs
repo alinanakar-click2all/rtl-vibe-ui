@@ -129,6 +129,7 @@ function renderRows(rows,ticket) {
     code.dir = "ltr"; code.textContent = row.id; codeCell.append(code);
     const quantity = document.createElement("td");
     quantity.textContent = row.quantity === null ? "نامشخص" : format.format(row.quantity);
+    if(row.quantity===0){quantity.classList.add("quantity-zero");}
     const action = document.createElement("td");
     const button = makeButton("جزئیات",()=>{
       if (!fence.isCurrent(ticket) || !rowSet.some(r=>r.id===row.id && r.version===row.version)) return;
