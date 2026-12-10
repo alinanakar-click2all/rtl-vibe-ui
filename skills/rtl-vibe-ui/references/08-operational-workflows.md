@@ -206,3 +206,7 @@ Permissions, tax, posting to ledgers, banking and payment states, route planning
 For every applied pattern provide: **fixture/inputs**, expected behavior, observed behavior, environment, test level (unit/browser/integration/live), result (PASS/FAIL/NOT RUN/N/A), and remaining risks. Count source files separately from test cases and passed executions. Browser simulation is not live product acceptance.
 
 Use [09 — acceptance scenarios](09-operational-acceptance.md) for seven reproducible scenario specifications and [07 — checklist](07-checklist.md) for release review. Documentation and runnable fixtures are separate deliverables; a written scenario is not an executed test.
+
+## 15. Executable teaching example
+
+Use the [standalone operational lab](../examples/operational-lab.html) to examine a multi-tab form with a modal selector, a scoped fictional directory, and deterministic late-response simulation. It uses the [fixture helpers](../examples/operational-fixtures.mjs), plain HTML/CSS and ES modules, with no server API, personal data or production dependencies. Serve it over local HTTP; see [09 — acceptance scenarios](09-operational-acceptance.md) for running selected Playwright checks. Treat the example as a teaching fixture, not a component library or business implementation.
