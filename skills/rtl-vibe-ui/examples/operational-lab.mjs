@@ -19,12 +19,11 @@ const fence = createRequestFence("A");
 const draftByScope = new Map();
 const emptyDraft = () => ({ title: "", notes: "", selected: null });
 let draft = emptyDraft();
-let activeTab = 0;
 const tabs = [$("tab-info"), $("tab-notes")];
 let listPage = 1, pickerPage = 1, ascending = null;
 const pageSize = 2;
 let rowSet = [], pickerSet = [];
-let listTicket = null, pickerTicket = null;
+let listTicket = null;
 let pickerOpener = null;
 let pickerSession = 0;
 let pickerActive = false;
@@ -172,7 +171,6 @@ async function loadList() {
   }
 }
 function setTab(index,focus=false) {
-  activeTab=index;
   tabs.forEach((tab,i)=>{
     tab.setAttribute("aria-selected",String(index===i));
     tab.tabIndex=index===i?0:-1;
@@ -228,7 +226,6 @@ async function loadPicker() {
   if (!pickerActive || !$("picker").open) return;
   const session=pickerSession;
   const ticket=fence.issue("picker");
-  pickerTicket=ticket;
   const all=matching(ticket.scope,$("picker-search").value);
   const page=Math.min(pickerPage,Math.max(1,Math.ceil(all.length/pageSize)));
   clearPicker();
@@ -332,8 +329,11 @@ window.operationalLab=Object.freeze({
   scope:current,
   resolveImage(id){
     if (!listTicket || !fence.isCurrent(listTicket) || !rowSet.some(r=>r.id===id)) return false;
+    const row = rowSet.find(r=>r.id===id);
+    const slot = [...$("rows").querySelectorAll(".thumb")].find(el=>el.dataset.imageId===id);
+    if (!slot) return false;
     imageStates.set(current()+":"+id,"ready");
-    renderRows(rowSet,listTicket);
+    slot.replaceWith(thumbnail(row));
     return true;
   },
 });
