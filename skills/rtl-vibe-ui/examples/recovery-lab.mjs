@@ -17,6 +17,8 @@ function dialog(id,opener,cancel){
   d.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){e.preventDefault();e.stopPropagation();cancel();}},{capture:true});
 }
 let savedDate=null,selected=null,year=1399,month=12,dayFocus=1;
+const datesByScope=new Map(),notesByScope=new Map();
+let previousScope=scope();
 function renderCalendar(){
   const length=monthLength(year,month);
   $("month-label").textContent=months[month-1]+" "+fmt.format(year).replace(/٬/g,"");
@@ -42,7 +44,18 @@ function renderCalendar(){
         else if(e.key==="Home")next=1;
         else if(e.key==="End")next=length;
         else return;
-        e.preventDefault();next=Math.max(1,Math.min(length,next));dayFocus=next;
+        e.preventDefault();
+        if(next<1||next>length){
+          const delta=next<1?-1:1;
+          if((delta<0&&year===1390&&month===1)||(delta>0&&year===1420&&month===12))return;
+          const target=shiftMonth(year,month,delta);
+          const targetLength=monthLength(target.year,target.month);
+          const targetDay=delta<0?targetLength+next:next-length;
+          year=target.year;month=target.month;selected=null;dayFocus=targetDay;
+          $("calendar-status").textContent="ماه تغییر کرد؛ روز را دوباره انتخاب کنید.";
+          renderCalendar();$("days").querySelector('[data-day="'+dayFocus+'"]').focus();return;
+        }
+        dayFocus=next;
         for(const x of tbody.querySelectorAll("button"))x.tabIndex=Number(x.dataset.day)===next?0:-1;
         tbody.querySelector('[data-day="'+next+'"]').focus();
       });
@@ -79,26 +92,32 @@ $("cancel-calendar").addEventListener("click",cancelDate);
 dialog("calendar","open-calendar",cancelDate);
 
 const receiver=createMockReceiver(),queue=createMockQueue(receiver);
-let online=true;
+let online=true,queueGeneration=0;
 const stateNames={"saved-local":"ذخیره در حافظه","queued":"در صف","uncertain":"نتیجه نامطمئن","accepted":"پذیرفته‌شده توسط دریافت‌کننده فرضی","domain-complete":"تکمیل آزمایشی","failed":"ناموفق"};
 function renderQueue(){
-  const parent=$("commands");parent.replaceChildren();
-  for(const e of queue.list(scope())){
-    const item=document.createElement("div");item.className="command";item.dataset.commandId=e.id;item.dataset.state=e.state;
+  const parent=$("commands"),generation=++queueGeneration,owner=scope();
+  const focused=document.activeElement?.closest("[data-command-id]");
+  const focusId=focused&&parent.contains(focused)?focused.dataset.commandId:null;
+  parent.replaceChildren();
+  for(const e of queue.list(owner)){
+    const item=document.createElement("div");item.className="command";item.dataset.commandId=e.id;item.dataset.state=e.state;item.tabIndex=-1;
+    const valid=()=>generation===queueGeneration&&owner===scope()&&item.isConnected;
     const title=document.createElement("p");title.textContent=JSON.parse(e.bodyJson).note;
     const status=document.createElement("p");status.textContent=stateNames[e.state];
     item.append(title,status);
-    if(e.state==="saved-local")item.append(button("قرار دادن در صف",()=>{queue.enqueue(e.id,scope());renderQueue();}));
+    if(e.state==="saved-local")item.append(button("قرار دادن در صف",()=>{if(!valid())return;queue.enqueue(e.id,owner);renderQueue();}));
     if(["queued","uncertain","failed"].includes(e.state))item.append(button(e.state==="uncertain"?"تلاش مجدد":"ارسال فرضی",()=>{
+      if(!valid())return;
       const loseReply=$("lose-reply").checked;
-      const result=queue.send(e.id,scope(),{online,loseReply});
+      const result=queue.send(e.id,owner,{online,loseReply});
       if(online)$("lose-reply").checked=false;
       $("queue-status").textContent=online?stateNames[result]:"آفلاین فرضی؛ فرمان در صف باقی ماند.";
       renderQueue();
     }));
-    if(e.state==="accepted")item.append(button("اعلام تکمیل آزمایشی",()=>{queue.complete(e.id,scope());renderQueue();}));
+    if(e.state==="accepted")item.append(button("اعلام تکمیل آزمایشی",()=>{if(!valid())return;queue.complete(e.id,owner);renderQueue();}));
     parent.append(item);
   }
+  if(focusId){const replacement=[...parent.children].find(el=>el.dataset.commandId===focusId);(replacement?.querySelector("button")??replacement??$("scope")).focus();}
   const counts=receiver.counts();$("counts").textContent="کل دریافت‌های فرضی: "+fmt.format(counts.attempts)+" | اثر یکتا: "+fmt.format(counts.effects);
 }
 $("save-local").addEventListener("click",()=>{if(!$("command-note").value.trim())return;queue.add(scope(),{note:$("command-note").value});renderQueue();});
@@ -209,25 +228,34 @@ $("export-report").addEventListener("click",()=>{
   $("report-status").textContent="خروجی آزمایشی درخواست شد.";
 });
 
-let reviewWrites=0,reviewDone=false,reviewOwner=null;
-function canReview(){return $("review-role").value==="reviewer"&&$("review-details").open&&$("review-ready").checked&&!reviewDone;}
+let reviewWrites=0,reviewOwner=null;
+const reviewedScopes=new Set();
+const reviewDone=()=>reviewedScopes.has(scope());
+function canReview(){return $("review-role").value==="reviewer"&&$("review-details").open&&$("review-ready").checked&&!reviewDone();}
 function renderReview(){
   $("review-confirm").disabled=!canReview();
-  $("review-reason").textContent=reviewDone?"تصمیم آزمایشی ثبت شده است.":$("review-role").value!=="reviewer"?"نقش فرضی مجاز نیست.":!$("review-details").open?"ابتدا جزئیات را باز کنید.":!$("review-ready").checked?"پیش‌نیاز بررسی مدرک تکمیل نشده است.":"آماده تأیید صریح.";
+  $("review-reason").textContent=reviewDone()?"تصمیم آزمایشی ثبت شده است.":$("review-role").value!=="reviewer"?"نقش فرضی مجاز نیست.":!$("review-details").open?"ابتدا جزئیات را باز کنید.":!$("review-ready").checked?"پیش‌نیاز بررسی مدرک تکمیل نشده است.":"آماده تأیید صریح.";
 }
 for(const [id,event] of [["review-role","change"],["review-details","toggle"],["review-ready","change"]])$(id).addEventListener(event,renderReview);
 function cancelReview(){reviewOwner=null;close("review-dialog","review-confirm");}
 $("review-confirm").addEventListener("click",()=>{if(canReview()){reviewOwner=scope();$("review-dialog").showModal();}});
 $("cancel-review").addEventListener("click",cancelReview);
 dialog("review-dialog","review-confirm",cancelReview);
-$("apply-review").addEventListener("click",()=>{if(canReview()&&reviewOwner===scope()){reviewWrites++;reviewDone=true;cancelReview();renderReview();$("review-status").textContent="تأیید فرضی انجام شد.";}else cancelReview();});
+$("apply-review").addEventListener("click",()=>{if(canReview()&&reviewOwner===scope()){reviewWrites++;reviewedScopes.add(scope());cancelReview();renderReview();$("review-details").querySelector("summary").focus();$("review-status").textContent="تأیید فرضی انجام شد.";}else cancelReview();});
 $("scope").addEventListener("change",()=>{
+  if(previousScope===scope())return;
+  datesByScope.set(previousScope,savedDate);notesByScope.set(previousScope,$("command-note").value);
+  if($("calendar").open)cancelDate();
+  savedDate=datesByScope.get(scope())??null;
+  $("date-value").value=savedDate?[savedDate.year,savedDate.month,savedDate.day].map((n,i)=>String(n).padStart(i?2:4,"0")).join("/"):"";
+  $("date-status").textContent="";$("command-note").value=notesByScope.get(scope())??"درخواست نمونه";
+  previousScope=scope();
   if($("report-dialog").open)cancelReport();
   reportFence.switchScope(scope());clearReport("closed","");
   if($("evidence-dialog").open)cancelEvidence();
   if($("review-dialog").open)cancelReview();
   $("queue-status").textContent="";$("evidence-status").textContent="";
-  reviewDone=false;$("review-ready").checked=false;$("review-details").open=false;$("review-status").textContent="";
+  $("review-ready").checked=false;$("review-details").open=false;$("review-status").textContent="";
   renderQueue();renderAttached();renderReview();
 });
 $("theme").addEventListener("click",()=>{
