@@ -33,14 +33,15 @@
   --surface-3: #EDF1F8;
   --border: #E2E8F0;
   --on-surface: #0F172A;
-  --on-surface-muted: #64748B;
+  --on-surface-muted: #59687E;
   --primary: var(--lajvard-600);
   --on-primary: #FFFFFF;
   --primary-soft: rgba(28, 57, 187, 0.08);
   --accent: var(--firouzeh-500);
+  --on-surface-accent: #17736D;
   --danger: var(--anar-600);
   --danger-soft: rgba(198, 40, 40, 0.10);
-  --success: #4D7A3A;
+  --success: #497636;
   --success-soft: rgba(139, 177, 116, 0.16);
   --warn: #B45309;
   --warn-soft: rgba(245, 158, 11, 0.14);
@@ -65,6 +66,7 @@
   --border: #223049;
   --on-surface: #E6EDF7;
   --on-surface-muted: #93A2BD;
+  --on-surface-accent: var(--accent);
   --primary: var(--lajvard-400);
   --primary-soft: rgba(79, 104, 229, 0.14);
   --success: #9DCB87;
@@ -355,7 +357,7 @@ td code { direction: ltr; unicode-bidi: embed; font-family: var(--font-mono); fo
 
 /* ---------- نکته (Notice) ---------- */
 .notice { border-inline-start: 4px solid var(--accent); font-size: 13px; line-height: 1.75; }
-.notice strong { color: var(--accent); }
+.notice strong { color: var(--on-surface-accent); }
 .notice code { background: var(--surface-3); padding: 1px 6px; border-radius: 6px; font-family: var(--font-mono); font-size: 12px; direction: ltr; unicode-bidi: embed; }
 .notice ul { margin: 10px 0 0; padding-inline-start: 20px; }
 </style>
@@ -637,9 +639,9 @@ td code { direction: ltr; unicode-bidi: embed; font-family: var(--font-mono); fo
     </button>
   </header>
   <div class="drawer-body">
-    <p style="font-size: 13px; font-weight: 600;">وضعیت سفارش</p>
+    <p style="font-size: 13px; font-weight: 600;"><label for="order-status-filter">وضعیت سفارش</label></p>
     <div class="field" style="margin-block-end: 14px;">
-      <select>
+      <select id="order-status-filter">
         <option>همه</option>
         <option>ارسال شده</option>
         <option>در حال پردازش</option>

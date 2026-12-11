@@ -82,6 +82,7 @@ test('filter drawer starts inert, traps focus, and becomes inert after closing',
   await expect(page.locator('#drawer')).toHaveAttribute('inert', '');
   await page.locator('#open-drawer').click();
   await expect(page.locator('#drawer')).toHaveClass(/open/);
+  await expect(page.getByRole('combobox', { name: 'وضعیت سفارش' })).toBeVisible();
   await expect(page.locator('#drawer')).not.toHaveAttribute('inert', '');
   expect(await focusInside(page, '#drawer')).toBe(true);
   for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab']) {
@@ -148,4 +149,36 @@ test('phone input is associated with a descriptive hint', async ({ page }) => {
   await openDemo(page);
   await expect(page.locator('#phone-hint')).toHaveCount(1);
   await expect(page.locator('#f-phone')).toHaveAttribute('aria-describedby', /phone-hint/);
+});
+
+test('small dashboard text has AA contrast on its rendered surfaces', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openDemo(page);
+
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await page.locator('#theme-toggle-top').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+
+    for (const selector of ['.user-role', '.trend.up', '.notice strong']) {
+      const ratio = await page.locator(selector).first().evaluate(element => {
+        const channels = color => color.match(/[\d.]+/g).map(Number);
+        const luminance = rgb => rgb.map(value => {
+          const s = value / 255;
+          return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+        const layers = [];
+        for (let node = element; node; node = node.parentElement) {
+          const layer = channels(getComputedStyle(node).backgroundColor);
+          layers.push(layer);
+          if ((layer[3] ?? 1) === 1) break;
+        }
+        const background = layers.reverse().reduce((under, [r, g, b, alpha = 1]) =>
+          [r, g, b].map((value, index) => value * alpha + under[index] * (1 - alpha)),
+        [255, 255, 255]);
+        const values = [luminance(channels(getComputedStyle(element).color)), luminance(background)];
+        return (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05);
+      });
+      expect(ratio, `${theme} ${selector}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
 });

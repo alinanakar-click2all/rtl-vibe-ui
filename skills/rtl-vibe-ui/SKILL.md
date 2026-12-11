@@ -7,10 +7,6 @@ description: >-
   component libraries, accessibility, design tokens, and RTL code review.
   Apply direction-aware patterns without overwriting an existing brand identity.
 license: MIT
-compatibility: >-
-  Framework-agnostic HTML/CSS guidance; use Tailwind utility examples only in
-  projects with the corresponding Tailwind version. The optional repository-level
-  audit script needs Node.js 22.2+; its CI check provides limited static diagnostics.
 metadata:
   author: "علی نعناکار"
   version: "1.0.1"
@@ -23,6 +19,10 @@ Build interfaces that are structurally correct for Persian and Arabic, rather
 than visually reversing an LTR layout at the end. Respect the user's framework,
 brand, requirements, and target languages. This skill provides an engineering
 workflow; it does **not** by itself certify WCAG conformance or production readiness.
+
+Use the HTML and CSS guidance with any framework. Match Tailwind utility
+examples to the installed Tailwind version. The optional repository auditor
+requires Node.js 22.2+ and provides limited static diagnostics.
 
 ## 1. Activation and scope
 
