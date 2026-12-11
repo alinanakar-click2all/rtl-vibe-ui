@@ -427,3 +427,16 @@ Before reporting that a motion task is complete:
 - [W3C — Understanding Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)
 
 For structural and interaction behavior, see `01-foundations.md` and `04-components.md`; for color and surface tokens, see `03-color-and-tokens.md`; for accessibility policy, see `06-accessibility.md`.
+
+## Operational stability extension (optional)
+
+Motion must not conceal a state change. Reserve stable dimensions for
+loading/missing/error images, keep focus visible under sticky headers/bottom
+navigation, and reject animations that swap controls beneath the pointer
+during an in-flight action. A closed/reopened dialog or an old request may not
+revive its previous visual state. Prefer short, functional changes and test
+reduced motion with the same fixtures.
+
+A 48 × 48 CSS px touch target is a **configurable product preference**,
+not a new universal WCAG AA requirement. See
+[08 — §§7, 10 and 12](08-operational-workflows.md).

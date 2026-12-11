@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTL Vibe UI — آزمایشگاه بازیابی و گزارش</title>
+<link rel="stylesheet" href="./operational-lab.css">
+<link rel="stylesheet" href="./recovery-lab.css"></head>
+<body class="recovery-lab">
+<header class="top">
+<div><p class="eyebrow">RTL Vibe UI / Recovery lab</p><h1>آزمایشگاه تاریخ، بازیابی و گزارش</h1></div>
+<div class="top-actions"><label for="scope">محیط آزمایشی</label><select id="scope"><option value="A">شعبه الف</option><option value="B">شعبه ب</option></select><button id="theme" type="button" aria-pressed="false">پوسته تیره</button></div>
+</header>
+<main>
+<p class="notice">داده‌های ساختگی؛ حافظه موقت، بدون ارسال فایل، API واقعی یا ثبت مالی. بازخوانی صفحه پیش‌نویس‌های آزمایشی را پاک می‌کند.</p>
+<section class="card" aria-labelledby="date-heading">
+<p class="eyebrow">OP-03 / OP-06</p><h2 id="date-heading">تاریخ شمسی</h2>
+<p class="hint">انتخاب تاریخ مستقل از لحظه زمانی؛ محدوده آموزشی ۱۳۹۰ تا ۱۴۲۰.</p>
+<label for="date-value">تاریخ انتخاب‌شده</label><input id="date-value" readonly dir="ltr">
+<div class="actions"><button id="open-calendar">انتخاب تاریخ</button><button id="clear-date">پاک کردن</button></div>
+<p role="status" id="date-status"></p>
+</section>
+<section class="card" aria-labelledby="queue-heading">
+<p class="eyebrow">OP-05 / OP-07</p><h2 id="queue-heading">بازیابی فرمان آزمایشی</h2>
+<label for="command-note">شرح فرمان</label><input id="command-note" value="درخواست نمونه">
+<div class="actions"><button id="save-local">ذخیره در حافظه</button><button id="network" aria-pressed="false">قطع اتصال فرضی</button><label class="inline"><input id="lose-reply" type="checkbox"> پاسخ ارسال بعدی نامطمئن باشد</label></div>
+<p id="network-status" role="status">اتصال فرضی برقرار است.</p>
+<div id="commands" class="command-list"></div><p id="queue-status" role="status"></p><p id="counts" class="hint"></p>
+</section>
+<section class="card" aria-labelledby="evidence-heading">
+<p class="eyebrow">OP-02 / OP-07</p><h2 id="evidence-heading">مدرک تصویری آزمایشی</h2>
+<p class="hint">فقط تصاویر ساختگی داخلی؛ پیش‌نمایش، حذف و تأیید محلی، بدون آپلود.</p>
+<button id="open-evidence">انتخاب مدرک</button><p id="evidence-status" role="status"></p><div id="attached" class="thumb-list"></div>
+</section>
+<section class="card" aria-labelledby="report-heading">
+<p class="eyebrow">OP-06</p><h2 id="report-heading">گزارش دوره‌ای</h2>
+<label for="period">دوره</label><select id="period"><option value="P1">دوره اول</option><option value="P2">دوره دوم</option><option value="empty">بدون رکورد</option></select>
+<div class="actions"><button id="open-report">پیش‌نمایش گزارش</button><button id="hold-report">تعویق درخواست بعدی</button><button id="fail-report">خطای درخواست بعدی</button></div>
+<p id="report-outer" role="status"></p><div id="report-pending" class="pending"></div>
+</section>
+<section class="card" aria-labelledby="review-heading">
+<p class="eyebrow">OP-04</p><h2 id="review-heading">صف بررسی آزمایشی</h2>
+<label for="review-role">نقش فرضی</label><select id="review-role"><option value="reviewer">بررسی‌کننده</option><option value="viewer">مشاهده‌کننده</option></select>
+<details id="review-details"><summary>درخواست نمونه REQ-01</summary><p>پیش‌نیاز: بررسی مدرک ساختگی.</p><label class="inline"><input id="review-ready" type="checkbox"> مدرک بررسی شد</label></details>
+<p id="review-reason" role="status"></p><button id="review-confirm" disabled>تأیید تصمیم</button><p id="review-status" role="status"></p>
+</section>
+</main>
+<dialog id="calendar" aria-labelledby="calendar-heading">
+<div class="section-head"><h2 id="calendar-heading">انتخاب تاریخ شمسی</h2><button id="close-calendar">بستن</button></div>
+<div class="actions calendar-nav"><button id="prev-month" aria-label="ماه قبل">قبل</button><strong id="month-label" aria-live="polite"></strong><button id="next-month" aria-label="ماه بعد">بعد</button></div>
+<table class="calendar-grid" aria-labelledby="month-label"><thead><tr><th scope="col">ش</th><th scope="col">ی</th><th scope="col">د</th><th scope="col">س</th><th scope="col">چ</th><th scope="col">پ</th><th scope="col">ج</th></tr></thead><tbody id="days"></tbody></table>
+<p id="calendar-status" role="status"></p><div class="actions"><button id="apply-date" class="primary" disabled>تأیید تاریخ</button><button id="cancel-calendar">انصراف</button></div>
+</dialog>
+<dialog id="evidence-dialog" aria-labelledby="evidence-title">
+<div class="section-head"><h2 id="evidence-title">انتخاب مدرک ساختگی</h2><button id="close-evidence">بستن</button></div>
+<div class="thumb-list" id="evidence-options"></div><p id="evidence-feedback" role="status"></p><div class="actions"><button id="apply-evidence" class="primary">تأیید انتخاب</button><button id="cancel-evidence">انصراف</button></div>
+</dialog>
+<dialog id="report-dialog" aria-labelledby="report-title">
+<div class="section-head"><h2 id="report-title">پیش‌نمایش گزارش ساختگی</h2><button id="close-report">بستن</button></div>
+<p id="report-context"></p><p id="report-status" role="status"></p><div id="report-result"></div>
+<div class="actions"><button id="refresh-report">بازخوانی</button><button id="export-report" disabled>خروجی CSV آزمایشی</button><button id="cancel-report">انصراف</button></div>
+</dialog>
+<dialog id="review-dialog" aria-labelledby="review-title"><h2 id="review-title">تأیید تصمیم آزمایشی</h2><p>آیا بررسی درخواست نمونه را تأیید می‌کنید؟</p><div class="actions"><button id="apply-review" class="primary">تأیید نهایی</button><button id="cancel-review">انصراف</button></div></dialog>
+<script type="module" src="./recovery-lab.mjs"></script>
+</body></html>

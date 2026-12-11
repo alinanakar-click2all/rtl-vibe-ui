@@ -311,3 +311,16 @@ Do not declare these checks passed without running the relevant checks. If the r
 - MDN — numeric variants: https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric
 - MDN — text-wrap: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap
 - W3C WCAG 2.2 — https://www.w3.org/TR/WCAG22/
+
+## Operational data extension (optional)
+
+For search, preserve the original Persian/Arabic name and create a
+**separate**, contract-governed index key when folding yeh/kaf or ZWNJ.
+For identifiers, do not cast zero-prefixed strings to numbers. For amounts,
+record exact scale, unit and raw value separately from presentation; a true
+zero must not display as if no data were supplied. Treat a date-only value
+separately from an instant; a localized calendar formatter is not a
+keyboard-operable Persian-calendar picker.
+
+See [08 — §§2–4](08-operational-workflows.md) and fictional
+[OP-02, OP-03 and OP-05](09-operational-acceptance.md).

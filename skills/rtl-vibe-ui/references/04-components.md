@@ -517,3 +517,23 @@ Test representative components with **actual** Persian and Arabic content, not o
 - W3C WAI-ARIA Authoring Practices: [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), [Modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), [Keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/).
 - MDN: [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog), [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API), [CSS logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values).
 - The current repository demo is a **visual reference**, not the authoritative implementation of every accessibility pattern in this document. Upgrade its components later in separate, reviewable patches after relevant tests are in place.
+
+## Operational components extension (optional)
+
+Complex applications benefit from additional **contracts**, not a second
+unrelated component library. Apply the existing semantic shell, table, tabs,
+dialog, drawer and toast patterns to the following cases:
+
+- Scoped role-aware header/navigation and independently labelled sync state.
+- Server-owned paging/sorting, versioned rows, stable action IDs and a
+  keyboard-accessible mobile table or fully labelled card alternative.
+- Multi-tab form validation that reveals the invalid tab and focuses its
+  field without discarding recoverable draft data.
+- Searchable name/code selector whose late results cannot apply to a newer
+  modal, query or scope; Escape cancels without a write.
+- Review queue with disclosure and explicit permission/prerequisite state,
+  plus fictional image slots, file preview and period-scoped export.
+
+Do not infer real server authorization, tax, inventory or financial posting
+from visual samples. See [08 — operational workflows](08-operational-workflows.md)
+and [09 — OP-01…OP-07](09-operational-acceptance.md).

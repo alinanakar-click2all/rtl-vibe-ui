@@ -301,7 +301,49 @@ Update this checklist whenever `SKILL.md`, the component contract, or the target
 | Visual results | Same-state before/after screenshots |
 | Remaining risks | Severity, owner, mitigation, follow-up issue |
 
-## 11. Authoritative references
+## 11. Additional operational-workflow gate (conditional)
+
+Use these checks for server-backed directories, scopes, forms, offline queues,
+evidence uploads, review/approval flows, reports and related interfaces.
+See [08 — operational contracts](08-operational-workflows.md) and
+[09 — acceptance scenarios](09-operational-acceptance.md).
+For a simple static RTL page mark them **N/A with reason** instead of forcing
+an ERP-style lifecycle on it.
+
+| Contract | Explicit review question | Best evidence |
+| --- | --- | --- |
+| Context and roles | Is the visible organization/workspace unambiguous? Does the server own authorization? | UI screenshot + integration, not CSS |
+| Language and identity | Do mixed-script IDs, parentheses and leading zeros survive paste/copy? | Fixture unit + browser |
+| Search key | Are yeh/kaf/ZWNJ transformations limited to the agreed search policy, leaving stored names intact? | Unit + browser |
+| Amounts and units | Are scale, unit and zero/missing semantics explicit? Does math avoid formatted floating-point text? | Unit + host contract |
+| Calendar | Is date-only separate from an instant? Are zone, invalid day, leap year and keyboard picker semantics tested? | Unit + browser |
+| Lists | Are paging/sorting ownership, version conflicts, long cells and accessible final-column scroll correct? | Mock browser + integration |
+| Forms and selectors | Does invalid submission reveal/focus the hidden field? Does Escape preserve draft and make zero writes? | Browser with write-call assertion |
+| Response lifetime | Can a late request from an old scope, page, modal or row change the current view? | Deferred-promise browser test |
+| Recoverability | Are locally saved, queued, server accepted, domain completed, uncertain and failed separately labelled? | Mock browser + live/integration |
+| Retry | Does an ambiguous retry retain identity and payload **only** under a verified idempotency contract? | Unit + server integration |
+| Review and approval | Does opening detail reveal prerequisites before a consequential decision? Is cancel non-writing? | Keyboard browser + integration |
+| Image and evidence | Do pending/error/missing photos reserve space? Does closing prevent stale upload/preview? | Browser + security review |
+| Report and print | Can stale previews and exports survive parameter/scope changes or dialog close? | Browser + authorized API test |
+| Layout and focus | Are fixed headers/bottom bars non-obscuring at 320px and zoom? Is 48px a product preference, not a fictional AA mandate? | Browser + manual assistive-tech |
+| Evidence provenance | Are unit, mocked browser, integration, manual and live outcomes reported distinctly? | Test report and trace |
+
+**Operational scenario record:** ID, fixture inputs, expected result,
+observed result, environment (including viewport, calendar, zone and font),
+test level, PASS/FAIL/NOT RUN/N/A, and remaining risk. Do not mark a
+source-code review or authored scenario as a browser run. If a browser test
+covers only a fictional fixture, say so.
+
+### Minimum non-destructive integration sequence
+
+1. Inspect existing component API, visual identity and product contracts.
+2. Select applicable OP-01…OP-07 tests; do **not** make every domain sample mandatory.
+3. Add the least invasive reusable rules and standalone fictional fixtures.
+4. Run existing checks unchanged, then add narrow new unit/browser tests for the actual new examples.
+5. Review screenshots and interaction; keep newly added docs/examples and CI outcome separate from proof of the originating ERP.
+6. Merge only after scope, licenses, privacy, evidence, and regression results are reviewed.
+
+## 12. Authoritative references
 
 - [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WAI: Understanding Target Size (Minimum) — 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

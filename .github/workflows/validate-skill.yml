@@ -35,7 +35,8 @@ jobs:
       - name: Verify reference files
         run: |
           for f in 01-foundations 02-typography 03-color-and-tokens \
-                   04-components 05-motion 06-accessibility 07-checklist; do
+                   04-components 05-motion 06-accessibility 07-checklist \
+                   08-operational-workflows 09-operational-acceptance; do
             test -f "skills/rtl-vibe-ui/references/$f.md" || exit 1
           done
           echo "All reference files present."
@@ -48,6 +49,9 @@ jobs:
 
       - name: Run RTL audit tests
         run: node --test tests/audit-rtl.test.mjs
+
+      - name: Run fictional operational UI fixture tests
+        run: node --test tests/operational-ui.test.mjs tests/recovery-ui.test.mjs
 
       - name: Run RTL audit
         run: node scripts/audit-rtl.mjs skills/rtl-vibe-ui/assets --check
@@ -91,9 +95,18 @@ jobs:
         working-directory: browser-check
         run: npx playwright install --with-deps chromium
 
-      - name: Test official demo, analytics and mobile orders table in Chromium
+      - name: Test official demo and isolated operational UI lab in Chromium
         working-directory: browser-check
         run: npm test
+
+      - name: Upload selected operational lab screenshots
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: operational-lab-screenshots
+          path: browser-check/artifacts/operational-lab-*.png
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload browser failure diagnostics
         if: failure()

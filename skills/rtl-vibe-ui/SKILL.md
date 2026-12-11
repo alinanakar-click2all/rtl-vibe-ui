@@ -7,13 +7,9 @@ description: >-
   component libraries, accessibility, design tokens, and RTL code review.
   Apply direction-aware patterns without overwriting an existing brand identity.
 license: MIT
-compatibility: >-
-  Framework-agnostic HTML/CSS guidance; use Tailwind utility examples only in
-  projects with the corresponding Tailwind version. The optional repository-level
-  audit script needs Node.js 22.2+; its CI check provides limited static diagnostics.
 metadata:
   author: "علی نعناکار"
-  version: "1.0.1"
+  version: "1.1.0"
   repository: "https://github.com/alinanakar-click2all/rtl-vibe-ui"
 ---
 
@@ -23,6 +19,10 @@ Build interfaces that are structurally correct for Persian and Arabic, rather
 than visually reversing an LTR layout at the end. Respect the user's framework,
 brand, requirements, and target languages. This skill provides an engineering
 workflow; it does **not** by itself certify WCAG conformance or production readiness.
+
+Use the HTML and CSS guidance with any framework. Match Tailwind utility
+examples to the installed Tailwind version. The optional repository auditor
+requires Node.js 22.2+ and provides limited static diagnostics.
 
 ## 1. Activation and scope
 
@@ -177,6 +177,18 @@ Use native semantic controls whenever possible. Review:
 Automated tools can detect some issues, but cannot establish full accessibility
 conformance. Report what was checked and what still requires manual testing.
 
+### Step 8 — For stateful operational interfaces (optional)
+
+When the request involves multi-step work, business data, server-backed lists, offline behavior, an admin workspace or a complex form, read [reference 08](references/08-operational-workflows.md) and choose applicable [reference 09 scenarios](references/09-operational-acceptance.md) **after** the core RTL guidance.
+
+1. Establish the consuming product's contracts for scope/role, calendar and operational time zone, numeral/identifier formats, monetary unit/precision, paging/versioning, offline retries and server authorization. Do not invent business logic.
+2. Keep the **display**, **canonical data**, **request/view lifetime** and **server-confirmed state** separate. Invalidate outdated responses after changing scope, query, form instance or dialog; protect row actions with stable identifiers and versions.
+3. For multi-tab forms and modal selectors, preserve draft inputs, focus the first invalid field (including a hidden tab), restore focus on cancel, and assert that cancellation makes no write request.
+4. Distinguish locally saved, queued, accepted, domain-complete, uncertain and failed states. An idempotent retry requires a real server contract; never infer completion from an optimistic UI state.
+5. Use fictional fixtures for demos. Select two or three high-value examples rather than expanding the official demo indiscriminately. Report unit/browser/integration/live tests separately and mark unexecuted scenarios **NOT RUN**.
+
+These are reusable UI contracts, **not** an ERP framework, accounting policy, security enforcement, or a claim that the originating product passed live acceptance.
+
 ## 3. Reference map — read on demand
 
 Detailed guides belong in the following paths relative to this `SKILL.md`:
@@ -190,12 +202,15 @@ Detailed guides belong in the following paths relative to this `SKILL.md`:
 | Directional transitions and reduced motion | `references/05-motion.md` |
 | Semantics and keyboard accessibility | `references/06-accessibility.md` |
 | Review and PR acceptance checklist | `references/07-checklist.md` |
+| Stateful operational workflows, stale requests, offline, selectors and reports (optional) | `references/08-operational-workflows.md` |
+| Seven fictional Given/When/Then acceptance scenarios and evidence reporting (optional) | `references/09-operational-acceptance.md` |
 
-**Repository status (2026-11-22):** The seven references above are
-available as structured Markdown engineering guides. The earlier
-warning about truncated files and copied Markdown wrappers no longer
-describes their current file structure. Their examples still require
-integration and behavioral validation in each target framework.
+**Repository status:** References 01–07 remain the core structured Markdown
+guides. References 08–09 are **optional operational extensions** drawn from
+a user-supplied source-level UI handoff; they contain transferable contracts
+and test specifications, not source-system code or verified live acceptance.
+Their examples require integration and behavioral validation in each target
+framework.
 
 The `assets/tailwind-tokens.css` file is now plain CSS source intended
 for a Tailwind CSS v4 build pipeline. The previous Markdown wrapper
