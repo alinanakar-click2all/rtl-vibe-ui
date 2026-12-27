@@ -14,8 +14,12 @@ test('build eight canonical pages with matching preview images and language part
  const base='https://alinanakar-click2all.github.io/rtl-vibe-ui/';
  const xml=await readFile(join(output,'sitemap.xml'),'utf8');
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(new Set(urls).size,11);
+ assert.equal(new Set(urls).size,13);
  assert(urls.includes(base+'audit/'));
+ for(const f of ['pro/index.html','pro/pricing.html']){
+  assert(urls.includes(base+f));
+  assert((await readFile(join(output,f),'utf8')).includes('RTL Audit'));
+ }
  assert(urls.includes(base+'extension-privacy.html'));
  assert(urls.includes(base+'extension-test.html'));
  assert((await readFile(join(output,'extension-test.html'),'utf8')).includes('href="fonts/vazirmatn.css"'));
