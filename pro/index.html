@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>RTL Audit Pro | مقایسهٔ نسخه‌ها</title>
+<link rel="stylesheet" href="fonts/vazirmatn.css"><link rel="stylesheet" href="pro.css">
+<script defer src="rules.js"></script><script defer src="visual.js"></script><script defer src="demo.js"></script><script defer src="dashboard.js"></script>
+<script defer src="projects.js"></script>
+</head><body>
+<header><div class="wrap bar"><strong dir="ltr"><img src="mark.svg" width="36" alt=""> RTL Audit <em>PRO</em></strong><a href="pricing.html">تعرفه و درخواست آزمایش ←</a></div></header>
+<main class="wrap">
+<div class="bar heading"><div><small id="source"></small><h1>مقایسهٔ دو نسخه</h1></div>
+<div class="actions"><button id="reset">نمونه</button><button id="load">باز کردن JSON</button><input id="file" type="file" accept=".json" hidden><button class="primary" id="print">چاپ / ذخیرهٔ PDF</button></div></div>
+<div role="alert" id="error"></div>
+<section id="workspace">
+<div class="bar"><strong>پروژه‌های این مرورگر</strong><button id="manage" aria-expanded="false" aria-controls="library">ذخیره و مدیریت</button></div>
+<div id="library" hidden>
+<p class="hint">فقط نام مستعار و آمار ذخیره می‌شوند. از نام واقعی یا اطلاعات محرمانه استفاده نکنید. داده‌ها با حذف دادهٔ سایت از بین می‌روند.</p>
+<label>نام مستعار پروژه<input maxlength="48" id="alias" autocomplete="off" placeholder="مثلاً فروشگاه آزمایشی"></label>
+<button id="saveProject" class="primary">ثبت نتیجه در پروژه</button>
+<div id="records"></div></div><div role="status" id="status"></div>
+</section>
+<section id="snapshot" hidden><div class="bar"><h2>بررسی یک صفحه با افزونه</h2><b id="viewport" dir="ltr"></b></div>
+<div id="scanStats"></div><div id="scanRules"></div><p class="hint">این خلاصهٔ یک بررسی است. برای مقایسهٔ سه عرض، فایل خروجی ابزار محلی را باز کنید.</p></section>
+<div class="layout"><section>
+<div class="brand"><img id="logo" hidden alt=""><div><strong id="customer"></strong><p id="project"></p></div><b dir="ltr">RTL Audit Pro</b></div>
+<div class="bar"><h2>تغییر یافته‌ها</h2><div id="widths" class="actions" aria-label="عرض نما"></div></div>
+<div id="metrics" aria-live="polite"></div>
+<h2>نتیجه بر اساس عرض صفحه</h2>
+<div class="scroll"><table><thead><tr><th>عرض</th><th>امتیاز ایستا</th><th>سرریز (px)</th><th>کنتراست نامشخص</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<h2>تغییر تصویری نمای نخست</h2>
+<div id="chart"></div>
+<p class="hint">درصد پیکسل‌های تغییرکرده در ارتفاع ۸۰۰ پیکسل. تغییر محتوا یا جابه‌جایی عناصر می‌تواند این عدد را بالا ببرد. این شاخص شدت خطا را نشان نمی‌دهد.</p>
+<div class="bar"><h2>فهرست تغییرات</h2><select aria-label="وضعیت یافته" id="filter"><option value="all">همهٔ وضعیت‌ها</option><option value="new">تازه</option><option value="same">باقی‌مانده</option><option value="fixed">رفع‌شده</option></select></div>
+<div id="findings"></div>
+<p class="hint">اعداد از نسخهٔ قبلی به جدید نمایش داده می‌شوند. تغییر مسیر عنصر می‌تواند به‌صورت حذف و ایجاد گزارش شود. امتیاز فقط برای قواعد ایستا است.</p>
+<div id="photos"></div>
+</section>
+<aside>
+<h2>هویت گزارش</h2>
+<label>نام مشتری<input id="name" maxlength="60" placeholder="نام سازمان"></label>
+<label>عنوان پروژه<input id="title" maxlength="80" placeholder="نام صفحه یا مسیر"></label>
+<label>رنگ برند<input type="color" id="color" value="#08685a"></label>
+<label>نشان مشتری (PNG یا JPEG)<input type="file" id="upload" accept="image/png,image/jpeg"></label>
+<button id="remove">حذف نشان</button>
+<p class="hint">نشان تا ۱ مگابایت. اطلاعات برند و تصاویر فقط در حافظهٔ این صفحه می‌مانند. گزارش چاپی شامل همهٔ عرض‌ها و وضعیت‌هاست.</p>
+<details><summary>چگونه سایت خودم را بررسی کنم؟</summary>
+<p>در نسخهٔ محلی پروژه با Chromium و وابستگی‌های browser-check، دو نشانی مجاز را به این ترتیب اجرا کنید.</p>
+<code dir="ltr">node browser-check/pro.mjs BEFORE_URL AFTER_URL output</code>
+<p>سپس فایل comparison.json را باز کنید. افزودن گزینهٔ <bdi>--evidence</bdi> تصویر نمای صفحه را ثبت می‌کند. فقط روی صفحات بدون دادهٔ حساس استفاده کنید.</p></details>
+</aside></div>
+</main></body></html>
