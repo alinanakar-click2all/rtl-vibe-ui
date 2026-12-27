@@ -1,0 +1,12 @@
+@font-face{font-family:Vazirmatn;src:url(/font.woff2)}*{box-sizing:border-box}[hidden]{display:none}
+body{margin:auto;width:min(94%,1100px);background:#eff5f2;color:#103d39;font:16px/1.8 Vazirmatn,sans-serif}
+header,article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+header{border-bottom:1px solid #bdd4ce;font-size:23px;font-weight:bold}
+#login{margin:8vh auto;width:min(100%,420px)}
+form,article{border:1px solid #d5e5dd;background:white;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+h1{font-size:24px}label{display:block;margin:10px 0}
+input,button,select,textarea{font:inherit;color:inherit;padding:8px 12px;border:1px solid #abc8bd;background:white;border-radius:9px;max-width:100%}
+input:not([type=checkbox]),textarea,select{width:100%}button{background:#096457;color:white;cursor:pointer}
+main{display:grid;grid-template-columns:1fr 350px;gap:24px;align-items:start}
+article{margin:10px 0;white-space:pre-line}article button{flex:none}#history{white-space:pre-line}#status{color:#8e3017}#stats{background:#073e39;color:#bff7d4;padding:16px;border-radius:10px}
+@media(max-width:780px){main{grid-template-columns:100%}#edit{grid-row:1}}

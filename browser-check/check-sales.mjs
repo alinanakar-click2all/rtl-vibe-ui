@@ -1,0 +1,51 @@
+import {chromium} from '@playwright/test';
+import {createCRM} from '../crm/server.mjs';
+import {randomBytes} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const dir=process.argv[2];
+const pass=randomBytes(28).toString('hex');
+const app=createCRM(':memory:');
+await app.initialize(pass);
+await new Promise(ok=>app.server.listen(0,'127.0.0.1',ok));
+const browser=await chromium.launch({channel:'chromium'});
+try{
+ const page=await browser.newPage({viewport:{width:1360,height:960}});
+ page.setDefaultTimeout(5000);
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(join(dir,'sales.html')).href);
+ for(const width of [320,768,1440]){
+  await page.setViewportSize({width,height:950});
+  await page.evaluate(()=>document.fonts.ready);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
+  await page.screenshot({path:join(dir,'../landing-'+width+'.png'),fullPage:true});
+ }
+ await page.click('#after');
+ assert.equal(await page.innerText('#value'),'۰ پیکسل');
+ await page.click('#before');
+ assert.equal(await page.innerText('#value'),'۸۶ پیکسل');
+ const origin='http://127.0.0.1:'+app.server.address().port;
+ page.on('response',r=>{if(r.url().startsWith(origin))console.log(r.status(),r.url())});
+ const initial=page.waitForResponse(r=>r.url()===origin+'/leads',{timeout:15000});
+ await page.goto(origin);
+ await initial;
+ await page.fill('#password',pass);
+ await page.click('#login button');
+ await page.locator('#work').waitFor();
+ await page.fill('#name','فروشگاه آزمایشی');
+ await page.fill('#next','جلسهٔ معرفی محصول');
+ await page.fill('#note','دادهٔ ساختگی برای آزمون');
+ await page.locator('#edit button:not([type])').click();
+ await page.locator('article').waitFor();
+ await page.reload();
+ await page.locator('article button').click();
+ assert.match(await page.innerText('#history'),/ساختگی/);
+ await page.screenshot({path:join(dir,'../crm.png')});
+ await page.click('#logout');
+ await page.locator('#login').waitFor();
+ assert.equal((await page.request.get(origin+'/leads')).status(),401);
+ assert.deepEqual(errors,[]);
+ console.log('Sales layout, toggle, local login, create, reload, history, logout passed.');
+}finally{await browser.close();app.server.close()}

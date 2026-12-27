@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ممیزی خرید فارسی | RTL Audit</title>
+<meta name="description" content="بازبینی سه گام از خرید فارسی در سه عرض، همراه گزارش اولویت‌دار برای تیم فنی و یک بار بازآزمایی.">
+<link rel="stylesheet" href="../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8faf5;color:#103934;font:17px/1.95 Vazirmatn,sans-serif}
+.wrap{width:min(1140px,91%);margin:auto}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #d5e1d8}a{color:#075949;text-underline-offset:5px}
+nav{gap:26px;font-size:15px}img{vertical-align:middle}button,a{cursor:pointer}:focus-visible{outline:3px solid #e57926;outline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:72px 0;align-items:center}h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,4vw,60px);line-height:1.55;letter-spacing:-1.6px;margin:12px 0 16px}
+em{color:#08765b;font-style:normal}small{font-size:14px;color:#49645b}p{color:#395a51}strong{font-weight:750}
+.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:26px 0 14px}
+.cta{display:inline-block;background:#08614d;color:white;padding:11px 22px;text-decoration:none;border-radius:10px;font-weight:700}
+.demo{background:#073e39;color:#fff;border-radius:26px;padding:32px;box-shadow:0 20px 50px #234d3919;min-width:0}
+.demo small{color:#c3e3da}.demo h2{font-size:20px}.demo button{background:transparent;color:#cff0df;border:0;border-bottom:3px solid transparent;font:inherit;padding:5px 13px}.demo [aria-pressed=true]{color:white;border-color:#96ebba}
+.paper{margin:24px 0;background:#f9fff9;border-radius:14px;padding:24px;color:#123e35}
+.paper strong{font-size:32px;line-height:1.4}.meter{height:13px;border-radius:6px;background:#dce9df;margin:22px 0;overflow:hidden}
+#fill{height:100%;background:#df8141;width:100%}.paper .line{font-size:14px}.paper span{font-size:16px}
+.facts{border-block:1px solid #cadbd1;padding:26px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.facts b{display:block;font-size:24px}.scope{padding:62px 0}.scope h2,#start h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:24px 0}.grid article{border-top:2px solid #0a765b;padding-top:18px}
+h3{margin-bottom:10px;font-size:20px}.grid p{font-size:16px}
+#start{padding:36px;background:#e2f2e7;border-radius:20px}#start p{max-width:65ch}footer{padding:32px 0;font-size:14px}
+@media(max-width:850px){.hero,.grid,.facts{grid-template-columns:1fr;gap:26px}.hero,.scope{padding:32px 0}.demo,.paper,#start{padding:20px}nav,.actions{gap:14px}.paper strong{font-size:26px}.facts b{font-size:21px}}
+</style></head>
+<body><div class="wrap"><header><a href="index.html"><img src="wordmark.svg" width="172" alt="RTL Vibe UI"></a><nav><a href="#scope">دامنهٔ ممیزی</a><a href="pro/index.html">داشبورد Pro</a><a href="#start">درخواست برآورد</a></nav></header>
+<main><section class="hero"><div><small>RTL Audit &nbsp; / &nbsp; خدمت تخصصی برای تیم‌های محصول</small>
+<h1>مسیر خرید فارسی را<br><em>پیش از انتشار</em> بسنجید</h1>
+<p>از انتخاب کالا تا ثبت سفارش، سه گام مهم را در عرض‌های مختلف بررسی می‌کنیم. برای هر مانع، تیم فنی شما تصویر، روش بازتولید و معیار پذیرش اصلاح را دریافت می‌کند.</p>
+<div class="actions"><a class="cta" href="#start">درخواست برآورد ممیزی ←</a><a href="../docs/product/1.3.0/rtl-audit-sample.pdf">دیدن گزارش نمونه PDF</a></div>
+<small>بررسی انسانی همراه آزمون خودکار · فقط با دادهٔ آزمایشی</small></div>
+<div class="demo"><div class="line"><h2>یک صفحه، دو نتیجه</h2><small>نمونهٔ تمرینی</small></div>
+<div class="paper" aria-live="polite"><div class="line">سرریز افقی<small style="color:#426757">عرض ۳۲۰ پیکسل</small></div>
+<strong id="value">۸۶ پیکسل</strong><div class="meter"><div id="fill"></div></div>
+<div class="line"><span>امتیاز ایستا</span><b id="score">۹۲ از ۱۰۰</b></div><div class="line"><span>هشدار کنتراست</span><b id="contrast">۱ مورد</b></div></div>
+<div><button id="before" aria-pressed="true">قبل از اصلاح</button><button id="after" aria-pressed="false">بعد از اصلاح</button></div>
+<small>در فرم تمرینی، حذف حداقل عرض ثابت متن، سرریز را برطرف کرد. امتیاز ایستا جدا از سنجش دیداری است.</small></div></section>
+<div class="facts"><div><b>۳ عرض نمایش</b>۳۲۰، ۷۶۸ و ۱۴۴۰ پیکسل</div><div><b>۵ روز کاری</b>از تأیید دامنه و دریافت دسترسی</div><div><b>یک بازآزمایی</b>تا ۱۴ روز پس از تحویل</div></div>
+<section class="scope" id="scope"><h2>چه چیزی را تحویل می‌گیرید؟</h2><div class="grid">
+<article><h3>۰۱ / نقشهٔ مسیر</h3><p>برای یک نقش فارسی‌زبان، سه گام را با تیم شما انتخاب می‌کنیم. نمونهٔ پیشنهادی ما انتخاب کالا، بازبینی سبد و تکمیل فرم سفارش است.</p></article>
+<article><h3>۰۲ / گزارش قابل اجرا</h3><p>گزارش PDF و فهرست قابل ویرایش یافته‌ها، به همراه اولویت، شواهد تصویری و آزمون پذیرش هر اصلاح در اختیار تیم قرار می‌گیرد.</p></article>
+<article><h3>۰۳ / مرور و بازآزمایی</h3><p>در جلسهٔ ۳۰ دقیقه‌ای یافته‌ها را مرور می‌کنیم و پس از دریافت نسخهٔ اصلاحی، نتیجهٔ بازآزمایی همان موارد را گزارش می‌دهیم.</p></article></div>
+<small>بررسی در Chrome دسکتاپ با عرض شبیه‌سازی‌شده انجام می‌شود. اصلاح کد، آزمون دستگاه واقعی، امنیت و صدور گواهی انطباق خارج از دامنه هستند.</small></section>
+<section id="start"><h2>از کدام سه گام شروع کنیم؟</h2>
+<p>نام سه گام و زمان انتشار را ایمیل کنید تا برای دامنهٔ توافق‌شده برآورد ثابت بفرستیم. رمز، اطلاعات کاربر یا فایل محرمانه نفرستید.</p>
+<div class="actions"><a class="cta" href="mailto:ali.nanakar@gmail.com?subject=RTL%20Audit%20Pilot">باز کردن پیش‌نویس ایمیل ↗</a><a href="pro/pricing.html#trial">آزمایش نرم‌افزار Pro</a></div>
+<small>ارسال نهایی در برنامهٔ ایمیل شما انجام می‌شود. نشانی تماس <bdi>ali.nanakar@gmail.com</bdi></small></section></main>
+<footer><span>RTL Vibe UI</span><a href="extension.html">افزونهٔ رایگان Chrome</a><a href="audit.html">جزئیات خدمت</a></footer></div>
+<script>
+for(const id of ['before','after'])document.getElementById(id).onclick=()=>{
+ const fixed=id==='after';
+ for(const key of ['before','after'])document.getElementById(key).setAttribute('aria-pressed',String(key===id));
+ document.getElementById('value').textContent=fixed?'۰ پیکسل':'۸۶ پیکسل';
+ document.getElementById('fill').style.width=fixed?'0':'100%';
+ document.getElementById('score').textContent=fixed?'۱۰۰ از ۱۰۰':'۹۲ از ۱۰۰';
+ document.getElementById('contrast').textContent=fixed?'۰ مورد':'۱ مورد';
+};
+</script></body></html>
