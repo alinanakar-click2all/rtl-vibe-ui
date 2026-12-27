@@ -1,5 +1,7 @@
 import {mkdir,readFile,writeFile,copyFile,cp} from 'node:fs/promises';
 import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 const dest=process.argv[2];
 if(!dest)throw new Error('Provide a new destination directory');
 const repo=new URL('../',import.meta.url);
@@ -34,16 +36,18 @@ function addMetadata(html,page,pair){
  return html.replace('</title>','</title>\n'+tags.join('\n'));
 }
 await mkdir(dest);
+execFileSync(process.execPath,[fileURLToPath(new URL('build-audit.mjs',import.meta.url)),join(dest,'audit')]);
 for(const pair of pairs)for(const page of pair){
  const content=await readFile(new URL('site/'+page,repo),'utf8');
  const html=content.replaceAll('../skills/rtl-vibe-ui/assets/fonts/','fonts/')
+  .replace('../audit/index.html','audit/index.html')
   .replace('../docs/services/rtl-audit/offer.pdf','offer.pdf')
   .replace('../docs/product/1.3.0/rtl-audit-sample.pdf','rtl-audit-sample.pdf')
   .replace('../LICENSE','LICENSE.txt');
  if(html.includes('../'))throw new Error('Reference outside site');
  await writeFile(join(dest,page),addMetadata(html,page,pair));
 }
-await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pairs.flat().map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
+await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'audit/'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await mkdir(join(dest,'share'));
 for(const kind of ['home','audit','github','square'])for(const lang of ['fa','en']){
  const name=kind+'-'+lang+'.png';

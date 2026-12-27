@@ -1,5 +1,11 @@
 # نتیجهٔ اعتبارسنجی RTL Audit 0.1.0-alpha.1
 
+## انتشار آزمایشی
+
+[استقرار 5e36832](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/runs/52078137512) شامل [ابزار فارسی](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/)، [English](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/?lang=en) و پیوند به آن از چهار صفحه است. [فراخوان ۷](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7) برای گردآوری نظر داوطلبان باز شد. نظرها و گزارش‌های جداگانه با عنوان RTL Audit alpha را هنگام شمارش برای هر فرد یک‌بار در نظر بگیرید. تعداد دعوت با مشارکت معتبر فرق دارد.
+
+## مبنای آفلاین
+
 مبنای محلی a6c750c و [ADR 0006](../decisions/0006-audit-pilot.md). پیش از تغییر ممیز خط فرمان موجود بود. به اسکیل و این ممیز دست زده نشد. بستهٔ مستقل با وزیرمتن و مجوزها ساخته شد.
 
 ```sh

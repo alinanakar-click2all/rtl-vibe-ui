@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+.call{margin-block:10px;font-weight:600}.call a{margin-inline-start:6px}
+#home{display:inline-block;margin-bottom:32px}
 :root{--ink:#112f30;--muted:#486361;--green:#006954;--line:#c8d8d1}
 body{margin:0;color:var(--ink);background:#fafaf5;font:16px/1.85 Vazirmatn,Tahoma,sans-serif}
 .wrap{width:min(1160px,92%);margin:auto}

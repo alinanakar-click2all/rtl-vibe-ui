@@ -11,6 +11,8 @@ Fixed، Security.
 
 ### Added
 
+- [RTL Audit آزمایشی](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) در مسیر مستقل با پیوند از صفحات معرفی و خدمت، پشتیبانی از زبان ورودی، نقشهٔ سایت و [فراخوان عمومی ۱۰ آزمایش‌کننده](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7). [ADR 0007](docs/decisions/0007-audit-public.md)
+
 - [RTL Audit 0.1.0-alpha.1](audit/README.md) با رابط آفلاین فارسی و انگلیسی، تحلیل HTML، ورود گزارش خط فرمان، نمونهٔ اصلاح‌شده، خروجی بدون نام و مسیر فایل، [آزمون داوطلبانه](audit/pilot.md) و [آزمون سه مرورگر](docs/product/rtl-audit-alpha.md). شاخهٔ آزمایشی مستقل از بستهٔ اسکیل است. برنامهٔ جذب و برآورد اقتصادی در اسناد داخلی جدا نگهداری می‌شوند.
 
 - معرفی سایت فارسی و انگلیسی، گالری، دعوت به آزمون پنج‌دقیقه‌ای و قالب بازخورد عمومی در GitHub.

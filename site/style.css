@@ -10,6 +10,9 @@ h1,h2,h3,p{margin:0}section,[id]{scroll-margin-top:24px}
 .sr,.skip:not(:focus){position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{display:block;padding:10px}
 header{border-bottom:1px solid var(--line)}
+.pilot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:0 16px;padding:8px 14px;background:#073e39;color:#fff;font-size:15px}
+.pilot strong{color:#bff7d4;text-decoration:underline;text-underline-offset:4px}
+.pilot:focus-visible{outline-offset:-4px;outline-color:#bff7d4}
 .bar,.brand,nav,.github,.actions,.primary,.secondary,.rail,.rail>span,.switch,.windowhead,.search,.caption,.sectionhead,.promptbar,.install,.audit,footer{display:flex;align-items:center}
 .bar{min-height:84px;gap:32px;justify-content:space-between}
 .brand{font:800 22px/1.2 Arial,sans-serif;letter-spacing:-.7px;gap:10px}

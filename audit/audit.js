@@ -15,7 +15,7 @@ const corrected=sample.replace('lang="fa"','lang="fa" dir="rtl"')
  .replace('type="email"','type="email" dir="ltr"')
  .replace('<table>','<table>\n    <tr><th scope="col">شناسه</th><th scope="col">مبلغ</th></tr>')
  .replace(' tabindex="2"','');
-let en=false,report=null,failure='',revision=0;
+let en=new URLSearchParams(location.search).get('lang')==='en',report=null,failure='',revision=0;
 const t=(fa,english)=>en?english:fa;
 const errors={
  empty:['ابتدا کد یا فایل وارد کنید.','Enter code or choose a file first.'],
@@ -67,6 +67,7 @@ function run(){
  render();
 }
 function language(){
+ id('home').href='https://alinanakar-click2all.github.io/rtl-vibe-ui/'+(en?'en.html':'');
  document.documentElement.lang=en?'en':'fa';
  document.documentElement.dir=en?'ltr':'rtl';
  document.title='RTL Audit | '+t('آزمایش محلی','Local preview');
