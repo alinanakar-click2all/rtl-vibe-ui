@@ -35,7 +35,7 @@ test('build eight canonical pages with matching preview images and language part
    if(file.startsWith('extension')){
     assert(html.includes('href="extension-privacy.html'));
     assert(html.includes('href="extension-test.html"'));
-    assert(html.includes('/releases/tag/rtl-audit-v0.3.0-beta.1'));
+    assert(html.includes('/releases/tag/rtl-audit-v0.3.1-beta.2'));
     assert(html.includes('href="audit/index.html'+(file===en?'?lang=en':'')+'"'));
     assert((await readFile(join(output,'media/extension-'+(file===en?'en':'fa')+'.png'))).length>1000);
    }else if(!file.startsWith('identity'))assert(html.includes('class="pilot" href="audit/index.html'+(file===en?'?lang=en':'')+'"'));
