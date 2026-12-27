@@ -1,8 +1,8 @@
 # RTL Vibe UI
 
-**RTL Audit 0.1.0-alpha.3** · [امتیاز و گزارش تجاری](audit/README.md) · [افزونهٔ آزمایشی Chrome](extension/README.md) · [گزارش آزمون و GitHub Actions](docs/product/audit-impact.md)
+[ابزار عمومی RTL Audit alpha.3](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) · [افزونهٔ بتا](extension/README.md) · [روش کالیبراسیون](calibration/README.md)
 
-**RTL Audit** · [آزمون عمومی alpha.1](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) · [فراخوان داوطلبان](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7) · [راهنمای گزارش محلی alpha.2](audit/README.md) · [نتیجهٔ اعتبارسنجی](docs/product/rtl-audit-alpha.md)
+[راهنمای گزارش تجاری](audit/README.md) · [فراخوان داوطلبان](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7) · [گزارش آزمون و GitHub Actions](docs/product/rtl-audit-beta.md)
 
 [![RTL Vibe UI | طراحی راست‌به‌چپ از اولین خط کد](https://alinanakar-click2all.github.io/rtl-vibe-ui/share/github-fa.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/)
 

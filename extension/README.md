@@ -1,4 +1,8 @@
-# RTL Audit for Chrome · 0.1.0-alpha.3
+# RTL Audit for Chrome · 0.2.0-beta.1
+
+در نسخهٔ بتا «نمایش محل» را زیر هر گروه بزنید. شمارهٔ روی دکمه، محل بعدی را نشان می‌دهد. هر بار یک یافته از همان گروه نمایش داده می‌شود. برای قاعده‌های مربوط به سند، قاب دور نمای صفحه است. نشان بعد از ۶ ثانیه، با دکمهٔ برداشتن نشان یا با Escape در خود صفحه پاک می‌شود. پس از دو دقیقه، پیمایش به سند دیگر یا تغییر محتوای پویا دوباره بررسی کنید. اگر عنصر پنهان یا حذف شده باشد، محل قابل مشاهده نیست.
+
+Select Locate to cycle through a group. The marker clears after six seconds, on dismissal or when Escape is received by the page. A viewport border indicates a document-level check. Scan again after navigation or when the two-minute session expires.
 
 ZIP افزونه را در پوشه‌ای تازه استخراج کنید. در chrome://extensions حالت Developer mode را فعال و با Load unpacked پوشهٔ دارای manifest.json را انتخاب کنید. در یک صفحهٔ مجاز HTTP یا HTTPS، افزونه را باز و «بررسی زبانهٔ فعلی» را انتخاب کنید. Language رابط را می‌توانید با دکمهٔ English تغییر دهید.
 

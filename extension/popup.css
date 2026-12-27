@@ -6,3 +6,12 @@ button:focus-visible{outline:3px solid #b74912;outline-offset:3px}
 #state{font-size:17px;font-weight:bold}
 ol{padding-inline-start:24px}li{padding-block:7px;border-top:1px solid #c8d8d1}small{display:block;color:#38514a}
 footer{color:#486361;font-size:13px}
+h1{display:flex;align-items:center;gap:8px;letter-spacing:-.03em}
+h1 small{color:#006954;font-size:15px}
+#state:not(:empty){border-radius:12px;padding:12px;color:#bff7d4;background:#073e39}
+ol{list-style:none;padding:0;margin:10px 0}
+li{font-weight:700;padding:12px 0}
+li small{font-weight:400;font-size:14px}
+li button,#dismiss{font-size:13px;font-weight:600;min-height:34px;padding:4px 11px;background:#e4f2e9;margin-top:8px}
+#location{font-size:14px;color:#075a50}
+#run:disabled{opacity:.7}

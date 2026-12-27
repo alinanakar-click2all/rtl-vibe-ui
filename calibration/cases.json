@@ -1,0 +1,62 @@
+[
+  {
+    "id": "C01",
+    "rule": "input-direction-review",
+    "mode": "html",
+    "source": "<html lang=\"fa\" dir=\"rtl\"><input type=\"email\">"
+  },
+  {
+    "id": "C02",
+    "rule": "css-physical-property",
+    "mode": "cli",
+    "source": ".accent { margin-left: 10px; }"
+  },
+  {
+    "id": "C03",
+    "rule": "html-missing-dir",
+    "mode": "html",
+    "source": "<html lang=\"fa\"><p>INV-27/A</p>"
+  },
+  {
+    "id": "C04",
+    "rule": "table-headers",
+    "mode": "html",
+    "source": "<html lang=\"fa\" dir=\"rtl\"><table><tr><td>مبلغ</td></tr></table>"
+  },
+  {
+    "id": "C05",
+    "rule": "positive-tabindex",
+    "mode": "html",
+    "source": "<html lang=\"fa\" dir=\"rtl\"><button tabindex=\"2\">Pay</button>"
+  },
+  {
+    "id": "C06",
+    "rule": "css-physical-value",
+    "mode": "cli",
+    "source": ".label { text-align: left; }"
+  },
+  {
+    "id": "C07",
+    "rule": "html-missing-lang",
+    "mode": "html",
+    "source": "<html dir=\"rtl\"><p>راهنما</p>"
+  },
+  {
+    "id": "C08",
+    "rule": "html-direction-review",
+    "mode": "html",
+    "source": "<html lang=\"ar\" dir=\"ltr\"><p>المبلغ</p>"
+  },
+  {
+    "id": "C09",
+    "rule": "tailwind-physical-class",
+    "mode": "cli",
+    "source": "<html lang=\"fa\" dir=\"rtl\"><span class=\"ml-4\">کالا</span>"
+  },
+  {
+    "id": "C10",
+    "rule": "bidi-override",
+    "mode": "html",
+    "source": "<html lang=\"fa\" dir=\"rtl\"><p>AB&#x202e;123</p>"
+  }
+]

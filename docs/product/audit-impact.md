@@ -1,6 +1,6 @@
 # RTL Audit 0.1.0-alpha.3
 
-[تصمیم معماری](../decisions/0008-audit-impact.md) و [فرمول](../../audit/README.md) مبنای هر سه مسیرند. نسخهٔ آنلاین آزمایش داوطلبان دست‌نخورده است. ابزار محلی، افزونه و گردش کار در این مرحله نمونه‌های توسعه‌ای‌اند.
+[تصمیم معماری](../decisions/0008-audit-impact.md) و [فرمول](../../audit/README.md) مبنای هر سه مسیرند. این گزارش مربوط به پیش از [انتشار آلفای سوم](rtl-audit-beta.md) است. ابزار محلی، افزونه و گردش کار در این مرحله نمونه‌های توسعه‌ای‌اند.
 
 ## سنجش و گزارش
 
@@ -19,7 +19,7 @@ node browser-check/check-audit-pilot.mjs browser-check/artifacts/audit-demo
 
 ## گردش کار
 
-[RTL Audit preview](../../.github/workflows/rtl-audit.yml) برای pull request با مسیرهای مرتبط و اجرای دستی تعریف شده است. برای اجرای دستی از رابط GitHub باید گردش کار روی شاخهٔ پیش‌فرض موجود باشد. تا زمانی که شاخهٔ توسعه به GitHub نرسیده، ادعای اجرای میزبانی‌شده نداریم. مجوز contents فقط خواندن است. خروجی به [خلاصهٔ اجرای GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary) اضافه می‌شود. فایل خام، مسیرها، مقادیر ورودی و جزئیات کد به خلاصه فرستاده نمی‌شوند.
+[RTL Audit preview](../../.github/workflows/rtl-audit.yml) برای pull request با مسیرهای مرتبط و اجرای دستی تعریف شده است. برای اجرای دستی از رابط GitHub باید گردش کار روی شاخهٔ پیش‌فرض موجود باشد. [نتیجهٔ اجرای بعدی روی شاخهٔ توسعه](rtl-audit-beta.md) جداگانه ثبت شده است. مجوز contents فقط خواندن است. خروجی به [خلاصهٔ اجرای GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary) اضافه می‌شود. فایل خام، مسیرها، مقادیر ورودی و جزئیات کد به خلاصه فرستاده نمی‌شوند.
 
 ```sh
 node --test tests/audit-report.test.mjs tests/rtl-audit-pilot.test.mjs tests/ci-audit.test.mjs

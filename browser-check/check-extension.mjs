@@ -19,7 +19,7 @@ try{
  const external=[];
  await ctx.route(/^https?:/,route=>{
   if(route.request().url()!=='https://rtl-fixture.invalid/'){external.push(route.request().url());return route.abort()}
-  return route.fulfill({contentType:'text/html',body:'<html lang="fa"><body><input type="email" value="private@example.invalid"><button tabindex="2">Test</button></body></html>'});
+  return route.fulfill({contentType:'text/html',body:'<html lang="fa"><body><h1>RTL Audit</h1><input type="email" value="private@example.invalid"><button tabindex="2">Test</button><div style="height:1300px"></div><input type="tel"></body></html>'});
  });
  await page.goto('https://rtl-fixture.invalid/');
  const tabs=await cdp.send('Target.getTargets',{filter:[{type:'tab'}]});
@@ -56,16 +56,37 @@ try{
   const first=await scan();
   click('lang');
   const second=await scan();
+  const locate=document.querySelector('[data-rule="input-direction-review"]');
+  const wait=async()=>{
+   for(let i=0;i<80;i++){
+    if(document.getElementById('location').textContent.includes('6 seconds'))return;
+    await new Promise(r=>setTimeout(r,50));
+   }
+   throw Error(document.getElementById('location').textContent);
+  };
+  locate.click();await wait();
+  click('dismiss');
+  for(let i=0;i<80&&!document.getElementById('dismiss').hidden;i++)await new Promise(r=>setTimeout(r,50));
+  locate.click();await wait();
   return {first,second,count:document.querySelectorAll('li').length};
  }
  const params={expression:'('+checkPopup.toString()+')()',awaitPromise:true,returnByValue:true};
  await cdp.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id:1,method:'Runtime.evaluate',params})});
  const result=await received;
- assert.match(result.first,/60/);
+ assert.match(result.first,/56/);
  assert.equal(result.count,3);
- assert.match(result.second,/Static score 60/);
+ assert.match(result.second,/Static score 56/);
+ const marker=page.locator('[data-rtl-audit-marker]');
+ await marker.waitFor();
+ assert.equal(await marker.count(),1);
+ const bounds=await marker.boundingBox(),field=await page.locator('input').last().boundingBox();
+ assert(Math.abs(bounds.y-field.y+3)<1);
+ assert(Math.abs(bounds.x-field.x+3)<1);
+ assert.equal(await marker.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+ await page.evaluate(()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})));
+ assert.equal(await marker.count(),0);
  assert.doesNotMatch(result.first+result.second,/private@/);
  assert.deepEqual(external,[]);
- assert.equal(await page.inputValue('input'),'private@example.invalid');
+ assert.equal(await page.inputValue('input[type=email]'),'private@example.invalid');
  console.log('Chrome extension verified',ctx.browser().version(),result.count);
 }finally{await ctx.close()}

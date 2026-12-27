@@ -7,6 +7,11 @@ on:
     paths:
       - 'site/**'
       - 'audit/**'
+      - 'extension/**'
+      - 'calibration/**'
+      - 'scripts/build-extension.mjs'
+      - 'scripts/calibrate.mjs'
+      - 'tests/calibrate.test.mjs'
       - 'scripts/audit-rtl.mjs'
       - 'scripts/ci-audit.mjs'
       - 'tests/audit-report.test.mjs'
@@ -27,6 +32,11 @@ jobs:
         with:
           node-version: '24'
       - name: Verify the scoring policy and report boundary
-        run: node --test tests/audit-report.test.mjs tests/rtl-audit-pilot.test.mjs tests/ci-audit.test.mjs
+        run: node --test tests/audit-report.test.mjs tests/rtl-audit-pilot.test.mjs tests/ci-audit.test.mjs tests/calibrate.test.mjs
+      - name: Build and verify the extension bundle
+        run: |
+          node scripts/build-extension.mjs "$RUNNER_TEMP/rtl-extension"
+          node --check "$RUNNER_TEMP/rtl-extension/scan.js"
+          node --check "$RUNNER_TEMP/rtl-extension/popup.js"
       - name: Summarize static RTL findings
         run: node scripts/ci-audit.mjs site audit
