@@ -88,6 +88,22 @@ for(const engine of [chromium,firefox,webkit]){
     assert.equal(await p.getAttribute('footer a:first-of-type','href'),name==='en'?'identity-en.html':'identity.html');
     assert(!/undefined/.test(await p.innerText('body')));
     assert.equal(await p.textContent('#install code'),'~/.codex/skills/rtl-vibe-ui/SKILL.md');
+    const feedback=new URL(await p.getAttribute('#feedback .secondary','href'));
+    assert.equal(feedback.origin+feedback.pathname,'https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new');
+    assert.match(feedback.searchParams.get('body'),name==='en'?/Observed/:/نتیجه/);
+    await p.fill('#query','INV-27');
+    assert.equal(await p.locator('#rows tr').count(),2);
+    const choice=p.locator('#rows button').nth(1);
+    await choice.focus();
+    await p.keyboard.press('Enter');
+    assert.match(await p.innerText('#detailTitle'),/INV-27\/B/);
+    await p.keyboard.press('Escape');
+    assert(await choice.evaluate(el=>document.activeElement===el));
+    await p.click(name==='en'?'#fa':'#en');
+    assert.equal(await p.inputValue('#query'),'INV-27');
+    assert.deepEqual(await p.locator('#rows td:first-child bdi').allTextContents(),['INV-27/A','INV-27/B']);
+    await p.fill('#query','');
+    assert.equal(await p.locator('#rows tr').count(),4);
     for(const n of [1,2,3,4]){
       await p.click('[data-scene="'+n+'"]');
       for(const size of [320,768,1440]){

@@ -1,5 +1,7 @@
 # RTL Vibe UI
 
+[سایت فارسی](https://alinanakar-click2all.github.io/rtl-vibe-ui/) · [English website](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html) · [گالری تعاملی](https://alinanakar-click2all.github.io/rtl-vibe-ui/#gallery) · [آزمون پنج‌دقیقه‌ای](https://alinanakar-click2all.github.io/rtl-vibe-ui/#feedback) · [RTL Audit](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html)
+
 **[پیش‌انتشار 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1)** · [گالری](site/index.html#gallery) · [English](site/en.html) · [RTL Audit](site/audit.html) · [هویت بصری](site/identity.html) · [گزارش ارزیابی](docs/product/1.3.0/rc.md) · [بازخورد](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new?title=%5B1.3.0-rc.1%5D%20Feedback)
 
 برای اجرای آفلاین، بستهٔ سایت را کامل استخراج و `index.html` را باز کنید. برای نسخهٔ انگلیسی از `en.html` استفاده کنید.

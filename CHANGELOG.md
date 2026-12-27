@@ -9,6 +9,12 @@ Fixed، Security.
 
 ## [Unreleased]
 
+### Added
+
+- [انتشار سایت دوزبانه](https://alinanakar-click2all.github.io/rtl-vibe-ui/) با HTTPS از شاخهٔ مستقل gh-pages و تطبیق ۴۱ فایل عمومی با بستهٔ پیش‌نمایش.
+
+- [آزمون پنج دقیقه‌ای](docs/product/1.3.0/feedback.md) در دو زبان با فرم اولیهٔ بازخورد عمومی، بررسی حفظ جست‌وجو و فوکوس و تفکیک دموی وب از اجرای اسکیل.
+
 ## [1.3.0-rc.1] - 2026-12-27
 
 ### Changed

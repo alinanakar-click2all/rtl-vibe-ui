@@ -81,6 +81,10 @@ footer{padding-block:42px;flex-wrap:wrap;gap:20px;font-size:.88rem;color:#48635e
 @media(max-width:970px){.hero{grid-template-columns:1fr;gap:38px;max-width:670px}.intro p{max-width:60ch}.bar{flex-wrap:wrap;padding:16px 0;gap:14px}nav{width:100%;order:3;justify-content:space-between}.install,.audit,.sectionhead{align-items:stretch;flex-direction:column;gap:22px}.workbench{grid-template-columns:1fr}.choices{display:flex;flex-wrap:wrap}.install{padding-block:45px}ol{margin:0}.sectionhead p,.audit p{max-width:60ch}}
 @media(max-width:560px){.bar{gap:15px}.brand{font-size:19px}.brand img{width:35px;height:35px}.github{font-size:14px}nav{font-size:13px;gap:8px;flex-wrap:wrap}.hero{padding-block:38px}.intro p{font-size:16px}h1{font-size:clamp(30px,8.75vw,45px)}.actions{gap:9px}.actions a{padding:8px 11px;font-size:14px;gap:9px}.stage{padding:14px 10px;border-radius:17px}.rail,.caption{padding-inline:6px}.window{padding:13px 10px 5px;margin-block:13px}.examples{padding:38px 0}.choices{display:grid}.choices button{padding:10px}.prompt{padding:17px}.promptbar{flex-wrap:wrap}.version{font-size:12px}footer{gap:12px}}
 @media(max-width:560px){.brand img{width:148px;height:auto}}
+.trial{padding-block:52px;border-bottom:1px solid var(--line)}
+.trial h2{margin-block:8px}
+.trial p{max-width:70ch;color:var(--muted)}
+.trial .actions{margin-block:20px 12px}
 /* Brand and comparison views */
 .tools,.locale,.controls,.segments,.shot>span{display:flex;align-items:center;gap:12px}
 .locale{gap:6px;min-height:40px;font-size:14px;font-weight:600}
