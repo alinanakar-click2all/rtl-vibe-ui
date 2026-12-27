@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 64" fill="none" role="img" aria-labelledby="name">
+<title id="name">RTL Vibe UI</title>
+<rect width="64" height="64" rx="17" fill="#075a50"/>
+<path d="M47 13H29L10 32l19 19h18L28 32Z" fill="#bff7d4"/>
+<path d="m42 23-9 9 9 9h12l-9-9 9-9Z" fill="#fffdf5"/>
+<g stroke="#112f30" stroke-width="5.6" stroke-linejoin="round">
+<path d="M83 47V17h10a8 8 0 0 1 0 16H83m9 0 10 14M106 17h23m-11.5 0v30M136 14v31h17"/>
+<path d="m163 15 10 30h2l10-30M192 24v23m10-33v33m0-14c0-11 17-11 17 0v4c0 11-17 11-17 0M243 40c-3 8-17 7-17-3v-4c0-11 17-11 17 0v2h-17"/>
+<path d="M261 15v20c0 14 20 14 20 0V15m10 0v32"/>
+</g><circle cx="192" cy="17" r="3.3" fill="#006954"/>
+</svg>

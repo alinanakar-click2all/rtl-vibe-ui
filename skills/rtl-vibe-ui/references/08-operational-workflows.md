@@ -85,6 +85,14 @@ A calendar formatting API is not a full date picker or a calendar arithmetic/val
 
 ## 5. Data directories: tables, cards, and paging
 
+Choose the comparison key before reducing columns. Keep one accessible set
+of row controls. If switching between two representations, remove the
+inactive one from navigation and preserve the focused record by stable ID.
+When details close, return to that record or a logical next target if it
+was removed. Keep sorting semantics on the active column header. If amounts
+have different units, label each value rather than implying a common unit.
+Do not silently shorten identifiers, hide signs, or round values to fit.
+
 Use a real table for relational data. Label the table and all column headers, bind actions to stable record IDs and row versions, and keep status and full values available. A mobile view may use labelled cards only if it preserves field-to-value relationships; otherwise use a named, keyboard-focusable horizontal scroller.
 
 - Keep sorting, filtering, search, pagination, and counts consistent with **server** or **client** ownership; never imply all records were sorted if only one remote page was.

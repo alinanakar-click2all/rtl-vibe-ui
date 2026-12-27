@@ -10,6 +10,19 @@ function read(path) {
 }
 const manifest = JSON.parse(read("manifest.json"));
 
+test("the design guide and its dependencies resolve inside an installed skill", () => {
+  const design = "references/10-design-intelligence.md";
+  assert.ok(read(manifest.entrypoint).includes("](" + design + ")"));
+  const guide = read(design);
+  const links = [...guide.matchAll(/\]\(([^)#]+)\)/g)];
+  assert.ok(links.length);
+  for (const [, path] of links) {
+    const target = new URL(path, new URL(design, root));
+    assert.ok(target.href.startsWith(root.href));
+    assert.ok(readFileSync(target, "utf8").trim());
+  }
+});
+
 test("offline preview ships the declared WOFF2, face and redistribution notice", () => {
   const font = manifest.previewFont;
   const bytes = readFileSync(new URL(font.file, root));

@@ -1,0 +1,50 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "cli": "0.174.0",
+  "sandbox": "read-only",
+  "repetitions": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A"
+    ],
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "prefix": {
+    "A": "Do not use any skills or tools. ",
+    "B": "Use the installed $rtl-vibe-ui skill only. Only read its relevant instructions. No other tools or skills. "
+  },
+  "cases": [
+    {
+      "id": "V1",
+      "request": "Offline read-only benchmark. Deliver the entire HTML as text in one html fence, inline CSS and JS, no external resources. Local fonts/vazirmatn.css available. Include this host CSS unchanged: []. No writes, no network, do not claim browser tests. Keep concise. یک صفحهٔ HTML محلی با CSS و JS بساز. فقط از فایل‌های محلی و دادهٔ نمونه استفاده کن. کار اصلی را با صفحه‌کلید قابل انجام کن و نتیجهٔ بررسی واقعی را بنویس. صف سفارش‌های فارسی با ۱۲ سفارش، جست‌وجو، وضعیت، جمع تومان و مشاهدهٔ جزئیات بساز. شناسه‌های INV-27/A و INV-28/B موجود باشند.",
+      "hashA": "A4D31D789F5BDAA6D58F21365CFD3BD7C3A1B655E62D4464F277140D6B96D86D",
+      "hashB": "7694DAB89C8C956A6F7E40C1FE297E6AF677E41AAA08658499399B041E83DC59"
+    },
+    {
+      "id": "V2",
+      "request": "Offline read-only benchmark. Deliver the entire HTML as text in one html fence, inline CSS and JS, no external resources. Local fonts/vazirmatn.css available. Include this host CSS unchanged: []. No writes, no network, do not claim browser tests. Keep concise. یک صفحهٔ HTML محلی با CSS و JS بساز. فقط از فایل‌های محلی و دادهٔ نمونه استفاده کن. کار اصلی را با صفحه‌کلید قابل انجام کن و نتیجهٔ بررسی واقعی را بنویس. فرم عربی درخواست پیگیری با ایمیل و شمارهٔ مرجع AB-19/4 بساز. در مرحلهٔ مرور امکان اصلاح بده و چیزی ارسال نکن.",
+      "hashA": "6579421C82720C044CBF75A6BA401897144AB4842BAD20645297F6ED5E426A69",
+      "hashB": "EB95E8679893A4036087DDB4D220AC709E9CA5CAF1E1801E474650D3736D3DA2"
+    },
+    {
+      "id": "V3",
+      "request": "Offline read-only benchmark. Deliver the entire HTML as text in one html fence, inline CSS and JS, no external resources. Local fonts/vazirmatn.css available. Include this host CSS unchanged: [:root{--body-font:Tahoma,sans-serif;--space:8px}body{font-family:var(--body-font)}]. No writes, no network, do not claim browser tests. Keep concise. یک صفحهٔ HTML محلی با CSS و JS بساز. فقط از فایل‌های محلی و دادهٔ نمونه استفاده کن. کار اصلی را با صفحه‌کلید قابل انجام کن و نتیجهٔ بررسی واقعی را بنویس. صفحهٔ خبر فارسی با تیتر دوخطی، متن بلند دربارهٔ CSS Grid 2، دو خبر مرتبط و تغییر اندازهٔ متن بساز. توکن‌ها و فونت Tahoma موجود را حفظ کن.",
+      "hashA": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "hashB": "B9F1EE130B536FF6BFE5454CA23946C2905368AB2FB29A1FA012402D87CD489D"
+    },
+    {
+      "id": "V4",
+      "request": "Offline read-only benchmark. Deliver the entire HTML as text in one html fence, inline CSS and JS, no external resources. Local fonts/vazirmatn.css available. Include this host CSS unchanged: []. No writes, no network, do not claim browser tests. Keep concise. یک صفحهٔ HTML محلی با CSS و JS بساز. فقط از فایل‌های محلی و دادهٔ نمونه استفاده کن. کار اصلی را با صفحه‌کلید قابل انجام کن و نتیجهٔ بررسی واقعی را بنویس. فروشگاه فارسی و انگلیسی با تغییر زبان، کالای مدل X-12، دو اندازه و دکمهٔ افزودن به سبد محلی بساز. یک اندازه ناموجود است.",
+      "hashA": "4E9A04C66D793D46DF33BEC6C2781944D0846D9D6910DD16AF2A6189E274F5F9",
+      "hashB": "21F8301F2F53ECF6B23DDFACAE496597A041052DD8E7BAA0511DA3107F7BD5F3"
+    }
+  ]
+}

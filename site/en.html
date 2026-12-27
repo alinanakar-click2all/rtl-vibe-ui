@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTL Vibe UI | Right-to-left design for Codex</title>
+<meta name="description" content="Design and review Persian, Arabic and bilingual interfaces in Codex. Try the demo, compare layouts and explore RTL Audit.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" dir="ltr" href="en.html"><img alt="RTL Vibe UI" src="wordmark.svg" width="186" height="40"></a>
+<nav aria-label="Main"><a href="#demo">Demo</a><a href="#gallery">Gallery</a><a href="#examples">Prompts</a><a href="#install">Install</a><a href="audit-en.html">RTL Audit</a></nav>
+<div class="tools"><a class="locale" href="index.html" lang="fa" hreflang="fa"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>فارسی</a>
+<a href="https://github.com/alinanakar-click2all/rtl-vibe-ui" class="github" dir="ltr">GitHub <span aria-hidden="true">↗</span></a></div>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="heading">
+<div class="intro">
+<div class="eyebrow"><span class="dot"></span> Open-source skill for Codex</div>
+<h1 id="heading">Right to left,<br><em>from the first line.</em></h1>
+<p>Build Persian, Arabic and bilingual interfaces in Codex. Keep order IDs readable, compare amounts on small screens and guide keyboard users back to the right row.</p>
+<div class="actions"><a class="primary" href="#install">Install skill <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#gallery" class="secondary">Compare layouts</a></div>
+<div class="version"><bdi>v1.2.0</bdi> stable <span>·</span> <bdi>MIT</bdi> <span>·</span> <a href="https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1"><bdi>v1.3.0-rc.1</bdi> preview ↗</a></div>
+</div>
+<div class="stage" id="demo">
+<div class="rail"><span><i></i>Interactive demo</span><div class="switch" dir="ltr" role="group" aria-label="Demo language and direction">
+<button lang="en" id="en" aria-pressed="true">EN</button><button lang="fa" id="fa" aria-pressed="false">فا</button></div></div>
+<div class="window" id="orders" lang="en" dir="ltr">
+<div class="windowhead"><h2 id="listTitle">Orders</h2><span id="counter"></span></div>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" dir="auto" aria-label="Search orders" placeholder="Search by ID or name"></label>
+<table aria-labelledby="listTitle"><thead><tr><th scope="col">Order</th><th scope="col">Total (toman)</th><th scope="col">Status</th><th scope="col"><span class="sr">Details</span></th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" hidden><p id="none"></p><button id="clear" type="button"></button></div>
+<p role="status" id="notice" class="sr"></p>
+<dialog id="detail" aria-labelledby="detailTitle"><h3 id="detailTitle"></h3><dl id="facts"></dl><form method="dialog"><button class="primary" autofocus id="close"></button></form></dialog>
+</div>
+<div class="caption"><span>Fictional data</span><bdi dir="ltr">01 / ORDERS</bdi></div>
+</div>
+</section>
+<section class="wrap gallery" id="gallery">
+<div class="sectionhead"><div><div class="eyebrow">Interface gallery</div><h2>One brief, two builds</h2></div>
+<p>Explore independent runs with fictional data. These screenshots illustrate design choices, not a performance ranking.</p></div>
+<div class="controls">
+<div class="segments" role="group" aria-label="Scenario" ><button data-scene="1" aria-pressed="true">Orders</button><button data-scene="2" aria-pressed="false">Arabic form</button><button data-scene="3" aria-pressed="false">News</button><button data-scene="4" aria-pressed="false">Store</button></div>
+<div class="segments" role="group" aria-label="Viewport width in pixels" dir="ltr"><button data-size="1440" aria-pressed="true">1440</button><button data-size="768" aria-pressed="false">768</button><button data-size="320" aria-pressed="false">320</button></div>
+</div>
+<p id="compare" role="status"></p>
+<div class="pair">
+<button class="shot" data-build="rc"><span><bdi dir="ltr">v1.3.0-rc.1</bdi><span>Enlarge ⤢</span></span><img src="media/v1-rc-1440.png" loading="lazy" alt="Orders"></button>
+<button class="shot" data-build="stable"><span><bdi dir="ltr">v1.2.0</bdi><span>Enlarge ⤢</span></span><img src="media/v1-stable-1440.png" loading="lazy" alt="Orders"></button>
+</div>
+<dialog id="zoom" aria-labelledby="zoomTitle"><div class="controls"><h3 id="zoomTitle"></h3><form method="dialog"><button autofocus>Close ×</button></form></div><div class="viewport" tabindex="0" role="region" aria-labelledby="zoomTitle"><img id="large" alt=""></div></dialog>
+</section>
+<section class="examples" id="examples"><div class="wrap">
+<div class="sectionhead"><div><div class="eyebrow">Prompt library</div><h2>Try a prompt</h2></div><p>Copy a starting point and adapt it to your project in Codex.</p></div>
+<div class="workbench">
+<div class="choices" role="group" aria-label="Choose a prompt">
+<button aria-pressed="true" data-case="0"><bdi>01</bdi>Design an orders table</button>
+<button aria-pressed="false" data-case="1"><bdi>02</bdi>Review an Arabic form</button>
+<button aria-pressed="false" data-case="2"><bdi>03</bdi>Fix mixed text</button>
+</div>
+<div class="prompt"><div class="promptbar"><bdi dir="ltr">CODEX / PROMPT</bdi><button id="copy">Copy prompt</button></div>
+<p id="request" tabindex="0" aria-live="polite"></p><span id="copied" role="status"></span></div>
+</div></div></section>
+<section class="wrap install" id="install">
+<div><div class="eyebrow">Installation</div><h2>Add to Codex</h2><p>Use the stable release for everyday work.</p>
+<a class="primary" href="https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0">Get stable release <span aria-hidden="true">↗</span></a></div>
+<ol><li>Download the skill ZIP under Assets and extract it.</li>
+<li>Place the entire skill folder so the entry file is here.<code dir="ltr">~/.codex/skills/rtl-vibe-ui/SKILL.md</code></li>
+<li>In a fresh session, start your prompt with <bdi dir="ltr">$rtl-vibe-ui</bdi>.</li></ol></section>
+<section class="wrap audit" id="audit"><div><div class="eyebrow" dir="ltr">RTL Audit</div><h2>Where do users get stuck?</h2>
+<p>We review task completion and error recovery across three key pages. Get evidence, prioritized fixes and acceptance criteria.</p></div>
+<div class="auditlinks"><a href="audit-en.html">Request an audit →</a><a href="../docs/product/1.3.0/rtl-audit-sample.pdf">Sample report (FA) <bdi>PDF ↗</bdi></a></div></section>
+</main><footer class="wrap"><bdi>RTL Vibe UI</bdi><a href="identity-en.html">Brand guide</a><a href="../LICENSE">MIT license</a><a href="../skills/rtl-vibe-ui/assets/fonts/OFL.txt">Vazirmatn license</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

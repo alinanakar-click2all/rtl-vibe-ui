@@ -1,0 +1,443 @@
+[
+  {
+    "tag": "rc",
+    "Key": "C-V1-1",
+    "focus": true,
+    "speech": 3,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V2-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V1-2",
+    "focus": true,
+    "speech": 3,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V2-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V3-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V4-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V1-3",
+    "focus": true,
+    "speech": 3,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V2-3",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V3-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "rc",
+    "Key": "C-V4-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "text",
+    "Key": "C-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "text",
+    "Key": "C-V3-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "text",
+    "Key": "C-V3-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "A-V1-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "B-V1-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "C-V1-1",
+    "focus": true,
+    "speech": 3,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "B-V2-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "C-V2-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "A-V2-1",
+    "focus": true,
+    "speech": 5,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "C-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "A-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "B-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "C-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "B-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "pair",
+    "Key": "A-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V1-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V1-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V2-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V2-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V1-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V1-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V2-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V2-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V3-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V3-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V4-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V4-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V1-3",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V1-3",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V2-3",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V2-3",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V3-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V3-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "A-V4-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "B-V4-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V1-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V2-1",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V3-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V4-1",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V1-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V2-2",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V3-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V4-2",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V1-3",
+    "focus": true,
+    "speech": 4,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V2-3",
+    "focus": true,
+    "speech": 5,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V3-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  },
+  {
+    "tag": "original",
+    "Key": "C-V4-3",
+    "focus": true,
+    "speech": 1,
+    "match": true
+  }
+]

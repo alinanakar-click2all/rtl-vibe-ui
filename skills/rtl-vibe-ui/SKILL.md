@@ -4,12 +4,13 @@ description: >-
   Design, implement, review, and repair production-oriented right-to-left (RTL)
   interfaces for Persian (fa), Arabic (ar), and mixed RTL/LTR applications.
   Use for RTL layouts, bilingual UI, typography, forms, navigation, Tailwind CSS,
-  component libraries, accessibility, design tokens, and RTL code review.
+  component libraries, accessibility, design tokens, visual hierarchy,
+  task flows, UX review, and RTL code review.
   Apply direction-aware patterns without overwriting an existing brand identity.
 license: MIT
 metadata:
   author: "علی نعناکار"
-  version: "1.2.0"
+  version: "1.3.0-rc.1"
   repository: "https://github.com/alinanakar-click2all/rtl-vibe-ui"
 ---
 
@@ -51,6 +52,21 @@ an RTL requirement.
 4. Read the relevant source code before editing. Reuse established components
    and tokens unless a change is justified.
 5. If the user supplied a brand or design system, preserve it.
+
+For new UI and authorized layout changes use sections 1–3 of
+[contextual design](references/10-design-intelligence.md). Add §5 for
+conflicting requirements, §6 for complex recovery, §§4 and 7 for UX review.
+Skip this guide for narrow repairs. Reuse supplied sections. Read missing
+sections together when possible. Keep proposals and reviews read-only.
+Explain a consequential design decision in Changes. Check the narrowest
+view, the ordinary path and recovery. Link findings to evidence, impact,
+correction and a retest. Distinguish inferred risks from observations.
+
+For comparison-heavy lists, keep record identity and the decisive value
+together across adjacent rows. Put supporting fields in accessible detail
+when necessary. At phone widths, inspect two populated rows together before
+allocating space to summaries or secondary filters. Avoid clipping the
+distinguishing suffix, the unit, or the row action.
 
 If project access or testing tools are unavailable, state that limitation;
 never claim to have inspected, compiled, or tested files that were not accessed.
@@ -166,6 +182,12 @@ required for RTL correctness.
 
 ### Step 7 — Accessibility and validation
 
+Use the visible action text as the accessible name of a text button. If
+extra context is essential, retain that exact text at the beginning of the
+name or provide a separate description. Do not override it with a synonym.
+For code examples, use a visible caption (for example figure/figcaption)
+instead of an aria-label on a bare pre element.
+
 Treat WCAG 2.2 AA as a **verification target**, not an automatic certification.
 Use native semantic controls whenever possible. Review:
 
@@ -186,7 +208,12 @@ conformance. Report what was checked and what still requires manual testing.
 
 ### Step 8 — For stateful operational interfaces (optional)
 
-When the request involves multi-step work, business data, server-backed lists, offline behavior, an admin workspace or a complex form, read [reference 08](references/08-operational-workflows.md) and choose applicable [reference 09 scenarios](references/09-operational-acceptance.md) **after** the core RTL guidance.
+For operational work, read the matching sections of [reference 08](references/08-operational-workflows.md)
+(data §§2–5, forms §6, request lifetime §7, offline §8, reports §11).
+For acceptance testing select the corresponding [reference 09 scenarios](references/09-operational-acceptance.md).
+Skip unrelated sections for local mockups without server contracts.
+For a stale request, include an out-of-order replay with an observable
+assertion that a late response cannot overwrite the current result.
 
 1. Establish the consuming product's contracts for scope/role, calendar and operational time zone, numeral/identifier formats, monetary unit/precision, paging/versioning, offline retries and server authorization. Do not invent business logic.
 2. Keep the **display**, **canonical data**, **request/view lifetime** and **server-confirmed state** separate. Invalidate outdated responses after changing scope, query, form instance or dialog; protect row actions with stable identifiers and versions.
@@ -211,30 +238,12 @@ Detailed guides belong in the following paths relative to this `SKILL.md`:
 | Review and PR acceptance checklist | `references/07-checklist.md` |
 | Stateful operational workflows, stale requests, offline, selectors and reports (optional) | `references/08-operational-workflows.md` |
 | Seven fictional Given/When/Then acceptance scenarios and evidence reporting (optional) | `references/09-operational-acceptance.md` |
+| New UI, layout changes, visual hierarchy or UX review (conditional) | `references/10-design-intelligence.md` |
 
-**Repository status:** References 01–07 remain the core structured Markdown
-guides. References 08–09 are **optional operational extensions** drawn from
-a user-supplied source-level UI handoff; they contain transferable contracts
-and test specifications, not source-system code or verified live acceptance.
-Their examples require integration and behavioral validation in each target
-framework.
-
-The `assets/tailwind-tokens.css` file is now plain CSS source intended
-for a Tailwind CSS v4 build pipeline. The previous Markdown wrapper
-issue has been resolved. A local Tailwind CSS v4.3.5 CLI smoke build
-succeeded, and nine selected CSS class/token markers were verified.
-This does not establish full host-framework integration, visual quality,
-contrast compliance, or universal production compatibility.
-The palette is optional and must respect the existing product brand.
-
-The optional repository-level auditor is `../../scripts/audit-rtl.mjs`
-(relative to this skill directory). It now has automated Node.js tests,
-and repository CI runs `--check` against the skill assets. It remains
-a heuristic static-analysis tool, not a complete RTL validator:
-`--check` fails on errors, while warnings only become failures with
-`--strict`. The script may be unavailable in standalone skill installs.
-Review its findings manually, do not automatically run `--fix` on user
-files, and validate real UI behavior in the target application.
+The optional `assets/tailwind-tokens.css` targets Tailwind v4. Respect host
+tokens. The repository-only `../../scripts/audit-rtl.mjs` may be absent.
+Its heuristic `--check` fails on errors (`--strict` also fails on warnings).
+Review findings manually, never auto-run `--fix`, and verify in the host.
 
 ## 4. Small reference implementation
 

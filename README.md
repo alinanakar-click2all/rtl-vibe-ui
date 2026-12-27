@@ -1,5 +1,11 @@
 # RTL Vibe UI
 
+**[پیش‌انتشار 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1)** · [گالری](site/index.html#gallery) · [English](site/en.html) · [RTL Audit](site/audit.html) · [هویت بصری](site/identity.html) · [گزارش ارزیابی](docs/product/1.3.0/rc.md) · [بازخورد](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new?title=%5B1.3.0-rc.1%5D%20Feedback)
+
+برای اجرای آفلاین، بستهٔ سایت را کامل استخراج و `index.html` را باز کنید. برای نسخهٔ انگلیسی از `en.html` استفاده کنید.
+
+نسخهٔ پایدار [1.2.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0) است. برای ساخت پیش‌نمایش مستقل، از ریشهٔ مخزن `node scripts/build-site.mjs preview-site` را با نام پوشهٔ تازه اجرا کنید و فایل `index.html` داخل آن را باز کنید.
+
 **اسکیل جامع طراحی و کدنویسی UI راست‌به‌چپ برای ایجنت‌های هوش مصنوعی.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

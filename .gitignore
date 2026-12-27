@@ -2,6 +2,12 @@
 /custom-instructions.md
 /Custom instructions.md
 
+# Local commercial planning and client operations
+/docs/product/1.3.0/launch.md
+/docs/services/rtl-audit/*
+!/docs/services/rtl-audit/offer.html
+!/docs/services/rtl-audit/offer.pdf
+
 # Generated demo preview and one-time promotion candidate
 /demo-upgraded-preview.html
 /demo-official-candidate.html

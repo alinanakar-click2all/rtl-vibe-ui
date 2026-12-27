@@ -1,0 +1,363 @@
+{
+  "browser": "159.0.8154.113",
+  "viewportHeight": 900,
+  "runs": [
+    {
+      "id": "C-V3-1",
+      "inputHash": "402FE699D9D7E339436E02E29E572E8E7CFB6A1E9CDF5D6D4BE5BB04554B1D0E",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 107865,
+      "usage": {
+        "input_tokens": 26600,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4185,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "9fad1040be3078e9ffb211fbf1370771bf2b26f00dbe4c069d0b92ba824d5762",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "aria-prohibited-attr",
+              "nodes": [
+                {
+                  "target": [
+                    "pre"
+                  ],
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"pre\" elements with no valid role attribute.",
+                  "text": ".news-list {\n  display: grid;\n  grid-template-columns:\n    r",
+                  "label": "نمونهٔ کد تعریف زیرشبکه",
+                  "color": "rgb(32, 40, 35)",
+                  "bg": "rgb(237, 242, 238)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(32, 40, 35)",
+                    "behind": []
+                  }
+                }
+              ]
+            }
+          ],
+          "violations": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "targets": [
+                [
+                  "#reset"
+                ]
+              ]
+            }
+          ],
+          "incomplete": [
+            "aria-prohibited-attr"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V4-1",
+      "inputHash": "15E15E12FD136F9FB91AB9E380940C0EC95BBB71B3F0FFB8D065817333CE2FF5",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 134261,
+      "usage": {
+        "input_tokens": 26629,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5458,
+        "reasoning_output_tokens": 9
+      },
+      "commands": 0,
+      "htmlHash": "b5f86302f8d5a23622b55d926c507e4b4bc6c5de8964fd85548edbb6efce69cb",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 5,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "text"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+                  "label": null,
+                  "color": "rgb(32, 43, 39)",
+                  "bg": "rgb(233, 237, 230)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": true,
+                    "fg": "rgb(52, 46, 34)",
+                    "behind": [
+                      "unknown"
+                    ]
+                  },
+                  "backgroundSample": {
+                    "width": 19,
+                    "height": 9,
+                    "sampled": 50,
+                    "colors": [
+                      "rgb(198, 165, 121)"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#minus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کاهش تعداد",
+                  "color": "rgb(82, 96, 90)",
+                  "bg": "rgb(233, 237, 230)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(82, 96, 90)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کاهش تعداد\" [disabled]: −"
+                },
+                {
+                  "target": [
+                    "#plus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "افزایش تعداد",
+                  "color": "rgb(32, 43, 39)",
+                  "bg": "rgb(255, 254, 250)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(32, 43, 39)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"افزایش تعداد\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 2,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V4-2",
+      "inputHash": "15E15E12FD136F9FB91AB9E380940C0EC95BBB71B3F0FFB8D065817333CE2FF5",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 89998,
+      "usage": {
+        "input_tokens": 26629,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3757,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "40be6261dab9f58a6320d1844186b48d6cd4bd6a70b3478bccc96917db0003e3",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "records": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#minus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کاهش تعداد",
+                  "color": "rgb(86, 95, 87)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(86, 95, 87)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کاهش تعداد\" [disabled]: −"
+                },
+                {
+                  "target": [
+                    "#plus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "افزایش تعداد",
+                  "color": "rgb(32, 38, 32)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(32, 38, 32)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"افزایش تعداد\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 2,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    }
+  ]
+}
