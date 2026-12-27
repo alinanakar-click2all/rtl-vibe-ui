@@ -1,0 +1,40 @@
+[Unit]
+Description=RTL Audit private CRM
+After=local-fs.target
+StartLimitIntervalSec=300
+StartLimitBurst=4
+
+[Service]
+Type=simple
+User=rtlcrm
+Group=rtlcrm
+WorkingDirectory=/opt/rtl-crm
+Environment=NODE_ENV=production
+Environment=CRM_DATA=/var/lib/rtl-crm
+EnvironmentFile=/etc/rtl-crm/origin.env
+LoadCredential=crm.key:/etc/rtl-crm/crm.key
+LoadCredential=crm.crt:/etc/rtl-crm/crm.crt
+StateDirectory=rtl-crm
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/node /opt/rtl-crm/crm/server.mjs
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

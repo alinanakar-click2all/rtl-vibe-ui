@@ -5,9 +5,16 @@ import {mkdtemp,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createCRM} from '../crm/server.mjs';
+import {snapshot} from '../crm/backup.mjs';
+import {DatabaseSync} from 'node:sqlite';
+test('deployment requires a canonical HTTPS origin, certificate and key',()=>{
+ for(const origin of ['http://localhost:4317','https://crm.example.com:4317/path','https://crm.example.com']){
+  assert.throws(()=>createCRM(':memory:',{origin,cert:'x',key:'y'}),/HTTPS origin/);
+ }
+});
 test('CRM session, authorization, edit conflicts, persistence and rate limit',async t=>{
  const folder=await mkdtemp(join(tmpdir(),'rtl-crm-'));
- const path=join(folder,'test.db');
+ const path=join(folder,'private.sqlite');
  const secret=randomBytes(24).toString('hex');
  let crm=createCRM(path);
  let origin;
@@ -37,6 +44,11 @@ test('CRM session, authorization, edit conflicts, persistence and rate limit',as
  const update={...input,id:saved.id,version:1,stage:'meeting'};
  assert.equal((await post('/save',update,cookie)).status,200);
  assert.equal((await post('/save',update,cookie)).status,409);
+ const restore=new DatabaseSync(join(await snapshot(folder,folder),'private.sqlite'),{readOnly:true});
+ try{
+  assert.equal(restore.prepare('SELECT stage FROM leads').get().stage,'meeting');
+  assert.equal(restore.prepare('SELECT count(*) n FROM history').get().n,2);
+ }finally{restore.close()}
  await post('/logout',{},cookie);
  assert.equal((await get(cookie)).status,401);
  await stop();crm=createCRM(path);await start();

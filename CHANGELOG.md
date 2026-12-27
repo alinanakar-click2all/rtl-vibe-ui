@@ -17,6 +17,8 @@ Fixed، Security.
 
 ### Added
 
+- انتشار صفحهٔ فروش و اتصال آن به خانه و تعرفه‌ها. آماده‌سازی سرویس خصوصی CRM با TLS، واحدهای systemd، پشتیبان‌گیری و آزمون بازیابی. [راهنمای استقرار](crm/deploy/README.md)
+
 - پیش‌نمایش صفحهٔ فروش با مقایسهٔ تعاملی، CRM تک‌کاربرهٔ محلی با SQLite و آزمون نشست. [تصمیم معماری](docs/decisions/0015-sales-pilot.md)
 
 - [بتای دوم افزونهٔ Chrome](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/rtl-audit-v0.3.1-beta.2) با ZIP، هش SHA-256 و راهنمای نصب دوزبانه منتشر شد. پیوندهای دریافت در هر دو زبان به‌روزرسانی شدند.
