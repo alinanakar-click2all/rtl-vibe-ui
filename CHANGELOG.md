@@ -1,5 +1,7 @@
 # Changelog
 
+- انتشار مستقل [بتای کروم](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/rtl-audit-v0.3.0-beta.1)، نمونهٔ تمرینی و آغاز مقایسهٔ سه عرض و گزارش PDF آزمایشی Pro.
+
 - صفحهٔ معرفی دوزبانهٔ افزونه و سیاست حریم خصوصی در خروجی سایت رسمی.
 
 - افزونهٔ 0.3.0-beta.1 با پنل دوزبانه، سنجش کنتراست، سرریز سند، برش کنترل‌ها، تنظیم عرض موبایل و تاریخچهٔ اختیاری ۲۰ بررسی. [تصمیم معماری](docs/decisions/0010-extension-store.md) و [راهنمای فروشگاه](extension/store/listing.md).

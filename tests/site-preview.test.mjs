@@ -14,9 +14,11 @@ test('build eight canonical pages with matching preview images and language part
  const base='https://alinanakar-click2all.github.io/rtl-vibe-ui/';
  const xml=await readFile(join(output,'sitemap.xml'),'utf8');
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(new Set(urls).size,10);
+ assert.equal(new Set(urls).size,11);
  assert(urls.includes(base+'audit/'));
  assert(urls.includes(base+'extension-privacy.html'));
+ assert(urls.includes(base+'extension-test.html'));
+ assert((await readFile(join(output,'extension-test.html'),'utf8')).includes('href="fonts/vazirmatn.css"'));
  assert((await readFile(join(output,'extension-privacy.html'),'utf8')).includes('id="en"'));
  assert((await readFile(join(output,'audit/index.html'),'utf8')).includes('id="feedback"'));
  for(const [fa,en] of [['','en.html'],['audit.html','audit-en.html'],['extension.html','extension-en.html'],['identity.html','identity-en.html']]){
@@ -25,6 +27,8 @@ test('build eight canonical pages with matching preview images and language part
    assert(urls.includes(base+file));
    if(file.startsWith('extension')){
     assert(html.includes('href="extension-privacy.html'));
+    assert(html.includes('href="extension-test.html"'));
+    assert(html.includes('/releases/tag/rtl-audit-v0.3.0-beta.1'));
     assert(html.includes('href="audit/index.html'+(file===en?'?lang=en':'')+'"'));
     assert((await readFile(join(output,'media/extension-'+(file===en?'en':'fa')+'.png'))).length>1000);
    }else if(!file.startsWith('identity'))assert(html.includes('class="pilot" href="audit/index.html'+(file===en?'?lang=en':'')+'"'));

@@ -49,7 +49,7 @@ for(const pair of pairs)for(const page of pair){
  if(html.includes('../'))throw new Error('Reference outside site');
  await writeFile(join(dest,page),addMetadata(html,page,pair));
 }
-await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'extension-privacy.html','audit/'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
+await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'extension-privacy.html','extension-test.html','audit/'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await mkdir(join(dest,'share'));
 for(const kind of ['home','audit','github','square'])for(const lang of ['fa','en']){
  const name=kind+'-'+lang+'.png';
@@ -73,3 +73,5 @@ for(const lang of ['fa','en']){
  const name='extension-'+lang+'.png';
  await copyFile(new URL('site/media/'+name,repo),join(dest,'media',name));
 }
+const demo=await readFile(new URL('site/extension-test.html',repo),'utf8');
+await writeFile(join(dest,'extension-test.html'),demo.replace('../skills/rtl-vibe-ui/assets/fonts/','fonts/'));
