@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
-test('build six canonical pages with matching preview images and language partners',async t=>{
+test('build eight canonical pages with matching preview images and language partners',async t=>{
  const root=await mkdtemp(join(tmpdir(),'rtl-preview-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const output=join(root,'public');
@@ -14,14 +14,20 @@ test('build six canonical pages with matching preview images and language partne
  const base='https://alinanakar-click2all.github.io/rtl-vibe-ui/';
  const xml=await readFile(join(output,'sitemap.xml'),'utf8');
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(new Set(urls).size,7);
+ assert.equal(new Set(urls).size,10);
  assert(urls.includes(base+'audit/'));
+ assert(urls.includes(base+'extension-privacy.html'));
+ assert((await readFile(join(output,'extension-privacy.html'),'utf8')).includes('id="en"'));
  assert((await readFile(join(output,'audit/index.html'),'utf8')).includes('id="feedback"'));
- for(const [fa,en] of [['','en.html'],['audit.html','audit-en.html'],['identity.html','identity-en.html']]){
+ for(const [fa,en] of [['','en.html'],['audit.html','audit-en.html'],['extension.html','extension-en.html'],['identity.html','identity-en.html']]){
   for(const file of [fa,en]){
    const html=await readFile(join(output,file||'index.html'),'utf8');
    assert(urls.includes(base+file));
-   if(!file.startsWith('identity'))assert(html.includes('class="pilot" href="audit/index.html'+(file===en?'?lang=en':'')+'"'));
+   if(file.startsWith('extension')){
+    assert(html.includes('href="extension-privacy.html'));
+    assert(html.includes('href="audit/index.html'+(file===en?'?lang=en':'')+'"'));
+    assert((await readFile(join(output,'media/extension-'+(file===en?'en':'fa')+'.png'))).length>1000);
+   }else if(!file.startsWith('identity'))assert(html.includes('class="pilot" href="audit/index.html'+(file===en?'?lang=en':'')+'"'));
    assert(html.includes('rel="canonical" href="'+base+file+'"'));
    assert(html.includes('property="og:url" content="'+base+file+'"'));
    assert(html.includes('hreflang="fa" href="'+base+fa+'"'));

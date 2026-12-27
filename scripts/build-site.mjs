@@ -9,6 +9,7 @@ const base='https://alinanakar-click2all.github.io/rtl-vibe-ui/';
 const pairs=[
  ['index.html','en.html'],
  ['audit.html','audit-en.html'],
+ ['extension.html','extension-en.html'],
  ['identity.html','identity-en.html']
 ];
 const descriptions={
@@ -43,11 +44,12 @@ for(const pair of pairs)for(const page of pair){
   .replace('../audit/index.html','audit/index.html')
   .replace('../docs/services/rtl-audit/offer.pdf','offer.pdf')
   .replace('../docs/product/1.3.0/rtl-audit-sample.pdf','rtl-audit-sample.pdf')
+  .replace('../extension/store/privacy.html','extension-privacy.html')
   .replace('../LICENSE','LICENSE.txt');
  if(html.includes('../'))throw new Error('Reference outside site');
  await writeFile(join(dest,page),addMetadata(html,page,pair));
 }
-await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'audit/'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
+await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'extension-privacy.html','audit/'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await mkdir(join(dest,'share'));
 for(const kind of ['home','audit','github','square'])for(const lang of ['fa','en']){
  const name=kind+'-'+lang+'.png';
@@ -64,5 +66,10 @@ for(const path of ['docs/services/rtl-audit/offer.pdf','docs/product/1.3.0/rtl-a
 await mkdir(join(dest,'media'));
 for(const scenario of [1,2,3,4])for(const version of ['stable','rc'])for(const width of [320,768,1440]){
  const name='v'+scenario+'-'+version+'-'+width+'.png';
+ await copyFile(new URL('site/media/'+name,repo),join(dest,'media',name));
+}
+await copyFile(new URL('extension/store/privacy.html',repo),join(dest,'extension-privacy.html'));
+for(const lang of ['fa','en']){
+ const name='extension-'+lang+'.png';
  await copyFile(new URL('site/media/'+name,repo),join(dest,'media',name));
 }
