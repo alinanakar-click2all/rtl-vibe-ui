@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هویت بصری RTL Vibe UI</title>
+<link rel="stylesheet" href="fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}body{font:16px/1.9 Vazirmatn,Tahoma,sans-serif;background:#fcfbf6;color:#112f30;margin:0;padding:4vw}
+main{max-width:1060px;margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,38px)}a{color:inherit;text-underline-offset:5px}
+figure{margin:0;display:grid;grid-template-columns:2fr 1fr;gap:14px}
+figure a{display:grid;place-items:center;min-height:180px;border:1px solid #cbd6d1;border-radius:20px}
+figure a:first-child{grid-row:span 2;background:#e4f2e9}img{width:70%;max-width:440px}
+figure a:nth-child(2){background:#073e39}figure a:nth-child(3){background:white}
+.icon{width:84px}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-block:20px}
+.swatches div{border-top:60px solid var(--tone);font:15px/2 monospace}
+section{border-block:1px solid #cbd6d1;margin-block:28px;padding-block:20px}
+p,h2{margin:0}strong{font-size:clamp(24px,4vw,48px);font-weight:900}footer{font-size:14px}
+@media(max-width:600px){figure{grid-template-columns:1fr 1fr}figure a:first-child{grid-column:span 2}figure a{min-height:120px}.icon{width:60px}}
+@page{size:A4;margin:13mm}@media print{body{print-color-adjust:exact;padding:0}figure a{min-height:125px}}
+</style>
+<main>
+<header><h1>راهنمای هویت بصری</h1><bdi dir="ltr">RTL Vibe UI　/　01</bdi></header>
+<figure>
+<a href="wordmark.svg"><img src="wordmark.svg" alt="نشان و نام RTL Vibe UI"></a>
+<a href="mark.svg"><img class="icon" src="mark.svg" alt="نشان رنگی"></a>
+<a href="mark-mono.svg"><img class="icon" src="mark-mono.svg" alt="نشان تک‌رنگ"></a>
+</figure>
+<h2>از راست به چپ</h2>
+<p>دو پیکان هم‌جهت، مسیر خواندن را نشان می‌دهند. در نسخهٔ انگلیسی هم جهت نشان ثابت می‌ماند. پیرامون نشان دست‌کم یک‌چهارم عرض آن فضای خالی بگذارید. برای اندازه‌های کوچک از نشان بدون نام استفاده کنید.</p>
+<div class="swatches" dir="ltr"><div style="--tone:#112f30">#112F30</div><div style="--tone:#075a50">#075A50</div><div style="--tone:#006954">#006954</div><div style="--tone:#bff7d4">#BFF7D4</div><div style="--tone:#e4f2e9">#E4F2E9</div></div>
+<section><strong>طراحی راست‌به‌چپ، از اولین خط کد</strong>
+<p>وزیرمتن برای عنوان با وزن ۹۰۰ و برای متن با وزن ۴۰۰. از سبز تیره برای اقدام اصلی و از سبز روشن برای زمینه استفاده کنید. در رابط مشتری، قلم و رنگ برند میزبان اولویت دارند.</p></section>
+<footer><a href="identity-en.html" lang="en">English</a><a href="index.html">پیش‌نمایش سایت</a></footer>
+</main></html>
