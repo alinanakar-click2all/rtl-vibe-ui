@@ -17,6 +17,7 @@ async function openDemo(page) {
   page.on('pageerror', error => exceptions.push(error.message));
   await page.goto(pathToFileURL(demoPath).href, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.app')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
   // Runtime exceptions are checked after the page has loaded.
   expect(exceptions, `Browser JavaScript exceptions: ${exceptions.join(' | ')}`).toEqual([]);
 }
@@ -32,6 +33,21 @@ async function saveEvidence(page, file) {
   mkdirSync(artifactsDir, { recursive: true });
   await page.screenshot({ path: join(artifactsDir, file), fullPage: true, animations: 'disabled' });
 }
+
+test('official preview renders the bundled Persian font before capture', async ({ page }) => {
+  for (const [label, width] of [['desktop', 1440], ['mobile', 400]]) {
+    await page.setViewportSize({width, height:900});
+    await openDemo(page);
+    const loaded = await page.evaluate(async () => {
+      const faces = await document.fonts.load('400 16px Vazirmatn', 'فروش ۱۲۳');
+      return faces.some(face => face.status === 'loaded');
+    });
+    expect(loaded).toBe(true);
+    if (process.env.RTL_CAPTURE_PREVIEWS === '1' && !process.env.DEMO_HTML) {
+      await page.screenshot({path:join(repoRoot,'docs/images', 'demo-1.2-' + label + '.png'), fullPage:true, animations:'disabled'});
+    }
+  }
+});
 
 test('official demo references and loads shared enhancement assets', async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 824 });
@@ -145,6 +161,32 @@ for (const width of [400, 320]) {
   });
 }
 
+test('offline demo keeps named controls and keyboard access in both directions', async ({ page }) => {
+  const outbound = [];
+  await page.route(/^https?:/, route => {
+    outbound.push(route.request().url());
+    return route.abort();
+  });
+  await page.setViewportSize({ width: 320, height: 720 });
+  await openDemo(page);
+  for (const dir of ['RTL', 'LTR']) {
+    const toggle = page.getByRole('button', { name: 'تغییر جهت صفحه، جهت فعلی ' + dir });
+    await expect(toggle).toBeVisible();
+    await page.getByRole('tab', { name: 'سفارش‌ها' }).focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('tabpanel', { name: 'سفارش‌ها' })).toBeFocused();
+    await page.locator('#open-modal').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'افزودن محصول جدید' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#open-modal')).toBeFocused();
+    await expect(page.getByRole('textbox', { name: 'شماره تلفن' })).toBeVisible();
+    await toggle.click();
+  }
+  expect(outbound).toEqual([]);
+});
+
 test('phone input is associated with a descriptive hint', async ({ page }) => {
   await openDemo(page);
   await expect(page.locator('#phone-hint')).toHaveCount(1);
@@ -159,7 +201,7 @@ test('small dashboard text has AA contrast on its rendered surfaces', async ({ p
     if (theme === 'dark') await page.locator('#theme-toggle-top').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
-    for (const selector of ['.user-role', '.trend.up', '.notice strong']) {
+    for (const selector of ['.user-role', '.trend.up', '.notice strong', '.badge', '.pill.success', '.pill.pending', 'td:nth-child(3)']) {
       const ratio = await page.locator(selector).first().evaluate(element => {
         const channels = color => color.match(/[\d.]+/g).map(Number);
         const luminance = rgb => rgb.map(value => {

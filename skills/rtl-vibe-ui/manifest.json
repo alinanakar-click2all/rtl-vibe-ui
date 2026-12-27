@@ -1,0 +1,52 @@
+{
+  "name": "rtl-vibe-ui",
+  "version": "1.2.0",
+  "previewFont": {
+    "family": "Vazirmatn",
+    "version": "33.003",
+    "stylesheet": "assets/fonts/vazirmatn.css",
+    "file": "assets/fonts/Vazirmatn.woff2",
+    "license": "assets/fonts/OFL.txt"
+  },
+  "entrypoint": "SKILL.md",
+  "promptVersion": "1.0.0",
+  "prompts": {
+    "main": "prompts/main.md",
+    "review": "prompts/review.md"
+  },
+  "example": "examples/review.md",
+  "evals": "evals/cases.json",
+  "inputs": {
+    "required": {
+      "mode": [
+        "implement",
+        "review",
+        "repair",
+        "propose"
+      ],
+      "target": "non-empty string"
+    },
+    "optional": {
+      "locales": "string[]",
+      "constraints": "string[]"
+    }
+  },
+  "outputs": [
+    "scope",
+    "changes",
+    "verification",
+    "openRisks",
+    "followUp"
+  ],
+  "tools": {
+    "audit": "Optional repository-only scripts/audit-rtl.mjs --check",
+    "browser": "Optional Playwright in browser-check"
+  },
+  "dependencies": {
+    "required": [],
+    "optional": {
+      "audit": "Node.js >=22.2",
+      "tokens": "Tailwind CSS v4"
+    }
+  }
+}

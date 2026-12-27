@@ -6,6 +6,8 @@ const here=dirname(fileURLToPath(import.meta.url));
 const root=resolve(here,"../../skills/rtl-vibe-ui/examples");
 const origin="http://rtl-vibe-recovery.test";
 const allowed=new Map([
+  ["/assets/fonts/vazirmatn.css","../assets/fonts/vazirmatn.css"],
+  ["/assets/fonts/Vazirmatn.woff2","../assets/fonts/Vazirmatn.woff2"],
   ["/","recovery-lab.html"],...["operational-lab.css","recovery-lab.css","recovery-lab.mjs","recovery-fixtures.mjs","persian-date-fixture.mjs","operational-fixtures.mjs"].map(n=>["/"+n,n])
 ]);
 async function open(page,width=1440){
@@ -16,6 +18,7 @@ async function open(page,width=1440){
   await page.route("**/*",route=>{
     const url=new URL(route.request().url()),name=url.origin===origin&&allowed.get(url.pathname);
     if(!name)return route.abort();
+    if(name.endsWith(".woff2"))return route.fulfill({contentType:"font/woff2",body:readFileSync(join(root,name))});
     const type=name.endsWith(".html")?"text/html":name.endsWith(".css")?"text/css":"text/javascript";
     return route.fulfill({contentType:type+"; charset=utf-8",body:readFileSync(join(root,name))});
   });

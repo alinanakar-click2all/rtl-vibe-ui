@@ -18,8 +18,11 @@
 ## راه‌اندازی
 
 ```bash
-git clone https://github.com/alinanakar/rtl-vibe-ui.git
+git clone https://github.com/alinanakar-click2all/rtl-vibe-ui.git
 cd rtl-vibe-ui
 # اعتبارسنجی ساختار (نیازمند Python 3.12+)
-pip install skills-ref
-skills-ref validate ./skills/rtl-vibe-ui
+python -m pip install skills-ref==0.1.1
+agentskills validate ./skills/rtl-vibe-ui
+```
+
+مسیرهای `references/` و `assets/` در جدول نسبت به `skills/rtl-vibe-ui/` هستند. [برنامه آزمون](docs/test-plan.md) را برای بررسی محلی ببینید.

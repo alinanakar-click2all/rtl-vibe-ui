@@ -35,7 +35,7 @@
 
 ## دامنه
 
-این سیاست **فایل‌های اسکیل** (SKILL.md، references/، assets/) را
+این سیاست **فایل‌های اسکیل** (SKILL.md، manifest.json، references/، assets/، prompts/، examples/ و evals/) را
 پوشش می‌دهد. آسیب‌پذیری در ایجنت میزبان (Claude Code، Cursor و…)
 باید به maintainer آن پروژه گزارش شود.
 
