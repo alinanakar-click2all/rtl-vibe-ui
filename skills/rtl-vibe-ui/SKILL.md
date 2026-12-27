@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: "علی نعناکار"
-  version: "1.1.0"
+  version: "1.2.0"
   repository: "https://github.com/alinanakar-click2all/rtl-vibe-ui"
 ---
 
@@ -118,6 +118,13 @@ reversing DOM order solely for visual appearance. Preserve meaningful DOM and
 keyboard navigation order.
 
 ### Step 4 — Typography, numbers, and data
+
+For this skill's own demos, screenshots and unbranded Persian previews,
+load [the bundled Vazirmatn face](assets/fonts/vazirmatn.css) and use
+`"Vazirmatn", Tahoma, sans-serif` for text and form controls. Keep the
+stylesheet, WOFF2 and [OFL license](assets/fonts/OFL.txt) together.
+Wait for the face to load before capturing previews. Preserve the host
+product's specified typography and deliberate monospace spans.
 
 - Use a font with tested Persian/Arabic glyph coverage and an appropriate
   license. Favor an existing project's typography tokens.

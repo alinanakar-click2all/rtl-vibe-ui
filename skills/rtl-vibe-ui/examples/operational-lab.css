@@ -1,9 +1,11 @@
+@import "../assets/fonts/vazirmatn.css";
+
 :root {
   color-scheme: light;
   --bg: #f5f6f7; --surface: #fff; --text: #192b2d; --muted: #475b5e;
   --line: #c8d2d3; --accent: #145f60; --on-accent: #fff;
   --soft: #e7f2f1; --danger: #a12636; --focus: #136c82;
-  font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", Arial, sans-serif;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", "Noto Sans Arabic", Arial, sans-serif;
   font-size: 16px;
 }
 :root[data-theme="dark"] {

@@ -8,6 +8,8 @@ const root = resolve(here,'../..');
 const base = join(root,'skills/rtl-vibe-ui/examples');
 const origin = 'http://rtl-vibe-lab.test';
 const files = {
+  '/assets/fonts/vazirmatn.css': ['../assets/fonts/vazirmatn.css','text/css'],
+  '/assets/fonts/Vazirmatn.woff2': ['../assets/fonts/Vazirmatn.woff2','font/woff2'],
   '/': ['operational-lab.html','text/html; charset=utf-8'],
   '/operational-lab.css': ['operational-lab.css','text/css; charset=utf-8'],
   '/operational-lab.mjs': ['operational-lab.mjs','text/javascript; charset=utf-8'],
@@ -59,10 +61,12 @@ test('OP-03 invalid hidden tab is revealed and focused; notes survive and invali
   await expect(page.locator('#tab-info')).toHaveAttribute('aria-selected','true');
   await expect(page.locator('#title')).toBeFocused();
   await expect(page.locator('#title')).toHaveAttribute('aria-invalid','true');
+  await expect(page.locator('#title')).toHaveAttribute('aria-describedby','title-error');
   await expect(page.locator('#title-error')).toBeVisible();
   expect(await writes(page)).toBe(0);
   await page.locator('#title').fill('درخواست نمونه');
   await expect(page.locator('#title-error')).toBeHidden();
+  await expect(page.locator('#title')).not.toHaveAttribute('aria-describedby','title-error');
   await page.locator('#tab-notes').click();
   await expect(page.locator('#notes')).toHaveValue('یادداشت ساختگی برای آزمون');
   await page.locator('#submit-draft').click();

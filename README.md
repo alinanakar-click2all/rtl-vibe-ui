@@ -24,11 +24,23 @@
 
 ## پیش‌نمایش واقعی دمو
 
-تصاویر زیر مستقیماً با Playwright از `demo.html` نسخه `v1.0.1` در حالت **RTL / Light** ثبت شده‌اند. داده‌های فروش و سفارش‌ها نمایشی‌اند. برای مشاهده در اندازه کامل، روی تصویر کلیک کنید.
+تصاویر زیر با Playwright پس از بارگذاری **وزیرمتن** از `demo.html` نامزد انتشار `1.2.0` در حالت **RTL / Light** ثبت شده‌اند. داده‌های فروش و سفارش‌ها نمایشی‌اند. برای مشاهده در اندازه کامل، روی تصویر کلیک کنید.
 
 | دسکتاپ — عرض ۱۴۴۰ پیکسل | موبایل — عرض ۴۰۰ پیکسل |
 |:---:|:---:|
-| <a href="docs/images/demo-desktop.png"><img src="docs/images/demo-desktop.png" width="750" alt="اسکرین‌شات واقعی داشبورد RTL Vibe UI در دسکتاپ با کارت‌های آماری، نمودار فروش و سفارش‌ها"></a> | <a href="docs/images/demo-mobile.png"><img src="docs/images/demo-mobile.png" width="145" alt="اسکرین‌شات واقعی واکنش‌گرای داشبورد RTL Vibe UI در موبایل"></a> |
+| <a href="docs/images/demo-1.2-desktop.png"><img src="docs/images/demo-1.2-desktop.png" width="750" alt="داشبورد فارسی با فونت وزیرمتن، آمار، نمودار فروش و جدول سفارش‌ها"></a> | <a href="docs/images/demo-1.2-mobile.png"><img src="docs/images/demo-1.2-mobile.png" width="145" alt="نمای موبایل همان داشبورد با فونت وزیرمتن"></a> |
+
+### فونت نمایش‌ها
+
+دمو و هر دو آزمایشگاه از [وزیرمتن نسخه 33.003](https://github.com/rastikerdar/vazirmatn/tree/v33.003) استفاده می‌کنند. برای نمایش مستقل، [پوشهٔ فونت](skills/rtl-vibe-ui/assets/fonts/) شامل CSS، فایل متغیر WOFF2 و [مجوز OFL 1.1](skills/rtl-vibe-ui/assets/fonts/OFL.txt) را یکجا نگه دارید. کد پروژه تحت MIT و فونت تحت مجوز خودش توزیع می‌شود. از ریشهٔ مخزن می‌توانید چنین استفاده کنید.
+
+```html
+<link rel="stylesheet" href="skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<style>
+  body { font-family: "Vazirmatn", Tahoma, sans-serif; }
+  button, input, select, textarea { font: inherit; }
+</style>
+```
 
 ## راهنمای تکمیلی برای رابط‌های عملیاتی
 
@@ -53,7 +65,8 @@ npx skills add alinanakar-click2all/rtl-vibe-ui --skill rtl-vibe-ui
 ## مستندات و پیش‌نمایش
 
 - [راهنمای اصلی اسکیل](skills/rtl-vibe-ui/SKILL.md)
-- [دموی رسمی](demo.html) — داده‌های فروش نمایشی هستند. فایل را می‌توانید آفلاین باز کنید. دمو از Vazirmatn نصب‌شده یا فونت جایگزین سیستم استفاده می‌کند و ظاهر آن ممکن است با تصاویر نسخهٔ قبلی متفاوت باشد.
+- [دموی رسمی](demo.html) را با فایل‌های همراه آفلاین باز کنید. نیازی به نصب فونت یا اتصال به سرویس بیرونی نیست.
+- [شواهد و راهنمای انتشار 1.2.0](docs/release-1.2.0.md)
 - [راهنمای آزمون‌های مرورگری](browser-check/README-BROWSER-TESTS.md)
 
 ## استفاده و ارزیابی

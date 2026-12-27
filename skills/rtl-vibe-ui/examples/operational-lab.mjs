@@ -196,13 +196,17 @@ function showDraft() {
   $("notes").value=draft.notes;
   $("selected").value=draft.selected ? draft.selected.name+" ("+draft.selected.id+")" : "";
   $("draft-scope").textContent=scopeLabel[current()];
+  clearTitleError();
+  $("form-status").textContent="";
+}
+function clearTitleError() {
   $("title-error").hidden=true;
   $("title").removeAttribute("aria-invalid");
-  $("form-status").textContent="";
+  $("title").removeAttribute("aria-describedby");
 }
 $("title").addEventListener("input",()=>{
   draft.title=$("title").value;
-  if (draft.title.trim()) { $("title-error").hidden=true; $("title").removeAttribute("aria-invalid"); }
+  if (draft.title.trim()) clearTitleError();
 });
 $("notes").addEventListener("input",()=>{ draft.notes=$("notes").value; });
 $("draft").addEventListener("submit",event=>{
@@ -210,6 +214,7 @@ $("draft").addEventListener("submit",event=>{
   if (!draft.title.trim()) {
     setTab(0);
     $("title-error").hidden=false;
+    $("title").setAttribute("aria-describedby","title-error");
     $("title").setAttribute("aria-invalid","true");
     $("form-status").textContent="اطلاعات الزامی را تکمیل کنید.";
     $("title").focus();

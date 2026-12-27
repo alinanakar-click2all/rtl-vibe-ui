@@ -1,15 +1,18 @@
 # RTL Vibe UI — official demo browser tests
 
-These tests exercise the **official** `../demo.html` (rather than a generated preview). They use Google Chrome when run locally and Playwright-managed Chromium in GitHub Actions.
+The main suite exercises the official demo and two labs in local Chrome or CI Chromium. The accessibility suite also runs in Firefox and WebKit. It checks the bundled font, keyboard focus, reflow and selected axe-core rules. Review incomplete results in the report attachments.
 
 ## Setup (Windows Git Bash)
 
 ```bash
-cd /d/Ai/rtl-vibe-ui
+# Start at repository root
 cd browser-check
 npm ci
+npx playwright install firefox webkit
 npm test
 ```
+
+To refresh the two 1.2 screenshots from the official demo, run `RTL_CAPTURE_PREVIEWS=1 npm test -- --project=chromium -g "official preview renders"` from browser-check in Git Bash. This replaces only the two versioned preview images.
 
 The official `demo.html` must have been promoted first (see `../docs/history/README-DEMO-PROMOTION.md`). If you want to validate the candidate **before** changing the tracked file, run from the repository root:
 

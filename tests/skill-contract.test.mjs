@@ -10,6 +10,18 @@ function read(path) {
 }
 const manifest = JSON.parse(read("manifest.json"));
 
+test("offline preview ships the declared WOFF2, face and redistribution notice", () => {
+  const font = manifest.previewFont;
+  const bytes = readFileSync(new URL(font.file, root));
+  assert.equal(bytes.toString("ascii", 0, 4), "wOF2");
+  assert.equal(bytes.readUInt32BE(8), bytes.length);
+  const css = read(font.stylesheet);
+  assert.ok(css.includes(font.family));
+  const src = css.match(/url\("([^"]+)"\)/)[1];
+  assert.equal(new URL(src, new URL(font.stylesheet, root)).href, new URL(font.file, root).href);
+  assert.ok(read(font.license).includes("SIL Open Font License, Version 1.1"));
+});
+
 test("installed templates and example match skill metadata and input contract", () => {
   const header = read(manifest.entrypoint).split(/^---\s*$/m)[1];
   assert.equal(header.match(/^name: (\S+)/m)[1], manifest.name);

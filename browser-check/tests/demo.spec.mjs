@@ -17,6 +17,7 @@ async function openDemo(page) {
   page.on('pageerror', error => exceptions.push(error.message));
   await page.goto(pathToFileURL(demoPath).href, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.app')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
   // Runtime exceptions are checked after the page has loaded.
   expect(exceptions, `Browser JavaScript exceptions: ${exceptions.join(' | ')}`).toEqual([]);
 }
@@ -32,6 +33,21 @@ async function saveEvidence(page, file) {
   mkdirSync(artifactsDir, { recursive: true });
   await page.screenshot({ path: join(artifactsDir, file), fullPage: true, animations: 'disabled' });
 }
+
+test('official preview renders the bundled Persian font before capture', async ({ page }) => {
+  for (const [label, width] of [['desktop', 1440], ['mobile', 400]]) {
+    await page.setViewportSize({width, height:900});
+    await openDemo(page);
+    const loaded = await page.evaluate(async () => {
+      const faces = await document.fonts.load('400 16px Vazirmatn', 'فروش ۱۲۳');
+      return faces.some(face => face.status === 'loaded');
+    });
+    expect(loaded).toBe(true);
+    if (process.env.RTL_CAPTURE_PREVIEWS === '1' && !process.env.DEMO_HTML) {
+      await page.screenshot({path:join(repoRoot,'docs/images', 'demo-1.2-' + label + '.png'), fullPage:true, animations:'disabled'});
+    }
+  }
+});
 
 test('official demo references and loads shared enhancement assets', async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 824 });
@@ -185,7 +201,7 @@ test('small dashboard text has AA contrast on its rendered surfaces', async ({ p
     if (theme === 'dark') await page.locator('#theme-toggle-top').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
-    for (const selector of ['.user-role', '.trend.up', '.notice strong']) {
+    for (const selector of ['.user-role', '.trend.up', '.notice strong', '.badge', '.pill.success', '.pill.pending', 'td:nth-child(3)']) {
       const ratio = await page.locator(selector).first().evaluate(element => {
         const channels = color => color.match(/[\d.]+/g).map(Number);
         const luminance = rgb => rgb.map(value => {

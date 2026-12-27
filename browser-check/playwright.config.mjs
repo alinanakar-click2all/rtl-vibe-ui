@@ -12,10 +12,13 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }]
   ],
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium', channel: process.env.CI ? undefined : 'chrome' } },
+    ...['firefox', 'webkit'].map(browserName => ({
+      name: browserName, testMatch: '**/accessibility.spec.mjs', use: { browserName }
+    }))
+  ],
   use: {
-    browserName: 'chromium',
-    // Local Windows: installed Google Chrome. GitHub CI: Playwright-managed Chromium.
-    channel: process.env.CI ? undefined : 'chrome',
     headless: true,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

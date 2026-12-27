@@ -1,6 +1,13 @@
 {
   "name": "rtl-vibe-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "previewFont": {
+    "family": "Vazirmatn",
+    "version": "33.003",
+    "stylesheet": "assets/fonts/vazirmatn.css",
+    "file": "assets/fonts/Vazirmatn.woff2",
+    "license": "assets/fonts/OFL.txt"
+  },
   "entrypoint": "SKILL.md",
   "promptVersion": "1.0.0",
   "prompts": {
