@@ -1,0 +1,30 @@
+name: RTL Audit preview
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'audit/**'
+      - 'scripts/audit-rtl.mjs'
+      - 'scripts/ci-audit.mjs'
+      - 'tests/audit-report.test.mjs'
+      - 'tests/rtl-audit-pilot.test.mjs'
+      - 'tests/ci-audit.test.mjs'
+      - '.github/workflows/rtl-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify the scoring policy and report boundary
+        run: node --test tests/audit-report.test.mjs tests/rtl-audit-pilot.test.mjs tests/ci-audit.test.mjs
+      - name: Summarize static RTL findings
+        run: node scripts/ci-audit.mjs site audit

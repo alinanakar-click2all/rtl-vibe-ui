@@ -68,3 +68,20 @@ th small{display:block;color:var(--muted);font-weight:400}
  .scorebox{background:#e3f3e8;border:1px solid #7fa49b}
  .scorebox,.scorebox p,.scorebox .row bdi{color:#073e39}
 }
+.overview{margin:18px 0}
+.overview h2{font-size:18px}
+.overview p{font-size:14px;margin:6px 0}
+.breakdown{margin-block:14px}
+.breakdown tbody td:nth-child(2){font-weight:750;color:#075a50}
+@media print{
+ .appendix{break-before:page;border-bottom:2px solid #006954;padding-bottom:8px;color:#075a50;direction:ltr;font-weight:700}
+ #paper h2{font-size:16pt;margin-block:12px 4px}
+ #paper article h3{color:#075a50}
+ #paper article p,#paper article bdi{font-size:10pt;line-height:1.55}
+ #paper article bdi{text-align:start;color:#355451}
+ #paper .overview p{font-size:10.5pt}
+ #paper th,#paper td{padding:4px 8px}
+ #paper table{font-size:10pt}
+ #paper .scorebox{background:#073e39}
+ #paper .scorebox,#paper .scorebox p,#paper .scorebox .row bdi{color:white}
+}

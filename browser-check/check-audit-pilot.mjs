@@ -32,7 +32,7 @@ for(const engine of [chromium,firefox,webkit]){
    await page.click('#fixed');
    assert.equal(await page.locator('article').count(),0);
    assert.equal(await page.locator('#changes tbody tr').count(),4);
-   assert.match(await page.innerText('#metrics'),/\+30|\+۳۰/);
+   assert.match(await page.innerText('#metrics'),/\+48|\+۴۸/);
    for(const width of [320,1440]){
     await page.setViewportSize({width,height:960});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

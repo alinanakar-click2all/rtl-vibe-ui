@@ -1,6 +1,6 @@
 'use strict';
 const rtlRules=(()=>{
- const version='0.1.0-alpha.2';
+ const version='0.1.0-alpha.3';
  const maxBytes=256*1024;
  const guide={
   'html-missing-dir':['جهت سند','برای سند فارسی یا عربی dir="rtl" را بررسی کنید.','Document direction','Check dir="rtl" on the Persian or Arabic document.'],
@@ -79,6 +79,6 @@ const rtlRules=(()=>{
   if(!/^(?:<!doctype\s+html\s*>\s*)?<html(?:\s|>)/i.test(text.replace(/<!--[^]*?-->/g,'').trim()))throw Error('format');
   return fromDocument(new DOMParser().parseFromString(text,'text/html'));
  }
- return {guide,check,maxBytes};
+ return {guide,check,maxBytes,fromDocument};
 })();
 if(typeof module!=='undefined')module.exports=rtlRules;

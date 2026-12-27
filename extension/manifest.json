@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "RTL Audit · Preview",
+  "description": "Review RTL layout signals on the current page locally, only when requested.",
+  "version": "0.1.0",
+  "version_name": "0.1.0-alpha.3",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "RTL Audit",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}
