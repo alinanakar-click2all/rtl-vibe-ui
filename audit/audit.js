@@ -225,7 +225,7 @@ function language(){
  id('language').textContent=t('English','فارسی');
  const body=t('مرورگر و زبان •\nتعداد یافته‌های نمونه •\nیک مورد مفید یا اشتباه •\nبازآزمایی پس از اصلاح •\nفقط دادهٔ ساختگی. کد، فایل یا اطلاعات تماس وارد نکنید.','Browser and locale •\nExample findings count •\nOne useful or misleading finding •\nRetest after correction •\nFictional data only. No code, files or contact details.');
  const url=new URL(id('feedback').href);
- url.searchParams.set('body',body);
+ url.searchParams.set('body','RTL Audit 0.1.0-alpha.3 · impact-v2\n'+body);
  id('feedback').href=url.href;
  render();
 }

@@ -11,6 +11,8 @@ Fixed، Security.
 
 ### Added
 
+- انتشار عمومی RTL Audit alpha.3، ثبت نسخه در فرم بازخورد و اجرای گردش کار RTL Audit روی شاخهٔ توسعه طبق [ADR 0009](docs/decisions/0009-audit-beta.md).
+
 - مدل impact-v2 برای گزارش RTL Audit 0.1.0-alpha.3، اولویت بازبینی، سقف جریمهٔ تکرار، خلاصهٔ مدیریتی و معیار پذیرش هر یافته. [تصمیم معماری](docs/decisions/0008-audit-impact.md)
 - نمونهٔ افزونهٔ Chrome با دسترسی موقت زبانه و گردش کار GitHub Actions با خلاصهٔ تجمیعی و دسترسی خواندن. [راهنما و نتایج](docs/product/audit-impact.md)
 
