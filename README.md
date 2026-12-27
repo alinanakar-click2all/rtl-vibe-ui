@@ -1,8 +1,14 @@
 # RTL Vibe UI
 
-[سایت فارسی](https://alinanakar-click2all.github.io/rtl-vibe-ui/) · [English website](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html) · [گالری تعاملی](https://alinanakar-click2all.github.io/rtl-vibe-ui/#gallery) · [آزمون پنج‌دقیقه‌ای](https://alinanakar-click2all.github.io/rtl-vibe-ui/#feedback) · [RTL Audit](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html)
+[![RTL Vibe UI | طراحی راست‌به‌چپ از اولین خط کد](https://alinanakar-click2all.github.io/rtl-vibe-ui/share/github-fa.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/)
 
-**[پیش‌انتشار 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1)** · [گالری](site/index.html#gallery) · [English](site/en.html) · [RTL Audit](site/audit.html) · [هویت بصری](site/identity.html) · [گزارش ارزیابی](docs/product/1.3.0/rc.md) · [بازخورد](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new?title=%5B1.3.0-rc.1%5D%20Feedback)
+[دموی فارسی](https://alinanakar-click2all.github.io/rtl-vibe-ui/#demo) · [English demo](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#demo) · [گالری مقایسه](https://alinanakar-click2all.github.io/rtl-vibe-ui/#gallery) · [ممیزی RTL](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html)
+
+Build and review Persian, Arabic and bilingual interfaces with an open-source agent skill. [Try the five-minute test](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#feedback) or [download the stable skill](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0).
+
+**دعوت از ۱۰ آزمایش‌کننده** — در دمو عبارت `INV-27` را جست‌وجو کنید. سفارش گران‌تر را با صفحه‌کلید باز کنید، با Escape برگردید و زبان را تغییر دهید. [نتیجه را با دادهٔ ساختگی گزارش کنید](https://alinanakar-click2all.github.io/rtl-vibe-ui/#feedback).
+
+[نصب پایدار 1.2.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0) · [آزمایش 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1) · [هویت بصری](site/identity.html) · [گزارش ارزیابی](docs/product/1.3.0/rc.md)
 
 برای اجرای آفلاین، بستهٔ سایت را کامل استخراج و `index.html` را باز کنید. برای نسخهٔ انگلیسی از `en.html` استفاده کنید.
 
