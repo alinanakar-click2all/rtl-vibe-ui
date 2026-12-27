@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import rules from '../audit/rules.js';
+const cli=fileURLToPath(new URL('../scripts/audit-rtl.mjs',import.meta.url));
+test('read real CLI errors and warnings without disclosing paths or code',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'rtl-audit-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ await writeFile(join(dir,'private-name.html'),'<html lang="ar"><input type="email" class="ml-4"><style>.demo{margin-left:1rem}</style></html>');
+ const result=spawnSync(process.execPath,[cli,dir,'--json'],{encoding:'utf8'});
+ assert.equal(result.status,1);
+ const report=rules.check(result.stdout);
+ assert.equal(report.findings.length,4);
+ assert.doesNotMatch(JSON.stringify(report),/private-name|ml-4|margin-left|message|email|\.html/);
+ assert.equal(report.findings[0].line,1);
+});
+test('bad input is not a clean result',()=>{
+ for(const data of ['','{','{"error":"IO"}','{"scanned":0,"findings":[]}', 'X'.repeat(262145)])assert.throws(()=>rules.check(data));
+ const data={scanned:1,changedFiles:0,errors:0,warnings:0,findings:[]};
+ assert.equal(rules.check(JSON.stringify(data)).findings.length,0);
+ data.findings.push({file:'test',rule:'input-direction-review',line:1,column:1,severity:'warning'});
+ assert.throws(()=>rules.check(JSON.stringify(data)));
+ data.warnings=1;
+ data.findings[0].rule='__proto__';
+ assert.throws(()=>rules.check(JSON.stringify(data)));
+});

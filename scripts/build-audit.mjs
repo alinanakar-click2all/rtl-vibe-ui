@@ -1,0 +1,13 @@
+import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+const root=new URL('../',import.meta.url);
+const out=process.argv[2];
+if(!out)throw Error('Provide a fresh destination');
+await mkdir(out);
+await mkdir(join(out,'fonts'));
+const fontPath='skills/rtl-vibe-ui/assets/fonts/';
+const page=await readFile(new URL('audit/index.html',root),'utf8');
+await writeFile(join(out,'index.html'),page.replace('../'+fontPath,'fonts/'));
+for(const name of ['audit.css','audit.js','rules.js','README.md','pilot.md'])await copyFile(new URL('audit/'+name,root),join(out,name));
+for(const name of ['Vazirmatn.woff2','OFL.txt','vazirmatn.css'])await copyFile(new URL(fontPath+name,root),join(out,'fonts',name));
+await copyFile(new URL('LICENSE',root),join(out,'LICENSE.txt'));
