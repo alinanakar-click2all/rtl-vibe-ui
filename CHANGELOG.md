@@ -9,7 +9,7 @@ Fixed، Security.
 
 ## [Unreleased]
 
-## [1.2.0] - آمادهٔ انتشار
+## [1.2.0] - 2026-12-27
 
 ### Added
 
@@ -88,7 +88,8 @@ Fixed، Security.
 - `assets/tailwind-tokens.css` — توکن‌های معنایی Tailwind v4
 - نمونه دموی `demo.html` با حالت تاریک و جابه‌جایی RTL/LTR
 
-[Unreleased]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.0.0
