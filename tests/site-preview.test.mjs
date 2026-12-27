@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+
+test('build six canonical pages with matching preview images and language partners',async t=>{
+ const root=await mkdtemp(join(tmpdir(),'rtl-preview-'));
+ t.after(()=>rm(root,{recursive:true,force:true}));
+ const output=join(root,'public');
+ execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/build-site.mjs',import.meta.url)),output]);
+ const base='https://alinanakar-click2all.github.io/rtl-vibe-ui/';
+ const xml=await readFile(join(output,'sitemap.xml'),'utf8');
+ const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(new Set(urls).size,6);
+ for(const [fa,en] of [['','en.html'],['audit.html','audit-en.html'],['identity.html','identity-en.html']]){
+  for(const file of [fa,en]){
+   const html=await readFile(join(output,file||'index.html'),'utf8');
+   assert(urls.includes(base+file));
+   assert(html.includes('rel="canonical" href="'+base+file+'"'));
+   assert(html.includes('property="og:url" content="'+base+file+'"'));
+   assert(html.includes('hreflang="fa" href="'+base+fa+'"'));
+   assert(html.includes('hreflang="en" href="'+base+en+'"'));
+   assert.equal(html.match(/name="description"/g)?.length,1);
+   const img='share/'+(file.startsWith('audit')?'audit':'home')+'-'+(file===en?'en':'fa')+'.png';
+   for(const tag of ['property="og:image"','name="twitter:image"'])assert(html.includes(tag+' content="'+base+img+'"'));
+   const png=await readFile(join(output,img));
+   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+  }
+ }
+});
