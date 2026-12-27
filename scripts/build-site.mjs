@@ -78,7 +78,7 @@ await writeFile(join(dest,'extension-test.html'),demo.replace('../skills/rtl-vib
 
 const pro=join(dest,'pro');
 await mkdir(pro);
-for(const file of ['index.html','pricing.html','pricing.js','pro.css','dashboard.js','demo.js']){
+for(const file of ['index.html','pricing.html','pricing.js','projects.js','pro.css','dashboard.js','demo.js']){
  await copyFile(new URL('pro/'+file,repo),join(pro,file));
 }
 for(const file of ['audit/rules.js','extension/visual.js','extension/mark.svg']){

@@ -21,6 +21,9 @@ test('build eight canonical pages with matching preview images and language part
   assert((await readFile(join(output,f),'utf8')).includes('RTL Audit'));
  }
  assert(urls.includes(base+'extension-privacy.html'));
+ assert((await readFile(join(output,'pro/index.html'),'utf8')).includes('src="projects.js"'));
+ assert((await readFile(join(output,'pro/projects.js'),'utf8')).includes('history.replaceState'));
+ assert((await readFile(join(output,'pro/pricing.js'),'utf8')).includes('mailto:'));
  assert(urls.includes(base+'extension-test.html'));
  assert((await readFile(join(output,'extension-test.html'),'utf8')).includes('href="fonts/vazirmatn.css"'));
  assert((await readFile(join(output,'extension-privacy.html'),'utf8')).includes('id="en"'));

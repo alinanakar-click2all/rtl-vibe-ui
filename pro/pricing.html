@@ -12,11 +12,13 @@
 </div>
 <form id="trial" class="card">
 <h2>درخواست آزمایش Pro</h2>
-<p>درخواست با حساب GitHub شما عمومی خواهد بود. فقط سه انتخاب پایین در پیش‌نویس قرار می‌گیرند. نام، ایمیل، نشانی پروژه و گزارش را وارد نکنید. پاسخ در همان گفت‌وگو داده می‌شود.</p>
+<p>برای شروع، نقش و نیاز خود را انتخاب کنید. فقط این سه انتخاب در پیش‌نویس قرار می‌گیرند. گزارش مشتری، رمز یا نشانی پروژه را اضافه نکنید.</p>
+<label>روش تماس<select required id="channel"><option value="">انتخاب کنید</option><option value="mail">ایمیل خصوصی</option><option value="github">گفت‌وگوی عمومی در GitHub</option></select></label>
+<p id="method" role="status"></p>
 <label>نقش<select required id="role"><option value="">انتخاب کنید</option><option>توسعه‌دهنده</option><option>طراح</option><option>آزمونگر</option><option>مدیر محصول</option></select></label>
 <label>اولویت<select required id="need"><option value="">انتخاب کنید</option><option>مقایسهٔ نسخه‌ها</option><option>گزارش با برند مشتری</option><option>کنترل واکنش‌گرایی</option></select></label>
 <label>دفعات استفاده<select required id="frequency"><option value="">انتخاب کنید</option><option>یک‌بار</option><option>هفتگی</option><option>ماهانه</option></select></label>
-<label><input required type="checkbox">می‌دانم درخواست نهایی در GitHub عمومی است.</label>
+<label><input required type="checkbox"><span id="consent">روش تماس و محتوای پیش‌نویس را تأیید می‌کنم.</span></label>
 <button class="primary">ساخت پیش‌نویس</button>
-<div id="preview" hidden aria-live="polite"><p id="summary"></p><a id="send" class="cta" rel="noreferrer" target="_blank">بازبینی و ثبت در GitHub ↗</a><p>هنوز ارسال نشده است. در GitHub با انتخاب Create ثبت نهایی می‌شود.</p></div>
-</form></main></body></html>
+<div id="preview" hidden aria-live="polite"><p id="summary"></p><a id="send" class="cta" rel="noreferrer" target="_blank"></a><p id="next"></p></div>
+</form><footer>تماس تجاری · <a dir="ltr" href="mailto:ali.nanakar@gmail.com">ali.nanakar@gmail.com</a></footer></main></body></html>

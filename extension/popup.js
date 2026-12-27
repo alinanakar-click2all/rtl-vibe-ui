@@ -81,6 +81,8 @@ byId('erase').onclick=()=>update('clear');
 function render(){
  historyView();
  byId('metrics').hidden=!summary;
+ byId('bridge').hidden=!summary;
+ byId('openPro').removeAttribute('href');
  byId('intro').hidden=!!summary;
  document.documentElement.lang=en?'en':'fa';
  document.documentElement.dir=en?'ltr':'rtl';
@@ -99,6 +101,11 @@ function render(){
  }
  state.textContent=t('امتیاز ایستا ','Static score ')+ltr(summary.score+' / 100')+' · '+(summary.errors+summary.warnings)+t(' یافتهٔ ایستا',' static findings');
  const v=summary.visual;
+ const snapshot={width:v.width,height:v.height,score:summary.score,excess:v.excess,
+  groups:[...summary.groups,...v.groups].map(({rule,count})=>[rule,count])};
+ byId('openPro').href='https://alinanakar-click2all.github.io/rtl-vibe-ui/pro/index.html#scan='+encodeURIComponent(JSON.stringify(snapshot));
+ byId('openPro').textContent=t('باز کردن خلاصه در داشبورد Pro ↗','Open summary in Pro ↗');
+ byId('notice').textContent=t('فقط ابعاد، امتیاز، سرریز و شمارش قواعد. نشانی و متن صفحه منتقل نمی‌شود.','Only size, score, overflow and rule counts. No page URL or text.');
  const count=v.groups.reduce((n,g)=>n+g.count,0);
  byId('state').textContent+=' · '+count+t(' دیداری',' visual');
  const score=byId('score');

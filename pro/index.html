@@ -5,12 +5,23 @@
 <title>RTL Audit Pro | مقایسهٔ نسخه‌ها</title>
 <link rel="stylesheet" href="fonts/vazirmatn.css"><link rel="stylesheet" href="pro.css">
 <script defer src="rules.js"></script><script defer src="visual.js"></script><script defer src="demo.js"></script><script defer src="dashboard.js"></script>
+<script defer src="projects.js"></script>
 </head><body>
 <header><div class="wrap bar"><strong dir="ltr"><img src="mark.svg" width="36" alt=""> RTL Audit <em>PRO</em></strong><a href="pricing.html">تعرفه و درخواست آزمایش ←</a></div></header>
 <main class="wrap">
 <div class="bar heading"><div><small id="source"></small><h1>مقایسهٔ دو نسخه</h1></div>
 <div class="actions"><button id="reset">نمونه</button><button id="load">باز کردن JSON</button><input id="file" type="file" accept=".json" hidden><button class="primary" id="print">چاپ / ذخیرهٔ PDF</button></div></div>
 <div role="alert" id="error"></div>
+<section id="workspace">
+<div class="bar"><strong>پروژه‌های این مرورگر</strong><button id="manage" aria-expanded="false" aria-controls="library">ذخیره و مدیریت</button></div>
+<div id="library" hidden>
+<p class="hint">فقط نام مستعار و آمار ذخیره می‌شوند. از نام واقعی یا اطلاعات محرمانه استفاده نکنید. داده‌ها با حذف دادهٔ سایت از بین می‌روند.</p>
+<label>نام مستعار پروژه<input maxlength="48" id="alias" autocomplete="off" placeholder="مثلاً فروشگاه آزمایشی"></label>
+<button id="saveProject" class="primary">ثبت نتیجه در پروژه</button>
+<div id="records"></div></div><div role="status" id="status"></div>
+</section>
+<section id="snapshot" hidden><div class="bar"><h2>بررسی یک صفحه با افزونه</h2><b id="viewport" dir="ltr"></b></div>
+<div id="scanStats"></div><div id="scanRules"></div><p class="hint">این خلاصهٔ یک بررسی است. برای مقایسهٔ سه عرض، فایل خروجی ابزار محلی را باز کنید.</p></section>
 <div class="layout"><section>
 <div class="brand"><img id="logo" hidden alt=""><div><strong id="customer"></strong><p id="project"></p></div><b dir="ltr">RTL Audit Pro</b></div>
 <div class="bar"><h2>تغییر یافته‌ها</h2><div id="widths" class="actions" aria-label="عرض نما"></div></div>
@@ -32,7 +43,7 @@
 <label>رنگ برند<input type="color" id="color" value="#08685a"></label>
 <label>نشان مشتری (PNG یا JPEG)<input type="file" id="upload" accept="image/png,image/jpeg"></label>
 <button id="remove">حذف نشان</button>
-<p class="hint">نشان تا ۱ مگابایت. اطلاعات در این صفحه ذخیره یا ارسال نمی‌شود. گزارش چاپی شامل همهٔ عرض‌ها و وضعیت‌هاست.</p>
+<p class="hint">نشان تا ۱ مگابایت. اطلاعات برند و تصاویر فقط در حافظهٔ این صفحه می‌مانند. گزارش چاپی شامل همهٔ عرض‌ها و وضعیت‌هاست.</p>
 <details><summary>چگونه سایت خودم را بررسی کنم؟</summary>
 <p>در نسخهٔ محلی پروژه با Chromium و وابستگی‌های browser-check، دو نشانی مجاز را به این ترتیب اجرا کنید.</p>
 <code dir="ltr">node browser-check/pro.mjs BEFORE_URL AFTER_URL output</code>

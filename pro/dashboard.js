@@ -80,6 +80,11 @@ function render(print=false){
 }
 function change(input,sample){
  data=validate(input);
+ document.querySelector('.layout').hidden=false;
+ $('snapshot').hidden=true;
+ document.querySelector('h1').textContent='مقایسهٔ دو نسخه';
+ $('print').disabled=false;
+ document.dispatchEvent(new Event('comparison'));
  $('source').textContent=(sample?'نمونهٔ تمرینی':'گزارش واردشده')+' · سه عرض · '+new Date().toLocaleDateString('fa');
  $('error').textContent='';$('filter').value='all';width=320;render();
 }

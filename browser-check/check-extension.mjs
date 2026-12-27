@@ -90,11 +90,20 @@ try{
   click('dismiss');
   for(let i=0;i<80&&!document.getElementById('dismiss').hidden;i++)await new Promise(r=>setTimeout(r,50));
   locate.click();await wait();
-  return {first,second,saved,rules:Array.from(document.querySelectorAll('[data-rule]'),b=>b.dataset.rule),overflow:document.documentElement.scrollWidth>innerWidth};
+  return {first,second,saved,bridge:document.getElementById('openPro')?.href,rules:Array.from(document.querySelectorAll('[data-rule]'),b=>b.dataset.rule),overflow:document.documentElement.scrollWidth>innerWidth};
  }
  const params={expression:'('+checkPopup.toString()+')()',awaitPromise:true,returnByValue:true};
  await cdp.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id:1,method:'Runtime.evaluate',params})});
  const result=await received;
+ if(manifest.version==='0.3.1'){
+  const link=new URL(result.bridge);
+  assert.equal(link.origin+link.pathname+link.search,'https://alinanakar-click2all.github.io/rtl-vibe-ui/pro/index.html');
+  const payload=JSON.parse(decodeURIComponent(link.hash.slice(6)));
+  assert.deepEqual(Object.keys(payload).sort(),['excess','groups','height','score','width']);
+  assert.equal(payload.score,56);
+  assert.equal(payload.groups.length,7);
+  assert.doesNotMatch(JSON.stringify(payload),/private|fixture|example|https/);
+ }
  assert.match(result.first,/56/);
  assert.equal(result.rules.length,7);
  assert.equal(result.overflow,false);

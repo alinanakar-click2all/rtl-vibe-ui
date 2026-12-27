@@ -1,4 +1,13 @@
 *{box-sizing:border-box}body{--accent:#08685a;background:#f3f6f4;color:#123733;margin:0;font:15px/1.8 Vazirmatn,sans-serif}
+[hidden]{display:none!important}
+#workspace{margin:0 0 16px;padding:12px 20px}
+#records details{border-top:1px solid #dce5df;padding-top:12px;overflow-wrap:anywhere}
+#records .bar{margin-top:8px;justify-content:flex-start}
+#records span{margin-inline-end:auto}
+#status:not(:empty),#method:not(:empty){border-radius:8px;background:#eef7f1;padding:10px;margin-top:8px;overflow-wrap:anywhere}
+#scanStats{padding:18px;border-radius:12px;background:#073e39;color:white;margin-bottom:12px;font-size:19px}
+footer{padding:12px 0 36px}
+@media print{#workspace{display:none!important}}
 .wrap{width:min(1160px,93%);margin:auto}header{background:#073e39;color:#fff;padding:16px 0}
 .bar,.actions,.brand,header strong{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}
 header strong{font-size:22px;letter-spacing:-.6px}em{font:700 11px sans-serif;letter-spacing:1px;color:#073e39;background:#bff7d4;padding:4px 7px;border-radius:5px}

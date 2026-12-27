@@ -47,6 +47,23 @@ try{
  await page.evaluate(()=>document.fonts.ready);
  assert.match(await page.locator('#findings').innerText(),/کنتراست/);
  await page.screenshot({path:join(output,'dashboard.png'),fullPage:true});
+ await page.goto(host+'pro/index.html?check=1#scan='+encodeURIComponent(JSON.stringify({
+  score:56,width:1280,height:800,excess:12,groups:[['contrast',2]]
+ })));
+ await page.locator('#snapshot').waitFor();
+ assert(!page.url().includes('#'));
+ assert.match(await page.locator('#scanStats').innerText(),/56/);
+ assert(await page.locator('.layout').isHidden());
+ await page.locator('#manage').click();
+ await page.locator('#alias').fill('sample');
+ await page.locator('#saveProject').click();
+ await page.reload();
+ await page.locator('#manage').click();
+ await page.locator('#records summary').click();
+ await page.getByText('باز کردن',{exact:true}).click();
+ assert(await page.locator('#snapshot').isVisible());
+ await page.locator('#reset').click();
+ await page.locator('#manage').click();
  await page.locator('#filter').selectOption('new');
  assert.match(await page.locator('#findings').innerText(),/ثبت نشده/);
  await page.locator('#widths button').last().click();
@@ -60,6 +77,15 @@ try{
  await page.locator('#color').fill('#006954');
  await page.locator('#upload').setInputFiles('extension/icons/128.png');
  await page.locator('#logo').waitFor();
+ await page.locator('#manage').click();
+ await page.locator('#saveProject').click();
+ const stored=await page.evaluate(()=>localStorage.getItem('rtl-audit.projects.v1'));
+ assert.equal(JSON.parse(stored).length,2);
+ assert.doesNotMatch(stored,/base64|RTL Vibe UI|data:image/);
+ await page.locator('#records summary').click();
+ page.once('dialog',dialog=>dialog.accept());
+ await page.getByText('حذف نتیجه',{exact:true}).first().click();
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('rtl-audit.projects.v1')).length),1);
  await page.emulateMedia({media:'print'});
  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
  await page.evaluate(()=>Promise.all(Array.from(document.images,i=>i.decode())));
@@ -75,7 +101,8 @@ try{
  }
  await page.locator('form button').click();
  assert(await page.locator('#preview').isHidden());
- for(const s of await page.locator('select').all())await s.selectOption({index:1});
+ for(const s of await page.locator('select:not(#channel)').all())await s.selectOption({index:1});
+ await page.locator('#channel').selectOption('github');
  await page.locator('[type="checkbox"]').check();
  await page.locator('form button').click();
  const url=new URL(await page.locator('#send').getAttribute('href'));
@@ -83,6 +110,12 @@ try{
  assert.match(url.searchParams.get('body'),/توسعه‌دهنده/);
  await page.locator('[type="checkbox"]').uncheck();
  assert(await page.locator('#preview').isHidden());
+ if(await page.locator('#channel option[value=mail]').isEnabled()){
+  await page.locator('#channel').selectOption('mail');
+  await page.locator('[type="checkbox"]').check();
+  await page.locator('form button').click();
+  assert.match(await page.locator('#send').getAttribute('href'),/^mailto:[^?]+@[^?]+\?subject=/);
+ }
  await page.screenshot({path:join(output,'pricing.png'),fullPage:true});
  assert.deepEqual(errors,[]);
  console.log('Dashboard, pricing, trial, evidence and print passed');
