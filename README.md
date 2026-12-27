@@ -1,5 +1,15 @@
 # RTL Vibe UI
 
+[![RTL Vibe UI | طراحی راست‌به‌چپ از اولین خط کد](https://alinanakar-click2all.github.io/rtl-vibe-ui/share/github-fa.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/)
+
+[دموی فارسی](https://alinanakar-click2all.github.io/rtl-vibe-ui/#demo) · [English demo](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#demo) · [گالری مقایسه](https://alinanakar-click2all.github.io/rtl-vibe-ui/#gallery) · [ممیزی RTL](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html)
+
+Build and review Persian, Arabic and bilingual interfaces with an open-source agent skill. [Try the five-minute test](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#feedback) or [download the stable skill](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0).
+
+**دعوت از ۱۰ آزمایش‌کننده** — در دمو عبارت `INV-27` را جست‌وجو کنید. سفارش گران‌تر را با صفحه‌کلید باز کنید، با Escape برگردید و زبان را تغییر دهید. [نتیجه را با دادهٔ ساختگی گزارش کنید](https://alinanakar-click2all.github.io/rtl-vibe-ui/#feedback).
+
+[نصب پایدار 1.2.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0) · [آزمایش 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1)
+
 **اسکیل جامع طراحی و کدنویسی UI راست‌به‌چپ برای ایجنت‌های هوش مصنوعی.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
