@@ -27,7 +27,7 @@ jobs:
           node-version: "24"
 
       - name: Install skills-ref
-        run: python -m pip install --quiet skills-ref
+        run: python -m pip install --quiet skills-ref==0.1.1
 
       - name: Validate skill structure
         run: agentskills validate ./skills/rtl-vibe-ui
@@ -46,6 +46,9 @@ jobs:
           VERSION=$(grep -oP 'version: "\K[^"]+' skills/rtl-vibe-ui/SKILL.md | head -1)
           grep -Fq "## [$VERSION]" CHANGELOG.md
           echo "Version $VERSION found in CHANGELOG."
+
+      - name: Check packaged skill contract
+        run: node --test tests/skill-contract.test.mjs
 
       - name: Run RTL audit tests
         run: node --test tests/audit-rtl.test.mjs

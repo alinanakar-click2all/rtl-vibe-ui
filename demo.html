@@ -6,16 +6,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>آرمان — دموی کامل rtl-vibe-ui</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 /* ==========================================================================
    ۱) توکن‌های معنایی (Semantic Tokens) - الهام گرفته از tailwind-tokens.css
    ========================================================================== */
 :root {
   color-scheme: light;
-  --font-sans: "Vazirmatn", "Vazir", system-ui, sans-serif;
+  --font-sans: "Vazirmatn", "Vazir", Tahoma, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
 
   /* پالت بومی (Primitives) */
@@ -374,7 +371,7 @@ td code { direction: ltr; unicode-bidi: embed; font-family: var(--font-mono); fo
   <span>|</span>
   <span>برای تست Logical Properties جهت را تغییر دهید:</span>
   <div class="actions">
-    <button id="dir-toggle" title="تغییر جهت صفحه">RTL</button>
+    <button id="dir-toggle" aria-label="تغییر جهت صفحه، جهت فعلی RTL">RTL</button>
     <button id="theme-toggle-top" title="حالت تاریک/روشن">☾ تاریک</button>
   </div>
 </div>
@@ -495,8 +492,8 @@ td code { direction: ltr; unicode-bidi: embed; font-family: var(--font-mono); fo
           <button class="tab" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview">نمای کلی</button>
           <button class="tab" role="tab" aria-selected="false" aria-controls="panel-orders" id="tab-orders">سفارش‌ها</button>
         </div>
-        <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">نمای کلی فروشگاه — آمار کلیدی و نمودارهای پیشرفت در این بخش نمایش داده می‌شوند.</div>
-        <div class="tab-panel" role="tabpanel" id="panel-orders" aria-labelledby="tab-orders" hidden>فهرست کامل سفارش‌ها با امکان فیلتر بر اساس وضعیت، تاریخ، و مبلغ.</div>
+        <div class="tab-panel" role="tabpanel" tabindex="0" id="panel-overview" aria-labelledby="tab-overview">نمای کلی فروشگاه — آمار کلیدی و نمودارهای پیشرفت در این بخش نمایش داده می‌شوند.</div>
+        <div class="tab-panel" role="tabpanel" tabindex="0" id="panel-orders" aria-labelledby="tab-orders" hidden>فهرست کامل سفارش‌ها با امکان فیلتر بر اساس وضعیت، تاریخ، و مبلغ.</div>
       </section>
 
       <!-- Grid: Table + Chat -->
@@ -582,7 +579,7 @@ td code { direction: ltr; unicode-bidi: embed; font-family: var(--font-mono); fo
           </div>
           <div class="field">
             <label for="f-phone">شماره تلفن</label>
-            <input id="f-phone" type="tel" dir="ltr" placeholder="+98 912 000 0000" />
+            <input id="f-phone" type="tel" dir="ltr" placeholder="09120000000" aria-describedby="phone-hint" />
             <p class="field-error" id="phone-hint">شماره باید ۱۱ رقم باشد.</p>
           </div>
         </form>
@@ -672,6 +669,7 @@ const dirBtn = document.getElementById("dir-toggle");
 dirBtn.addEventListener("click", () => {
   root.dir = root.dir === "rtl" ? "ltr" : "rtl";
   dirBtn.textContent = root.dir.toUpperCase();
+  dirBtn.setAttribute("aria-label", "تغییر جهت صفحه، جهت فعلی " + dirBtn.textContent);
 });
 
 /* Modal, Drawer, Tabs, Accordion: handled by assets/demo-enhancements.js. */

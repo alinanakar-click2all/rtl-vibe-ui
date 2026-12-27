@@ -24,7 +24,7 @@
 
 ## تست
 
-- [ ] `skills-ref validate ./skills/rtl-vibe-ui` پاس می‌شود
+- [ ] `agentskills validate ./skills/rtl-vibe-ui` پاس می‌شود
 - [ ] نمونه دمو در RTL و LTR بررسی شده
 - [ ] حالت تاریک بررسی شده
 - [ ] تست کیبورد (Tab/Shift+Tab) انجام شده

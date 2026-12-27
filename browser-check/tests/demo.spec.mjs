@@ -145,6 +145,32 @@ for (const width of [400, 320]) {
   });
 }
 
+test('offline demo keeps named controls and keyboard access in both directions', async ({ page }) => {
+  const outbound = [];
+  await page.route(/^https?:/, route => {
+    outbound.push(route.request().url());
+    return route.abort();
+  });
+  await page.setViewportSize({ width: 320, height: 720 });
+  await openDemo(page);
+  for (const dir of ['RTL', 'LTR']) {
+    const toggle = page.getByRole('button', { name: 'تغییر جهت صفحه، جهت فعلی ' + dir });
+    await expect(toggle).toBeVisible();
+    await page.getByRole('tab', { name: 'سفارش‌ها' }).focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('tabpanel', { name: 'سفارش‌ها' })).toBeFocused();
+    await page.locator('#open-modal').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'افزودن محصول جدید' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#open-modal')).toBeFocused();
+    await expect(page.getByRole('textbox', { name: 'شماره تلفن' })).toBeVisible();
+    await toggle.click();
+  }
+  expect(outbound).toEqual([]);
+});
+
 test('phone input is associated with a descriptive hint', async ({ page }) => {
   await openDemo(page);
   await expect(page.locator('#phone-hint')).toHaveCount(1);

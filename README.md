@@ -53,5 +53,16 @@ npx skills add alinanakar-click2all/rtl-vibe-ui --skill rtl-vibe-ui
 ## مستندات و پیش‌نمایش
 
 - [راهنمای اصلی اسکیل](skills/rtl-vibe-ui/SKILL.md)
-- [دموی رسمی](demo.html) — داده‌های فروش نمایشی هستند.
+- [دموی رسمی](demo.html) — داده‌های فروش نمایشی هستند. فایل را می‌توانید آفلاین باز کنید. دمو از Vazirmatn نصب‌شده یا فونت جایگزین سیستم استفاده می‌کند و ظاهر آن ممکن است با تصاویر نسخهٔ قبلی متفاوت باشد.
 - [راهنمای آزمون‌های مرورگری](browser-check/README-BROWSER-TESTS.md)
+
+## استفاده و ارزیابی
+
+پس از نصب، از ایجنت بخواهید «با `$rtl-vibe-ui` فقط فاصلهٔ قبل از برچسب را در `.label { margin-left: 8px }` برای فارسی و انگلیسی بررسی کن. فایل را تغییر نده.»
+در [پاسخ نمونه](skills/rtl-vibe-ui/examples/review.md) پیشنهاد اصلاح از تغییر واقعی و بررسی ایستا از آزمون مرورگر جدا شده است.
+
+برای استفاده از تغییرات منتشرنشده، پوشهٔ محلی `skills/rtl-vibe-ui/` را با منابع همراه در اختیار میزبان قرار دهید. [مانیفست](skills/rtl-vibe-ui/manifest.json) قرارداد داخلی پروژه است. درخواست متنی کافی است.
+
+- [پرامپت اصلی](skills/rtl-vibe-ui/prompts/main.md) و [بازبینی](skills/rtl-vibe-ui/prompts/review.md)
+- [معماری](docs/architecture.md)، [امنیت و حریم خصوصی](docs/security.md) و [برنامه آزمون](docs/test-plan.md)
+- [تحلیل شکاف و نقشه تغییرات](docs/gap-analysis.md)، [تحویل و اولویت‌ها](docs/delivery.md) و [تغییرات](CHANGELOG.md)
