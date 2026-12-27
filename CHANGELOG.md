@@ -11,6 +11,8 @@ Fixed، Security.
 
 ### Added
 
+- نسخهٔ محلی RTL Audit 0.1.0-alpha.2 با امتیاز آزمایشی static-v1، مبنای موقت، مقایسهٔ تعداد بر اساس قاعده و شدت، JSON تکمیلی و چاپ دوزبانه برای ذخیرهٔ PDF.
+
 - [RTL Audit آزمایشی](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) در مسیر مستقل با پیوند از صفحات معرفی و خدمت، پشتیبانی از زبان ورودی، نقشهٔ سایت و [فراخوان عمومی ۱۰ آزمایش‌کننده](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7). [ADR 0007](docs/decisions/0007-audit-public.md)
 
 - [RTL Audit 0.1.0-alpha.1](audit/README.md) با رابط آفلاین فارسی و انگلیسی، تحلیل HTML، ورود گزارش خط فرمان، نمونهٔ اصلاح‌شده، خروجی بدون نام و مسیر فایل، [آزمون داوطلبانه](audit/pilot.md) و [آزمون سه مرورگر](docs/product/rtl-audit-alpha.md). شاخهٔ آزمایشی مستقل از بستهٔ اسکیل است. برنامهٔ جذب و برآورد اقتصادی در اسناد داخلی جدا نگهداری می‌شوند.

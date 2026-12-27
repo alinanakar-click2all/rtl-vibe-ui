@@ -1,6 +1,6 @@
 'use strict';
 const rtlRules=(()=>{
- const version='0.1.0-alpha.1';
+ const version='0.1.0-alpha.2';
  const maxBytes=256*1024;
  const guide={
   'html-missing-dir':['جهت سند','برای سند فارسی یا عربی dir="rtl" را بررسی کنید.','Document direction','Check dir="rtl" on the Persian or Arabic document.'],
@@ -23,6 +23,7 @@ const rtlRules=(()=>{
   const findings=data.findings.map(item=>{
    const {file,line,column,rule,severity}=item||{};
    if(!file||typeof file!=='string'||!positive(line)||!positive(column)||!imported.has(rule)||!['error','warning'].includes(severity))throw Error('json');
+   if((severity==='error')!==['html-missing-dir','file-too-large'].includes(rule))throw Error('json');
    if(!files.has(file))files.set(file,files.size+1);
    return {rule,severity,file:files.get(file),line,column};
   });

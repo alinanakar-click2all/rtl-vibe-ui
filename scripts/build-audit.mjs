@@ -8,6 +8,6 @@ await mkdir(join(out,'fonts'));
 const fontPath='skills/rtl-vibe-ui/assets/fonts/';
 const page=await readFile(new URL('audit/index.html',root),'utf8');
 await writeFile(join(out,'index.html'),page.replace('../'+fontPath,'fonts/'));
-for(const name of ['audit.css','audit.js','rules.js','README.md','pilot.md'])await copyFile(new URL('audit/'+name,root),join(out,name));
+for(const name of ['audit.css','audit.js','rules.js','report.js','README.md','pilot.md'])await copyFile(new URL('audit/'+name,root),join(out,name));
 for(const name of ['Vazirmatn.woff2','OFL.txt','vazirmatn.css'])await copyFile(new URL(fontPath+name,root),join(out,'fonts',name));
 await copyFile(new URL('LICENSE',root),join(out,'LICENSE.txt'));

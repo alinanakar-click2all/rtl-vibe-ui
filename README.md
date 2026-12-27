@@ -1,6 +1,6 @@
 # RTL Vibe UI
 
-**RTL Audit 0.1.0-alpha.1** · [راهنمای ابزار محلی](audit/README.md) · [آزمون پنج‌دقیقه‌ای ممیزی](audit/pilot.md) · [نتیجهٔ اعتبارسنجی](docs/product/rtl-audit-alpha.md)
+**RTL Audit** · [آزمون عمومی alpha.1](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) · [فراخوان داوطلبان](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7) · [راهنمای گزارش محلی alpha.2](audit/README.md) · [نتیجهٔ اعتبارسنجی](docs/product/rtl-audit-alpha.md)
 
 [![RTL Vibe UI | طراحی راست‌به‌چپ از اولین خط کد](https://alinanakar-click2all.github.io/rtl-vibe-ui/share/github-fa.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/)
 

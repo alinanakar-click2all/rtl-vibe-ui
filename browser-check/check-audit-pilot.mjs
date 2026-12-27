@@ -28,14 +28,31 @@ for(const engine of [chromium,firefox,webkit]){
    }
    const violations=await page.evaluate(async()=> (await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
    assert.deepEqual(violations,[]);
+   await page.click('#pin');
    await page.click('#fixed');
    assert.equal(await page.locator('article').count(),0);
+   assert.equal(await page.locator('#changes tbody tr').count(),4);
+   assert.match(await page.innerText('#metrics'),/\+30|\+۳۰/);
+   for(const width of [320,1440]){
+    await page.setViewportSize({width,height:960});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   }
+   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+   assert.equal(await page.locator('#paper tbody tr').count(),4);
+   assert.doesNotMatch(await page.textContent('#paper'),/INV-27|<html/);
+   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+   if(engine===chromium)await page.pdf({path:join(dir,'..','comparison-'+lang+'.pdf'),preferCSSPageSize:true,printBackground:true,tagged:true});
+   await page.click('#unpin');
    await page.click('#sample');
+   if(engine===chromium)await page.pdf({path:join(dir,'..','findings-'+lang+'.pdf'),preferCSSPageSize:true,printBackground:true,tagged:true});
    assert.equal(await page.locator('article').count(),4);
    assert.equal(new URL(await page.getAttribute('#feedback','href')).hostname,'github.com');
    await page.fill('#source','<html lang="fa">'+('<input type="email">'.repeat(120))+'</html>');
    await page.click('#run');
    assert.equal(await page.locator('article').count(),100);
+   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+   assert.equal(await page.locator('#paper article').count(),121);
+   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
    await page.focus('#items');
    await page.keyboard.press('PageDown');
    await page.waitForFunction(()=>document.querySelector('#items').scrollTop>0);
@@ -49,9 +66,13 @@ for(const engine of [chromium,firefox,webkit]){
   assert(!await page.evaluate(()=>window.injected));
   await check('not html');
   assert(await page.isDisabled('#save'));
+  assert(await page.isDisabled('#pdf'));
   const json={scanned:1,changedFiles:0,errors:0,warnings:1,findings:[{file:'secret.css',line:9,column:2,rule:'css-physical-value',severity:'warning',message:'private'}]};
   await page.setInputFiles('#file',{name:'secret.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(json))});
   await page.waitForSelector('article');
+  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+  assert.doesNotMatch(await page.textContent('#paper'),/secret|private/);
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
   const [download]=await Promise.all([page.waitForEvent('download'),page.click('#save')]);
   const data=await readFile(await download.path(),'utf8');
   assert.doesNotMatch(data,/secret|private/);

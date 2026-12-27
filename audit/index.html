@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
 <link rel="stylesheet" href="audit.css">
 <script src="rules.js" defer></script>
+<script src="report.js" defer></script>
 <script src="audit.js" defer></script>
 </head>
 <body>
@@ -19,9 +20,9 @@
 </div></header>
 <main class="wrap">
 <div class="intro">
-<bdi dir="ltr">RTL VIBE UI　/　0.1.0-alpha.1</bdi>
+<bdi dir="ltr">RTL VIBE UI　/　0.1.0-alpha.2</bdi>
 <h1 data-en="Check a right-to-left interface">بررسی رابط راست‌به‌چپ</h1>
-<p class="call"><span data-en="Five minutes · 10 volunteers. Fix one finding in the example and run it again.">پنج دقیقه برای ۱۰ داوطلب · یک ایراد نمونه را برطرف کنید و دوباره بررسی کنید.</span> <a href="#feedback" data-en="Feedback instructions">راهنمای بازخورد</a></p>
+<p class="call" data-en="Save a baseline, edit the same document, then run again to compare.">نتیجهٔ اولیه را مبنا قرار دهید، همان سند را اصلاح و دوباره بررسی کنید.</p>
 <p data-en="Use fictional data. Checks run locally. No upload or automatic edits.">از دادهٔ ساختگی استفاده کنید. بررسی روی همین دستگاه انجام می‌شود. هیچ فایلی ارسال یا ویرایش نمی‌شود.</p>
 </div>
 <div class="grid">
@@ -36,8 +37,17 @@
 <p role="alert" id="error"></p>
 </section>
 <section class="results" aria-labelledby="heading">
-<div class="row"><h2 id="heading" data-en="Findings">نتیجهٔ بررسی</h2><button id="save" disabled data-en="Save JSON">دریافت JSON</button></div>
+<div class="row"><h2 id="heading" data-en="Findings">نتیجهٔ بررسی</h2><div class="exports">
+<button id="save" disabled data-en="Save JSON">دریافت JSON</button>
+<button id="pdf" disabled data-en="Print / PDF">چاپ / PDF</button></div></div>
+<p class="fine" data-en="Choose Save as PDF in Print. Disable headers and footers to hide local paths.">برای PDF، ذخیره به‌صورت PDF را در پنجرهٔ چاپ انتخاب کنید. برای پنهان ماندن مسیر فایل، سربرگ و پابرگ مرورگر را خاموش کنید.</p>
 <p id="status" role="status"></p>
+<div id="metrics" aria-live="polite"></div>
+<div class="exports">
+<button id="pin" disabled data-en="Set baseline">ثبت مبنا</button>
+<button id="unpin" disabled data-en="Remove baseline">حذف مبنا</button>
+</div>
+<div id="changes"></div>
 <div id="items" tabindex="0" role="region" aria-labelledby="heading"></div>
 </section>
 </div>
@@ -49,4 +59,4 @@
 <footer><span data-en="Pilot for 10 volunteers · Test the sample and report one helpful or misleading finding. GitHub is public. Do not attach files or code.">آزمون ۱۰ داوطلبه · نمونه را بررسی کنید و یک یافتهٔ مفید یا اشتباه را گزارش دهید. GitHub عمومی است. کد یا فایل پیوست نکنید.</span>
 <a id="feedback" href="https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new?title=%5BRTL%20Audit%20alpha%5D" rel="noreferrer" data-en="Share feedback on GitHub ↗">ثبت بازخورد در GitHub ↗</a></footer>
 <a id="home" href="https://alinanakar-click2all.github.io/rtl-vibe-ui/" data-en="RTL Vibe UI home">بازگشت به سایت RTL Vibe UI</a>
-</main></body></html>
+</main><div id="paper"></div></body></html>

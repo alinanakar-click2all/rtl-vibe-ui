@@ -1,4 +1,14 @@
-# RTL Audit 0.1.0-alpha.1
+# RTL Audit 0.1.0-alpha.2
+
+## مقایسه و گزارش چاپی
+
+پس از بررسی اول «ثبت مبنا» را بزنید. ورودی را اصلاح و دوباره بررسی کنید یا «نمونهٔ اصلاح‌شده» را بزنید. جدول، تغییر تعداد هر قاعده را نشان می‌دهد. اعداد منفی جدول به معنای کاهش تعدادند. «حذف مبنا» مقایسه را متوقف می‌کند. «پاک کردن» ورودی و مبنا را با هم پاک می‌کند. بارگذاری مجدد هم مبنا را از بین می‌برد.
+
+امتیاز آزمایشی static-v1 از ۱۰۰ شروع می‌شود. هر رخداد خطا ۱۵ و هر هشدار ۵ واحد کم می‌کند و کف صفر است. وزن‌ها فرض طراحی‌اند. سندهای بزرگ‌تر ممکن است صرفاً به دلیل تعداد عناصر امتیاز کمتری بگیرند. فقط همان ورودی را قبل و بعد بسنجید. ابزار برابری نوع و تعداد فایل‌ها را می‌سنجد و هویت پروژه را تشخیص نمی‌دهد. گزارش دارای file-too-large بدون امتیاز است.
+
+«چاپ / PDF» پنجرهٔ چاپ مرورگر را باز می‌کند. ذخیرهٔ PDF را انتخاب و سربرگ و پابرگ مرورگر را غیرفعال کنید تا مسیر فایل شخصی چاپ نشود. گزارش همهٔ یافته‌ها و در صورت ثبت مبنا، جدول تغییرات را دارد. خروجی JSON هم شامل summary و comparison است.
+
+Select **Set baseline**, edit the same input, then run again. Compare counts by rule. A lower count does not prove which issue was fixed. Each error deducts 15 and each review deducts 5 from 100, with a floor of zero. Compare like-for-like inputs only. The baseline stays in memory until cleared or reloaded. Choose **Print / PDF** and save as PDF with browser headers and footers disabled.
 
 [اجرای ابزار](index.html) · [آزمون داوطلبانه](pilot.md)
 
