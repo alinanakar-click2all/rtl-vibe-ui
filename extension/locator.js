@@ -3,10 +3,12 @@ function startLocator(){
  const key='__rtlAuditLocationV1';
  globalThis[key]?.dispose();
  const matches=new Map();
- const report=rtlRules.fromDocument(document,(rule,node)=>{
+ const match=(rule,node)=>{
   if(!matches.has(rule))matches.set(rule,[]);
   matches.get(rule).push(new WeakRef(node));
- });
+ };
+ const report=rtlRules.fromDocument(document,match);
+ const visual=rtlVisual.check(document,match);
  let clear=()=>{};
  function dispose(){
   clear();
@@ -60,5 +62,5 @@ function startLocator(){
  const expire=setTimeout(dispose,120000);
  globalThis[key]={show,dispose};
  window.addEventListener('pagehide',dispose,{once:true});
- return rtlReport.summarize(report);
+ return {...rtlReport.summarize(report),visual};
 }

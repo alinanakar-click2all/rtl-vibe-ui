@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const path=resolve(process.argv[2]);
 const manifest=JSON.parse(await readFile(resolve(path,'manifest.json'),'utf8'));
-assert.deepEqual(manifest.permissions,['activeTab','scripting']);
+assert.deepEqual(manifest.permissions,['activeTab','scripting','storage']);
 assert(!manifest.host_permissions&&!manifest.content_scripts);
 const ctx=await chromium.launchPersistentContext('',{
  channel:'chromium',headless:true,
@@ -19,8 +19,20 @@ try{
  const external=[];
  await ctx.route(/^https?:/,route=>{
   if(route.request().url()!=='https://rtl-fixture.invalid/'){external.push(route.request().url());return route.abort()}
-  return route.fulfill({contentType:'text/html',body:'<html lang="fa"><body><h1>RTL Audit</h1><input type="email" value="private@example.invalid"><button tabindex="2">Test</button><div style="height:1300px"></div><input type="tel"></body></html>'});
+  return route.fulfill({contentType:'text/html',body:'<html lang="fa"><body><h1>RTL Audit</h1><input type="email" value="private@example.invalid"><button tabindex="2">Test</button><p style="color:#aaa;background:white;width:1600px">Contrast</p><div style="overflow:hidden;width:40px"><button style="width:120px">Submit</button></div><div style="height:1300px"></div><input type="tel"></body></html>'});
  });
+ await page.goto('https://rtl-fixture.invalid/');
+ const visual=await readFile(resolve(path,'visual.js'),'utf8');
+ await page.setContent('<!doctype html><html dir="rtl"><meta name="viewport" content="width=device-width"><body style="margin:0"><section style="width:400px">sample</section><div style="overflow:auto"><div style="width:1700px;background:linear-gradient(red,blue)">skip</div></div></body></html>');
+ await page.addScriptTag({content:visual});
+ for(const width of [320,768,1440]){
+  await page.setViewportSize({width,height:800});
+  const v=await page.evaluate(()=>rtlVisual.check(document,()=>{}));
+  assert.equal(v.width,width);
+  assert.equal(v.skipped,1);
+  assert.equal(v.excess,Math.max(0,400-width));
+  assert.deepEqual(v.groups,width===320?[{rule:'overflow',count:1}]:[]);
+ }
  await page.goto('https://rtl-fixture.invalid/');
  const tabs=await cdp.send('Target.getTargets',{filter:[{type:'tab'}]});
  assert.equal(tabs.targetInfos.length,1);
@@ -35,7 +47,7 @@ try{
  await new Promise(resolve=>setTimeout(resolve,900));
  const {sessionId}=await cdp.send('Target.attachToTarget',{targetId:popup.targetId});
  const received=new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>reject(Error('Popup timeout')),8000);
+  const timer=setTimeout(()=>reject(Error('Popup timeout')),25000);
   cdp.on('Target.receivedMessageFromTarget',event=>{
    if(event.sessionId!==sessionId)return;
    const msg=JSON.parse(event.message);
@@ -54,8 +66,18 @@ try{
    return document.body.innerText;
   }
   const first=await scan();
+  if((await chrome.storage.local.get('history')).history)throw Error('History enabled by default');
+  const settled=async()=>{while(document.getElementById('save').disabled)await new Promise(r=>setTimeout(r,25))};
+  click('history');click('save');await settled();click('audit');
   click('lang');
   const second=await scan();
+  for(let i=0;i<20;i++)await scan();
+  const saved=(await chrome.storage.local.get('history')).history;
+  click('history');click('erase');await settled();
+  if((await chrome.storage.local.get('history')).history.length)throw Error('Clear failed');
+  click('save');await settled();
+  if((await chrome.storage.local.get('history')).history)throw Error('Disable failed');
+  click('audit');
   const locate=document.querySelector('[data-rule="input-direction-review"]');
   const wait=async()=>{
    for(let i=0;i<80;i++){
@@ -68,13 +90,18 @@ try{
   click('dismiss');
   for(let i=0;i<80&&!document.getElementById('dismiss').hidden;i++)await new Promise(r=>setTimeout(r,50));
   locate.click();await wait();
-  return {first,second,count:document.querySelectorAll('li').length};
+  return {first,second,saved,rules:Array.from(document.querySelectorAll('[data-rule]'),b=>b.dataset.rule),overflow:document.documentElement.scrollWidth>innerWidth};
  }
  const params={expression:'('+checkPopup.toString()+')()',awaitPromise:true,returnByValue:true};
  await cdp.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id:1,method:'Runtime.evaluate',params})});
  const result=await received;
  assert.match(result.first,/56/);
- assert.equal(result.count,3);
+ assert.equal(result.rules.length,7);
+ assert.equal(result.overflow,false);
+ for(const rule of ['contrast','viewport','overflow','clipped'])assert(result.rules.includes(rule));
+ assert.equal(result.saved.length,20);
+ assert.deepEqual(Object.keys(result.saved[0]).sort(),['at','height','score','staticCount','visualCount','width']);
+ assert.equal(result.saved[0].visualCount,4);
  assert.match(result.second,/Static score 56/);
  const marker=page.locator('[data-rtl-audit-marker]');
  await marker.waitFor();
@@ -88,5 +115,5 @@ try{
  assert.doesNotMatch(result.first+result.second,/private@/);
  assert.deepEqual(external,[]);
  assert.equal(await page.inputValue('input[type=email]'),'private@example.invalid');
- console.log('Chrome extension verified',ctx.browser().version(),result.count);
+ console.log('Chrome extension verified',ctx.browser().version(),result.rules);
 }finally{await ctx.close()}

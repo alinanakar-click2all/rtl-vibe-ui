@@ -5,14 +5,24 @@
 <link rel="stylesheet" href="fonts/vazirmatn.css">
 <link rel="stylesheet" href="popup.css">
 <script src="rules.js" defer></script>
+<script src="visual.js" defer></script>
 <script src="popup.js" defer></script>
 <main>
 <header><h1 dir="ltr"><img src="icons/48.png" width="38" height="38" alt="">RTL Audit <small>β</small></h1><button id="lang" lang="en">English</button></header>
+<nav><button id="audit"></button><button id="history"></button></nav>
+<section id="live">
 <p id="intro"></p>
 <button id="run"></button>
-<p id="state" role="status"></p>
-<div id="location" role="status"></div>
-<button id="dismiss" hidden></button>
+<div id="state" role="status"></div>
+<div id="metrics" hidden><strong dir="ltr" id="score"></strong><div><b id="size"></b><div id="stats"></div></div></div>
+<div class="feedback"><div id="location" role="status"></div>
+<button id="dismiss" hidden></button></div>
 <ol id="groups"></ol>
+</section>
+<section id="past" hidden>
+<label><input type="checkbox" id="save" disabled> <strong id="opt"></strong></label>
+<p id="privacy"></p><button id="erase"></button><ol id="rows"></ol>
+</section>
+<div role="alert" id="error"></div>
 <footer id="note"></footer>
 </main></html>

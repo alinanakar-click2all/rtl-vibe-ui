@@ -1,5 +1,7 @@
 # Changelog
 
+- افزونهٔ 0.3.0-beta.1 با پنل دوزبانه، سنجش کنتراست، سرریز سند، برش کنترل‌ها، تنظیم عرض موبایل و تاریخچهٔ اختیاری ۲۰ بررسی. [تصمیم معماری](docs/decisions/0010-extension-store.md) و [راهنمای فروشگاه](extension/store/listing.md).
+
 همه تغییرات قابل‌توجه این پروژه در این فایل مستند می‌شود.
 
 قالب بر پایه [Keep a Changelog](https://keepachangelog.com/en/2.0.0/)
