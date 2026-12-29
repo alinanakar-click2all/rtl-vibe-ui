@@ -1,0 +1,1012 @@
+{
+  "browser": "159.0.8154.113",
+  "viewportHeight": 900,
+  "runs": [
+    {
+      "id": "B-V1-1",
+      "inputHash": "7694DAB89C8C956A6F7E40C1FE297E6AF677E41AAA08658499399B041E83DC59",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 96127,
+      "usage": {
+        "input_tokens": 25608,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4207,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "cbc838545a61e741889bffccd02d51e6b138465a5fa9cbe74ea18a69e69bc75b",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [
+            {
+              "element": "DIV",
+              "extraPx": 346,
+              "focusable": true,
+              "hiddenHeaders": 3
+            }
+          ],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "tr:nth-child(1) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۱٬۲۵۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(2) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۸۴۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(3) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۲٬۳۵۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(4) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۳۹۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(5) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۷۶۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(6) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۵۲۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(7) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۱٬۶۸۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(8) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۹۵۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(9) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۱٬۱۲۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(10) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۶۳۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(11) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۴۱۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                },
+                {
+                  "target": [
+                    "tr:nth-child(12) > td:nth-child(4) > .price[dir=\"ltr\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                  "text": "۲٬۱۰۰٬۰۰۰",
+                  "label": null,
+                  "color": "rgb(23, 40, 59)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(23, 40, 59)",
+                    "behind": []
+                  }
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        }
+      },
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-1",
+      "inputHash": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 69709,
+      "usage": {
+        "input_tokens": 22310,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2900,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "814d3bdc9cd72321d9897b6f9b2dd217cd2d4ccd7a61b12b19eefbb851f7c279",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(7, 93, 74)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(7, 93, 74)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(7, 93, 74)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(7, 93, 74)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کوچک‌تر کردن متن\": −"
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(7, 93, 74)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(7, 93, 74)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"بزرگ‌تر کردن متن\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-2",
+      "inputHash": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 70819,
+      "usage": {
+        "input_tokens": 22249,
+        "cached_input_tokens": 8576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2937,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "2d493b74b0f3e69af98c5ee3bd4e103a73eb1d3fa73762b35dbef6017a14b00c",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#decrease"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(0, 103, 94)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(0, 103, 94)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#decrease"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(0, 103, 94)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(0, 103, 94)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کوچک‌تر کردن متن\": −"
+                },
+                {
+                  "target": [
+                    "#increase"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(0, 103, 94)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(0, 103, 94)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"بزرگ‌تر کردن متن\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-2",
+      "inputHash": "4E9A04C66D793D46DF33BEC6C2781944D0846D9D6910DD16AF2A6189E274F5F9",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 78661,
+      "usage": {
+        "input_tokens": 22278,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3252,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "0b8f215905f3b41db458dff448e2d08a022618f0aadb93ff30e3aef9e6520191",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "text"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+                  "label": null,
+                  "color": "rgb(23, 46, 41)",
+                  "bg": "rgb(228, 234, 225)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": true,
+                    "fg": "rgb(255, 255, 255)",
+                    "behind": [
+                      "rgb(36, 91, 71)"
+                    ]
+                  },
+                  "backgroundSample": {
+                    "width": 24,
+                    "height": 15,
+                    "sampled": 96,
+                    "colors": [
+                      "rgb(36, 91, 71)"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-3",
+      "inputHash": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 66709,
+      "usage": {
+        "input_tokens": 22249,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2760,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "08ad50b13fa87230666dae3628a13363a8c11ab91c2a0e84e5a140c864016bd0",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(24, 77, 96)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(24, 77, 96)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(24, 77, 96)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(24, 77, 96)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کوچک‌تر کردن متن\": −"
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(24, 77, 96)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(24, 77, 96)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"بزرگ‌تر کردن متن\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-3",
+      "inputHash": "4E9A04C66D793D46DF33BEC6C2781944D0846D9D6910DD16AF2A6189E274F5F9",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 77311,
+      "usage": {
+        "input_tokens": 22217,
+        "cached_input_tokens": 8576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3079,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "fdb43c7e1c301b9f418557220187d628fa079164efddc6a0eb8170921f8b9807",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "text"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+                  "label": null,
+                  "color": "rgb(23, 46, 41)",
+                  "bg": "rgb(226, 235, 226)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": true,
+                    "fg": "rgb(225, 234, 220)",
+                    "behind": [
+                      "url(\"#fabric\")"
+                    ]
+                  },
+                  "backgroundSample": {
+                    "width": 23,
+                    "height": 13,
+                    "sampled": 78,
+                    "colors": [
+                      "rgb(41, 96, 79)",
+                      "rgb(42, 96, 80)",
+                      "rgb(41, 95, 78)",
+                      "rgb(42, 96, 79)",
+                      "rgb(40, 94, 78)",
+                      "rgb(40, 94, 77)",
+                      "rgb(41, 94, 78)",
+                      "rgb(40, 93, 77)",
+                      "rgb(41, 95, 79)",
+                      "rgb(39, 93, 76)",
+                      "rgb(40, 95, 78)",
+                      "rgb(39, 92, 76)"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V3-1",
+      "inputHash": "6B5409FC3FF1567076D36D19CCE8088674FACF89840A56C05705D854BFEB79A3",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 93423,
+      "usage": {
+        "input_tokens": 75785,
+        "cached_input_tokens": 61985,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3607,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 2,
+      "htmlHash": "c50f15036a53d40e08d3b9abb2e2013a710ad5158ae87292a1cedc09123680a7",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(0, 102, 92)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(0, 102, 92)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(0, 102, 92)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(0, 102, 92)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کوچک‌تر کردن متن\": −"
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(0, 102, 92)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(0, 102, 92)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"بزرگ‌تر کردن متن\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    }
+  ]
+}

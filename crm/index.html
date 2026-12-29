@@ -1,0 +1,13 @@
+<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پیگیری فروش | RTL Audit</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+<header><bdi>RTL Audit | Sales</bdi><button id="logout" hidden>خروج</button></header>
+<p role="status" id="status"></p>
+<form id="login"><h1>ورود به فضای فروش</h1><p>حساب مدیر محلی</p><label>رمز عبور<input required type="password" id="password" autocomplete="current-password"></label><button>ورود</button></form>
+<main hidden id="work"><div><h1>پیگیری درخواست‌ها</h1><p id="stats"></p><input type="search" id="query" aria-label="جست‌وجو" placeholder="جست‌وجوی نام یا اقدام بعدی"><label><input id="today" type="checkbox"> امروز و سررسیدهای گذشته</label><div id="rows"></div></div>
+<form id="edit"><button type="button" id="new">+ پروندهٔ تازه</button>
+<label>نام سازمان یا نام مستعار<input id="name" maxlength="80" required></label>
+<label>مرحله<select id="stage"><option value="request">درخواست ورودی</option><option value="lead">شناسایی</option><option value="meeting">جلسه</option><option value="proposal">پیشنهاد ارسالی</option><option value="won">توافق</option><option value="closed">مختومه</option></select></label>
+<label>مبلغ به تومان<input id="amount" type="number" value="0" min="0" max="99999999999" required></label>
+<label>اقدام بعدی<input id="next" maxlength="500"></label><label>تاریخ پیگیری میلادی<input type="date" id="due"></label>
+<label>یادداشت این نوبت<textarea id="note" maxlength="500"></textarea></label>
+<button>ثبت تغییرات</button><div id="history"></div></form></main></html>

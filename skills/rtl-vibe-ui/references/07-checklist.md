@@ -1,6 +1,6 @@
 # Checklist — RTL Vibe UI release and review quality gates
 
-> RTL Vibe UI · Reference 07 · Working draft for the 1.0.1 repair branch
+> RTL Vibe UI · Reference 07 · Review and release checks
 >
 > Scope: PR review, CI validation, RTL/LTR verification, premium visual quality, accessibility, performance, and evidence-based release decisions.
 
@@ -19,11 +19,11 @@ Choose the review scope before using any gate:
 | Documentation / skill-only patch | Skill structure, links, code examples, existing CI results | Updating `references/02-typography.md` |
 | CSS / token patch | Above plus computed styles, both themes and relevant viewports | Updating semantic surfaces |
 | Interactive component patch | Above plus keyboard, focus, state, RTL/LTR, accessibility review | Repairing a drawer or tab component |
-| Release candidate | All applicable checks, integration tests, known limitations, supported browser matrix | Tagging version 1.0.1 |
+| Release candidate | All applicable checks, integration tests, known limitations, supported browser matrix | Preparing a release tag |
 
 Use three result states: **PASS**, **FAIL**, and **NOT RUN / N/A**. Never hide `NOT RUN` inside `PASS`; **N/A** requires a reason.
 
-An automated check can show the absence of *some* failures, not the absence of all usability or accessibility problems. Keep the audit script advisory until its detection and exit-code behavior have been repaired and tested.
+Automated checks cover only part of usability and accessibility. Review static diagnostics against the task and actual rendered behavior.
 
 ## 2. Copy-ready Pull Request checklist
 
@@ -104,7 +104,7 @@ A CI gate must execute available tests and fail correctly when they fail. Do not
 | RTL/LTR screenshots | Playwright snapshot tests | Selected viewports/states |
 | Contrast values | Tested semantic token pair script | Defined pairs, not every rendered pixel |
 | Performance | Lighthouse CI / lab profile | Lab conditions only |
-| Audit script | Advisory diagnostics until repaired | **Not currently a blocking gate** |
+| Audit script | Repository CI runs `--check` on skill assets | Errors block this check. Warnings require review. |
 
 ### 3.1 Minimal reliable local preflight
 
@@ -121,7 +121,7 @@ After staging files, use `git diff --cached --check` and `git diff --cached --st
 
 ### 3.2 Do not enable a broken audit as a release gate
 
-The repository-level `scripts/audit-rtl.mjs` is **advisory** in this repair branch. In particular, verify that `--check` returns nonzero on detected errors, that the supported Node.js version matches used APIs, that false-positive/false-negative fixtures exist, and that `--fix` cannot silently corrupt source files before elevating it to a CI gate.
+The repository-level `scripts/audit-rtl.mjs` is optional in standalone installs. Check exit codes and false positives against fixtures when changing its rules. Never run `--fix` automatically on user files.
 
 A future acceptance fixture set should cover:
 
@@ -171,6 +171,12 @@ Recommended viewport coverage **as a testing starting point**, not a claim of un
 Additionally check the applicable 200% text resize behavior, effective 400% zoom/reflow, landscape orientation, large user fonts, and browser zoom where relevant. WCAG 1.4.10 does **not** prohibit all horizontal scrolling in intrinsically two-dimensional content such as complex data tables; assess exceptions rather than concealing data.
 
 ## 5. Visual acceptance: premium without unnecessary decoration
+
+For new layouts or UX reviews, use the [task-based design guide](10-design-intelligence.md).
+
+- [ ] Identify the primary task from the first view and trace one failure through recovery.
+- [ ] Check whether users can compare the necessary values at narrow widths. A page without horizontal overflow can still hide key columns inside a scroll region.
+- [ ] Tie each visual finding to an affected task, a location and an observable retest. Separate static predictions from observed behavior.
 
 ### 5.1 Preserve visual DNA
 
@@ -285,7 +291,7 @@ Do **not** mark the full skill `production-ready` solely because its Markdown pa
 
 **Allow a documented exception only when:** the limitation is not release-blocking for the stated scope, the owner approves the risk, a reproducible issue and mitigation are recorded, and public claims remain accurate.
 
-For this 1.0.1 draft branch, keep `scripts/audit-rtl.mjs`, `assets/tailwind-tokens.css`, and unverified real-browser behavior explicitly in the open-risk list until repaired/tested. A green metadata-validation job alone does not clear them.
+Report the audit, token build and browser evidence separately for the actual candidate. A green metadata-validation job alone does not clear them.
 
 ## 10. Maintenance and evidence log
 

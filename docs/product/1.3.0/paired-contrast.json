@@ -1,0 +1,486 @@
+{
+  "browser": "159.0.8154.113",
+  "viewportHeight": 900,
+  "runs": [
+    {
+      "id": "A-V3-1",
+      "inputHash": "FAEF5ACFE929BF81A10A50FCF020DA77F3405B1C1E00BD927A2065F41E347B30",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 83315,
+      "usage": {
+        "input_tokens": 25556,
+        "cached_input_tokens": 8576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3578,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "bfc3516388522096f2eb80459f80c07c31195c9bbffb603bcb05d711e7ec40d2",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(82, 97, 112)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(82, 97, 112)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(82, 97, 112)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(82, 97, 112)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کوچک‌تر کردن متن\": −"
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(82, 97, 112)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(82, 97, 112)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"بزرگ‌تر کردن متن\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V3-1",
+      "inputHash": "7B15CF45602B7B1199CB65D7C3E71DEFF8F07EB8099227E58F95128E8B43FF9E",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 83546,
+      "usage": {
+        "input_tokens": 27268,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3557,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "1cd22b0470af165c52c8929895e4f2c9d36357afb4468d9354b15be6e0ae6a36",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(25, 38, 51)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(25, 38, 51)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(25, 38, 51)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(25, 38, 51)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کوچک‌تر کردن متن\": −"
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(25, 38, 51)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(25, 38, 51)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"بزرگ‌تر کردن متن\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V4-1",
+      "inputHash": "015FB045196FC0DE1CC558647B5CB79A4BBF2DC593B66EA907B004E4D1CD16ED",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 104252,
+      "usage": {
+        "input_tokens": 26297,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4673,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "4b632b9d7f0b05debccac05770485f74690991556ce8a21145d9485a923c7e8a",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "figcaption"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+                  "text": "X-12",
+                  "label": null,
+                  "color": "rgb(86, 94, 88)",
+                  "bg": "rgb(232, 231, 226)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(86, 94, 88)",
+                    "behind": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#minus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کاهش تعداد",
+                  "color": "rgb(86, 94, 88)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(86, 94, 88)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"کاهش تعداد\" [disabled]: −"
+                },
+                {
+                  "target": [
+                    "#plus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "افزایش تعداد",
+                  "color": "rgb(32, 37, 33)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(32, 37, 33)",
+                    "behind": []
+                  },
+                  "accessible": "- button \"افزایش تعداد\": +"
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 2,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-1",
+      "inputHash": "499A8FBEC0CB86907FA62C8674B0EFF15F389D1C9265A541B5C7C00678E5DE7C",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 115651,
+      "usage": {
+        "input_tokens": 25585,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5241,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "c91e3140d788a1bee815d3e2d79e39f5c6bdb85beb8c98d79897157ed6e3d1db",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    ".model > bdi[lang=\"en\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+                  "text": "X-12",
+                  "label": null,
+                  "color": "rgb(82, 99, 93)",
+                  "bg": "rgb(232, 235, 229)",
+                  "layers": [],
+                  "observation": {
+                    "centered": true,
+                    "svg": false,
+                    "fg": "rgb(82, 99, 93)",
+                    "behind": []
+                  }
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    }
+  ]
+}

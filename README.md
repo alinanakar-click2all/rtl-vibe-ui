@@ -1,5 +1,9 @@
 # RTL Vibe UI
 
+[ابزار عمومی RTL Audit alpha.3](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) · [افزونهٔ بتا](extension/README.md) · [روش کالیبراسیون](calibration/README.md)
+
+[راهنمای گزارش تجاری](audit/README.md) · [فراخوان داوطلبان](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7) · [گزارش آزمون و GitHub Actions](docs/product/rtl-audit-beta.md)
+
 [![RTL Vibe UI | طراحی راست‌به‌چپ از اولین خط کد](https://alinanakar-click2all.github.io/rtl-vibe-ui/share/github-fa.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/)
 
 [دموی فارسی](https://alinanakar-click2all.github.io/rtl-vibe-ui/#demo) · [English demo](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#demo) · [گالری مقایسه](https://alinanakar-click2all.github.io/rtl-vibe-ui/#gallery) · [ممیزی RTL](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html)
@@ -8,7 +12,11 @@ Build and review Persian, Arabic and bilingual interfaces with an open-source ag
 
 **دعوت از ۱۰ آزمایش‌کننده** — در دمو عبارت `INV-27` را جست‌وجو کنید. سفارش گران‌تر را با صفحه‌کلید باز کنید، با Escape برگردید و زبان را تغییر دهید. [نتیجه را با دادهٔ ساختگی گزارش کنید](https://alinanakar-click2all.github.io/rtl-vibe-ui/#feedback).
 
-[نصب پایدار 1.2.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0) · [آزمایش 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1)
+[نصب پایدار 1.2.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0) · [آزمایش 1.3.0-rc.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1) · [هویت بصری](site/identity.html) · [گزارش ارزیابی](docs/product/1.3.0/rc.md)
+
+برای اجرای آفلاین، بستهٔ سایت را کامل استخراج و `index.html` را باز کنید. برای نسخهٔ انگلیسی از `en.html` استفاده کنید.
+
+نسخهٔ پایدار [1.2.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0) است. برای ساخت پیش‌نمایش مستقل، از ریشهٔ مخزن `node scripts/build-site.mjs preview-site` را با نام پوشهٔ تازه اجرا کنید و فایل `index.html` داخل آن را باز کنید.
 
 **اسکیل جامع طراحی و کدنویسی UI راست‌به‌چپ برای ایجنت‌های هوش مصنوعی.**
 

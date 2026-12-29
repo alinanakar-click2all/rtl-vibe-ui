@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTL Audit | Chrome extension for RTL interfaces</title>
+<meta name="description" content="Review direction, contrast and horizontal overflow locally in Chrome. Locate issues directly on your page.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1240px;font:18px/1.85 Vazirmatn,sans-serif;background:#f9faf6;color:#073e39}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0}
+a{color:#006451;text-underline-offset:5px}a:focus-visible{outline:3px solid #ad4512;outline-offset:4px}
+section{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:4%;padding:6vh 0}
+img{max-width:100%;height:auto;vertical-align:middle}section img{border-radius:20px;box-shadow:0 18px 50px #073e3917}
+h1{font-size:clamp(34px,4vw,56px);line-height:1.35;margin:16px 0}small{color:#006451;font-weight:700}
+nav{justify-content:start;padding:8px 0;font-size:16px}nav a:first-child{background:#075544;color:white;padding:10px 18px;border-radius:10px;text-decoration:none}
+article,footer{border-top:1px solid #bed3ca}article{padding:18px 0}article p{max-width:78ch}
+@media(max-width:850px){section{display:block;padding:18px 0}section img{margin-top:24px}body{font-size:16px}}
+</style></head>
+<body>
+<header><a href="en.html"><img src="wordmark.svg" width="172" height="37" alt="RTL Vibe UI"></a><a href="extension.html" lang="fa">فارسی</a></header>
+<main><section><div>
+<small dir="ltr">RTL Audit · Chrome · 0.3.1 Beta 2</small>
+<h1>Spot RTL issues right on the page</h1>
+<p>Check field direction, text contrast and horizontal overflow in your current tab. Select Locate to see each finding in context.</p>
+<nav><a href="https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/rtl-audit-v0.3.1-beta.2">Download & install from GitHub</a><a href="extension-test.html">Test the extension</a><a href="../audit/index.html?lang=en">Try the web audit</a><a href="../extension/store/privacy.html#en">Privacy policy</a></nav>
+<p>Install the beta manually from GitHub. Help us test with 10 independent reviewers. The web audit checks static structure only. <a href="https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7">Join the pilot</a></p>
+</div><img src="media/extension-en.png" width="1280" height="800" alt="Extension highlighting low contrast on a sample invitation form"></section>
+<article><h2>Compare different widths</h2>
+<p>Enable local history, resize the window and scan again. Up to 20 summaries stay in your browser without page titles or addresses. Turning history off deletes them all.</p>
+<p>Only the main document up to 5,000 elements is checked. The score reflects static rules. Review complex backgrounds, intentional clipping and interactions manually.</p></article></main>
+<footer><bdi>RTL Vibe UI</bdi><a href="https://github.com/alinanakar-click2all/rtl-vibe-ui/issues">Support and feedback</a></footer>
+</body></html>

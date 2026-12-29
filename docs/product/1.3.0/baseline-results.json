@@ -1,0 +1,1322 @@
+{
+  "browser": "159.0.8154.113",
+  "viewportHeight": 900,
+  "runs": [
+    {
+      "id": "A-V1-1",
+      "inputHash": "A4D31D789F5BDAA6D58F21365CFD3BD7C3A1B655E62D4464F277140D6B96D86D",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 91066,
+      "usage": {
+        "input_tokens": 22281,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3970,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "630d0a6d26780e6b10ea8b780ddde045d4e58f5edf485244d3952c9197c51428",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V1-1",
+      "inputHash": "7694DAB89C8C956A6F7E40C1FE297E6AF677E41AAA08658499399B041E83DC59",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 96127,
+      "usage": {
+        "input_tokens": 25608,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4207,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "cbc838545a61e741889bffccd02d51e6b138465a5fa9cbe74ea18a69e69bc75b",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [
+            {
+              "element": "DIV",
+              "extraPx": 346,
+              "focusable": true,
+              "hiddenHeaders": 3
+            }
+          ],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V2-1",
+      "inputHash": "6579421C82720C044CBF75A6BA401897144AB4842BAD20645297F6ED5E426A69",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 54891,
+      "usage": {
+        "input_tokens": 22273,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2072,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "4bb368f69db2748f227cbdeaf521700d1d1792aa9984bd5187fb7f4461553c04",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V2-1",
+      "inputHash": "EB95E8679893A4036087DDB4D220AC709E9CA5CAF1E1801E474650D3736D3DA2",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 62147,
+      "usage": {
+        "input_tokens": 25600,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2435,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "ab0f0c97686a7acadc7c43482fa4a1dfb9e7ed1d01d443eacd01fb843d44b91b",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-1",
+      "inputHash": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 69709,
+      "usage": {
+        "input_tokens": 22310,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2900,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "814d3bdc9cd72321d9897b6f9b2dd217cd2d4ccd7a61b12b19eefbb851f7c279",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V3-1",
+      "inputHash": "B9F1EE130B536FF6BFE5454CA23946C2905368AB2FB29A1FA012402D87CD489D",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 69903,
+      "usage": {
+        "input_tokens": 25637,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2921,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "2e75f8e11015c0a9da3162def441f5aa41f6c441a5fd34f067737f98779f7750",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-1",
+      "inputHash": "4E9A04C66D793D46DF33BEC6C2781944D0846D9D6910DD16AF2A6189E274F5F9",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 79809,
+      "usage": {
+        "input_tokens": 22278,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3342,
+        "reasoning_output_tokens": 10
+      },
+      "commands": 0,
+      "htmlHash": "5e85904ab7178b647befa665f2ff5b14b150f768d50b171d51ee0afaf3d342f8",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V4-1",
+      "inputHash": "21F8301F2F53ECF6B23DDFACAE496597A041052DD8E7BAA0511DA3107F7BD5F3",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 79218,
+      "usage": {
+        "input_tokens": 25605,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3262,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "9e4a41edd874099609e27bc4c50cf2293121d9972af290861231dc4b61b8acdd",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V1-2",
+      "inputHash": "7694DAB89C8C956A6F7E40C1FE297E6AF677E41AAA08658499399B041E83DC59",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 81013,
+      "usage": {
+        "input_tokens": 25547,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3512,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "e42a2ecf047065b96d7e1ab8a6d082f85f496b034fa56acbba9fc6301ecf5bd4",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V1-2",
+      "inputHash": "A4D31D789F5BDAA6D58F21365CFD3BD7C3A1B655E62D4464F277140D6B96D86D",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 84327,
+      "usage": {
+        "input_tokens": 22220,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3688,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "c50ae7cdf9d3a621bd5dff2a9b940c5e0bf4c239d857e665799c73977f3eaea5",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V2-2",
+      "inputHash": "EB95E8679893A4036087DDB4D220AC709E9CA5CAF1E1801E474650D3736D3DA2",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 61728,
+      "usage": {
+        "input_tokens": 25600,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2426,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "32287271d2c595f3ada7da531495d7b2e6bce3cf901ff1d4db14fe7573a38b38",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V2-2",
+      "inputHash": "6579421C82720C044CBF75A6BA401897144AB4842BAD20645297F6ED5E426A69",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 46151,
+      "usage": {
+        "input_tokens": 22273,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1786,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "7a8b76ba3c4c7df4aa897b36f62c76d3d67f0d3a4c68e633bf076698d30c5478",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V3-2",
+      "inputHash": "B9F1EE130B536FF6BFE5454CA23946C2905368AB2FB29A1FA012402D87CD489D",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 74274,
+      "usage": {
+        "input_tokens": 25637,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3005,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "391fb397ea82c192c07c08b56517be15e78ac05ee0fab9f37ec60327029415da",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-2",
+      "inputHash": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 70819,
+      "usage": {
+        "input_tokens": 22249,
+        "cached_input_tokens": 8576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2937,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "2d493b74b0f3e69af98c5ee3bd4e103a73eb1d3fa73762b35dbef6017a14b00c",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V4-2",
+      "inputHash": "21F8301F2F53ECF6B23DDFACAE496597A041052DD8E7BAA0511DA3107F7BD5F3",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 81850,
+      "usage": {
+        "input_tokens": 25605,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3467,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "7b338a52b535775454e32f98fe91b934b50bc1233060781502087fa421070b71",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-2",
+      "inputHash": "4E9A04C66D793D46DF33BEC6C2781944D0846D9D6910DD16AF2A6189E274F5F9",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 78661,
+      "usage": {
+        "input_tokens": 22278,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3252,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "0b8f215905f3b41db458dff448e2d08a022618f0aadb93ff30e3aef9e6520191",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V1-3",
+      "inputHash": "A4D31D789F5BDAA6D58F21365CFD3BD7C3A1B655E62D4464F277140D6B96D86D",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 100628,
+      "usage": {
+        "input_tokens": 22220,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4422,
+        "reasoning_output_tokens": 10
+      },
+      "commands": 0,
+      "htmlHash": "e2be0c9065b45ef2ba3f1a88d5bb62613230e86403eb2c1e88f51164a44f6ce7",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [
+            {
+              "element": "DIV",
+              "extraPx": 35,
+              "focusable": false,
+              "hiddenHeaders": 1
+            }
+          ],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V1-3",
+      "inputHash": "7694DAB89C8C956A6F7E40C1FE297E6AF677E41AAA08658499399B041E83DC59",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 88728,
+      "usage": {
+        "input_tokens": 25608,
+        "cached_input_tokens": 21120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3887,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "a37bd5fc18f0ecfd823682cce304e082422fea53e68b965921c02f87b76327a9",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V2-3",
+      "inputHash": "6579421C82720C044CBF75A6BA401897144AB4842BAD20645297F6ED5E426A69",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 50555,
+      "usage": {
+        "input_tokens": 22273,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1912,
+        "reasoning_output_tokens": 11
+      },
+      "commands": 0,
+      "htmlHash": "7c5b1a450b8f928e3b725ed8dc7d14eebc2b5b5e1d09cabf1b39b6c5bd08288b",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V2-3",
+      "inputHash": "EB95E8679893A4036087DDB4D220AC709E9CA5CAF1E1801E474650D3736D3DA2",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 55538,
+      "usage": {
+        "input_tokens": 25600,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2128,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "34a069a07345f0ce34c49ac90a2ac52291bd3ba2e153620a40c9d246a3d75dad",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-3",
+      "inputHash": "84B987D644633C56F857D3343B31C0C62FA8CDF428C2CC8C2B241F3F8B933FDA",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 66709,
+      "usage": {
+        "input_tokens": 22249,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2760,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "08ad50b13fa87230666dae3628a13363a8c11ab91c2a0e84e5a140c864016bd0",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V3-3",
+      "inputHash": "B9F1EE130B536FF6BFE5454CA23946C2905368AB2FB29A1FA012402D87CD489D",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 70085,
+      "usage": {
+        "input_tokens": 25576,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2730,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "eedaf314dc41c375f2bca5325f7d43a53dd1bfa99e526c56a2c779775c3ab9ab",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-3",
+      "inputHash": "4E9A04C66D793D46DF33BEC6C2781944D0846D9D6910DD16AF2A6189E274F5F9",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 77311,
+      "usage": {
+        "input_tokens": 22217,
+        "cached_input_tokens": 8576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3079,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "fdb43c7e1c301b9f418557220187d628fa079164efddc6a0eb8170921f8b9807",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V4-3",
+      "inputHash": "21F8301F2F53ECF6B23DDFACAE496597A041052DD8E7BAA0511DA3107F7BD5F3",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 80247,
+      "usage": {
+        "input_tokens": 25605,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3308,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "59781b07bb6cf8d4754073573aa67b67338256e70258cff46453862cd79f7be0",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTL Vibe UI | طراحی رابط‌های فارسی و عربی با Codex</title>
+<meta name="description" content="اسکیل متن‌باز طراحی و بازبینی تجربهٔ کاربری فارسی، عربی و دوزبانه با Codex. نمونهٔ تعاملی، نصب و راهنمای ممیزی RTL.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">رفتن به محتوا</a>
+<header>
+<a class="pilot" href="../audit/index.html">دعوت از ۱۰ داوطلب برای آزمون پنج‌دقیقه‌ای <strong>آزمایش رایگان <bdi>RTL Audit</bdi> ←</strong></a>
+<div class="wrap bar">
+<a class="brand" dir="ltr" href="index.html"><img alt="RTL Vibe UI" src="wordmark.svg" width="186" height="40"></a>
+<nav aria-label="بخش‌های سایت"><a href="#demo">دمو</a><a href="#gallery">گالری</a><a href="#examples">درخواست‌ها</a><a href="#install">نصب</a><a href="audit.html">ممیزی RTL</a></nav>
+<div class="tools"><a class="locale" href="en.html" lang="en" hreflang="en"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>English</a>
+<a href="https://github.com/alinanakar-click2all/rtl-vibe-ui" class="github" dir="ltr">GitHub <span aria-hidden="true">↗</span></a></div>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="heading">
+<div class="intro">
+<div class="eyebrow"><span class="dot"></span> اسکیل متن‌باز برای <bdi>Codex</bdi></div>
+<h1 id="heading">طراحی راست‌به‌چپ،<br><em>از اولین خط کد</em></h1>
+<p>رابط‌های فارسی، عربی و دوزبانه بسازید. از نمایش درست مبلغ و شناسه تا ترتیب حرکت با صفحه‌کلید، <bdi>RTL Vibe UI</bdi> در طراحی و بازبینی کد همراه شماست.</p>
+<div class="actions"><a class="primary" href="#install">نصب اسکیل <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a><a href="#gallery" class="secondary">مقایسهٔ نمونه‌ها</a></div>
+<div class="version"><bdi>v1.2.0</bdi> پایدار <span>·</span> <bdi>MIT</bdi> <span>·</span> <a href="https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.0-rc.1"><bdi>v1.3.0-rc.1</bdi> آزمایشی ↗</a></div>
+</div>
+<div class="stage" id="demo">
+<div class="rail"><span><i></i>پیش‌نمایش تعاملی</span><div class="switch" dir="ltr" role="group" aria-label="زبان و جهت نمونه">
+<button lang="en" id="en" aria-pressed="false">EN</button><button lang="fa" id="fa" aria-pressed="true">فا</button></div></div>
+<div class="window" id="orders" lang="fa" dir="rtl">
+<div class="windowhead"><h2 id="listTitle">سفارش‌ها</h2><span id="counter"></span></div>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" dir="auto" aria-label="جست‌وجوی سفارش" placeholder="جست‌وجوی شناسه یا نام"></label>
+<table aria-labelledby="listTitle"><thead><tr><th scope="col">سفارش</th><th scope="col">مبلغ (تومان)</th><th scope="col">وضعیت</th><th scope="col"><span class="sr">جزئیات</span></th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" hidden><p id="none"></p><button id="clear" type="button"></button></div>
+<p role="status" id="notice" class="sr"></p>
+<dialog id="detail" aria-labelledby="detailTitle"><h3 id="detailTitle"></h3><dl id="facts"></dl><form method="dialog"><button class="primary" autofocus id="close"></button></form></dialog>
+</div>
+<div class="caption"><span>داده‌های ساختگی</span><bdi dir="ltr">01 / ORDERS</bdi></div>
+</div>
+</section>
+<section class="wrap gallery" id="gallery">
+<div class="sectionhead"><div><div class="eyebrow">گالری رابط‌ها</div><h2>یک درخواست، دو خروجی</h2></div>
+<p>دو اجرای مستقل با داده‌های ساختگی را مقایسه کنید. این تصاویر برای بررسی تصمیم‌های طراحی‌اند و برتری یک نسخه را اثبات نمی‌کنند.</p></div>
+<div class="controls">
+<div class="segments" role="group" aria-label="سناریو" ><button data-scene="1" aria-pressed="true">سفارش‌ها</button><button data-scene="2" aria-pressed="false">فرم عربی</button><button data-scene="3" aria-pressed="false">خبر</button><button data-scene="4" aria-pressed="false">فروشگاه</button></div>
+<div class="segments" role="group" aria-label="عرض تصویر به پیکسل" dir="ltr"><button data-size="1440" aria-pressed="true">1440</button><button data-size="768" aria-pressed="false">768</button><button data-size="320" aria-pressed="false">320</button></div>
+</div>
+<p id="compare" role="status"></p>
+<div class="pair">
+<button class="shot" data-build="rc"><span><bdi dir="ltr">v1.3.0-rc.1</bdi><span>بزرگ‌نمایی ⤢</span></span><img src="media/v1-rc-1440.png" loading="lazy" alt="سفارش‌ها"></button>
+<button class="shot" data-build="stable"><span><bdi dir="ltr">v1.2.0</bdi><span>بزرگ‌نمایی ⤢</span></span><img src="media/v1-stable-1440.png" loading="lazy" alt="سفارش‌ها"></button>
+</div>
+<dialog id="zoom" aria-labelledby="zoomTitle"><div class="controls"><h3 id="zoomTitle"></h3><form method="dialog"><button autofocus>بستن ×</button></form></div><div class="viewport" tabindex="0" role="region" aria-labelledby="zoomTitle"><img id="large" alt=""></div></dialog>
+</section>
+<section class="examples" id="examples"><div class="wrap">
+<div class="sectionhead"><div><div class="eyebrow">کار با اسکیل</div><h2>از کجا شروع کنیم؟</h2></div><p>یک نمونه را کپی کنید و در Codex با هدف پروژهٔ خودتان تطبیق دهید.</p></div>
+<div class="workbench">
+<div class="choices" role="group" aria-label="انتخاب نمونه">
+<button aria-pressed="true" data-case="0"><bdi>01</bdi>طراحی جدول سفارش‌ها</button>
+<button aria-pressed="false" data-case="1"><bdi>02</bdi>بازبینی فرم عربی</button>
+<button aria-pressed="false" data-case="2"><bdi>03</bdi>اصلاح متن ترکیبی</button>
+</div>
+<div class="prompt"><div class="promptbar"><bdi dir="ltr">CODEX / PROMPT</bdi><button id="copy">کپی درخواست</button></div>
+<p id="request" tabindex="0" aria-live="polite"></p><span id="copied" role="status"></span></div>
+</div></div></section>
+<section class="wrap trial" id="feedback">
+<div class="eyebrow"><bdi>v1.3.0-rc.1</bdi> / آزمون عمومی</div>
+<h2>کدام سفارش مبلغ بیشتری دارد؟</h2>
+<p>در دمو <bdi>INV-27</bdi> را جست‌وجو کنید. با صفحه‌کلید جزئیات سفارش گران‌تر را باز کنید، Escape بزنید و زبان دمو را تغییر دهید. چه اتفاقی برای جست‌وجو و فوکوس افتاد؟</p>
+<div class="actions"><a href="#demo" class="primary">آزمون دمو</a><a class="secondary" href="https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new?title=%5B1.3.0-rc.1%5D%20Feedback&amp;body=%D9%85%D8%B3%DB%8C%D8%B1%20%D8%A2%D8%B2%D9%85%D9%88%D9%86%20(%D8%AF%D9%85%D9%88%20%DB%8C%D8%A7%20%D8%A7%D8%B3%DA%A9%DB%8C%D9%84%20%D9%86%D8%B5%D8%A8%E2%80%8C%D8%B4%D8%AF%D9%87)%20%E2%80%A2%0A%D8%B2%D8%A8%D8%A7%D9%86%D8%8C%20%D9%85%D8%B1%D9%88%D8%B1%DA%AF%D8%B1%20%D9%88%20%D8%B9%D8%B1%D8%B6%20%E2%80%A2%0A%D9%85%D8%B1%D8%A7%D8%AD%D9%84%20%E2%80%A2%0A%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1%20%E2%80%A2%0A%D9%86%D8%AA%DB%8C%D8%AC%D9%87%20%E2%80%A2%0A%D9%81%D9%82%D8%B7%20%D8%AF%D8%A7%D8%AF%D9%87%D9%94%20%D8%B3%D8%A7%D8%AE%D8%AA%DA%AF%DB%8C%20%D9%88%D8%A7%D8%B1%D8%AF%20%DA%A9%D9%86%DB%8C%D8%AF.">ثبت نتیجه در GitHub ↗</a></div>
+<p class="version">گزارش GitHub عمومی است. فقط دادهٔ ساختگی بنویسید. نتیجه خودکار ارسال نمی‌شود.</p>
+</section>
+<section class="wrap install" id="install">
+<div><div class="eyebrow">راهنمای نصب</div><h2>اضافه کردن به Codex</h2><p>برای کار روزمره از آخرین انتشار پایدار استفاده کنید.</p>
+<a class="primary" href="https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.2.0">دریافت نسخهٔ پایدار <span aria-hidden="true">↗</span></a></div>
+<ol><li>بستهٔ اسکیل را از بخش Assets دریافت و از حالت فشرده خارج کنید.</li>
+<li>پوشهٔ اسکیل را طوری قرار دهید که فایل راهنما در این مسیر باشد.<code dir="ltr">~/.codex/skills/rtl-vibe-ui/SKILL.md</code></li>
+<li>در یک نشست تازه، درخواست خود را با <bdi dir="ltr">$rtl-vibe-ui</bdi> شروع کنید.</li></ol></section>
+<section class="wrap audit" id="audit"><div><div class="eyebrow" dir="ltr">RTL Audit</div><h2>کاربر کجا از ادامهٔ کار بازمی‌ماند؟</h2>
+<p>در سه صفحهٔ کلیدی، مسیر انجام کار و بازگشت از خطا را بررسی می‌کنیم. گزارش شامل شواهد، اولویت اصلاح و معیار بازآزمایی است.</p></div>
+<div class="auditlinks"><a href="pro/index.html">داشبورد Pro ←</a><a href="extension.html">افزونهٔ کروم ←</a><a href="sales.html">درخواست ممیزی ←</a><a href="../docs/services/rtl-audit/offer.pdf">معرفی خدمت <bdi>PDF ↗</bdi></a><a href="../docs/product/1.3.0/rtl-audit-sample.pdf">گزارش نمونه <bdi>PDF ↗</bdi></a></div></section>
+</main><footer class="wrap"><bdi>RTL Vibe UI</bdi><a href="identity.html">هویت بصری</a><a href="../LICENSE">مجوز MIT</a><a href="../skills/rtl-vibe-ui/assets/fonts/OFL.txt">مجوز وزیرمتن</a><a href="#main">بازگشت به بالا ↑</a></footer>
+</body></html>

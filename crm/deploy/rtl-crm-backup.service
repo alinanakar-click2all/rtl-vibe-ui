@@ -1,0 +1,17 @@
+[Unit]
+Description=Verified local SQLite snapshot for RTL Audit
+[Service]
+Type=oneshot
+User=rtlcrm
+Group=rtlcrm
+Environment=CRM_DATA=/var/lib/rtl-crm
+Environment=CRM_BACKUPS=/var/backups/rtl-crm
+ExecStart=/usr/bin/node /opt/rtl-crm/crm/backup.mjs
+ReadWritePaths=/var/backups/rtl-crm /var/lib/rtl-crm
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+CapabilityBoundingSet=

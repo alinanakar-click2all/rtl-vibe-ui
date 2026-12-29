@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTL Audit | آزمایش افزونه</title>
+<link rel="stylesheet" href="../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef6f1;color:#073e39;font:17px/1.9 Vazirmatn,sans-serif}
+main{width:min(94%,620px);margin:5vh auto;padding:clamp(16px,4vw,36px);background:white;border-radius:20px}
+h1{font-size:26px;margin:12px 0}a{color:#006451}input,button{display:block;font:inherit;width:100%;margin:12px 0;padding:10px;border:1px solid #006451;border-radius:8px}button{background:#075544;color:white;cursor:pointer}
+#sample{min-width:380px;color:#999}body.fixed #sample{min-width:0;color:#25493b}
+:focus-visible{outline:3px solid #ae420d;outline-offset:3px}
+</style>
+<main>
+<a href="extension.html">افزونهٔ کروم</a> · <a href="extension-en.html" lang="en">English</a>
+<h1>آزمون پنج‌دقیقه‌ای دعوت همکار</h1>
+<p>با افزونه صفحه را بررسی کنید و «نمایش محل» را بزنید. تعداد یافته‌ها را بنویسید. نمونه را تغییر دهید و دوباره بررسی کنید. اطلاعات واقعی وارد نکنید.</p>
+<p lang="en" dir="ltr">Scan this demo and try Locate. Record the counts, switch to the fixed version and scan again at the same width. Do not enter real data.</p>
+<p id="sample">یک دعوت‌نامه برای همکار نمونه بفرستید.</p>
+<label>ایمیل نمونه<input readonly type="email" value="demo@example.invalid"></label>
+<button type="button" aria-pressed="false">نمونهٔ اصلاح‌شده · Fixed</button>
+<a href="https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/7">ثبت بازخورد عمومی بدون دادهٔ شخصی · Feedback</a>
+</main>
+<script>
+const toggle=document.querySelector('button');
+toggle.onclick=()=>{
+ const fixed=document.body.classList.toggle('fixed');
+ const field=document.querySelector('input');
+ if(fixed)field.dir='ltr';
+ else field.removeAttribute('dir');
+ toggle.setAttribute('aria-pressed',String(fixed));
+ toggle.textContent=fixed?'بازگشت به نمونهٔ اولیه · Original':'نمونهٔ اصلاح‌شده · Fixed';
+};
+</script>
+</html>

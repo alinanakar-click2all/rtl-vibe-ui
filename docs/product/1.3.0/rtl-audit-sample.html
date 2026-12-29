@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمونه گزارش ممیزی تجربه خرید | RTL Vibe UI</title>
+<link rel="stylesheet" href="../../../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#122d38;background:#e6eeed;font:16px/1.85 Vazirmatn,Tahoma,sans-serif}
+article{max-width:860px;background:white;margin:2rem auto;padding:clamp(18px,6vw,64px);border-block-start:9px solid #097565}
+header,footer,.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:.85em;font-weight:650;color:#385663}
+.brand{font-size:1.28em;letter-spacing:.03em;color:#006654}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.45;margin-block:30px 6px}
+h2{font-size:1.25em;margin-block:24px 8px}
+h3{font-size:1.06em}
+aside{padding:14px 18px;background:#eaf6f2;border-inline-start:4px solid #097565;margin-block:18px}
+section{padding-block:13px;border-block-start:1px solid #bccfce;break-inside:avoid}
+.row strong{color:#8e3518;font-size:.9em}
+small{display:block;color:#385663;font-size:.9em}
+footer{margin-block-start:26px;padding-block-start:12px;border-block-start:2px solid #102f39}
+bdi{white-space:nowrap}
+@page{size:A4;margin:13mm}
+@media print{body{background:white;font-size:10.5pt;print-color-adjust:exact}article{padding:4mm 0;margin:0}h1{font-size:23pt;margin-block-start:14px}section{padding-block:9px}h2{margin-block-start:16px}}
+</style>
+<article>
+<header><span>نمونهٔ آموزشی · فروشگاه فرضی «نارون»</span><span class="brand" dir="ltr">RTL Vibe UI / Audit</span></header>
+<h1>ممیزی تجربهٔ خرید و پیگیری سفارش</h1>
+<p>مسیر بررسی از انتخاب کالا تا ثبت نشانی و پیگیری سفارش است. همهٔ یافته‌ها و مقادیر زیر ساختگی‌اند و وضعیت محصول مشتری را نشان نمی‌دهند.</p>
+<aside><b>تصمیم پیشنهادی برای مدیر محصول</b><br>ابتدا مانع ثبت نشانی با صفحه‌کلید را رفع کنید. سپس خطای انتخاب اندازه و خوانایی شناسهٔ سفارش را در همان چرخهٔ اصلاح بررسی کنید.</aside>
+<h2>سه یافته برای تیم محصول</h2>
+<section>
+<div class="row"><h3>۰۱ / ثبت نشانی با صفحه‌کلید متوقف می‌شود</h3><strong>مسدودکننده · فرانت‌اند</strong></div>
+<p>در فرم نشانی، انتخاب شهر فقط با کلیک باز می‌شود. کاربر با Tab از استان مستقیم به کد پستی می‌رسد و نمی‌تواند فیلد الزامی شهر را تکمیل کند.</p>
+<small><b>اصلاح و پذیرش</b> از انتخاب‌گر بومی با برچسب «شهر» استفاده کنید. فقط با صفحه‌کلید شهر را تغییر دهید و به مرور نشانی برسید. نام و مقدار انتخابی باید برای صفحه‌خوان قابل تشخیص باشند.</small>
+</section>
+<section>
+<div class="row"><h3>۰۲ / ناموجود بودن اندازه دیر اعلام می‌شود</h3><strong>زیاد · طراحی و توسعه</strong></div>
+<p>در صفحهٔ کالا، اندازهٔ ناموجود فقط کمی روشن‌تر است. کاربر پس از انتخاب و تلاش برای افزودن به سبد متوجه محدودیت می‌شود.</p>
+<small><b>اصلاح و پذیرش</b> کنار اندازه، «ناموجود» بنویسید و انتخابش را غیرفعال کنید. در هر دو زبان، افزودن گزینهٔ موجود باید تعداد سبد را یک بار افزایش دهد.</small>
+</section>
+<section>
+<div class="row"><h3>۰۳ / انتهای شناسه در موبایل پنهان می‌شود</h3><strong>متوسط · فرانت‌اند</strong></div>
+<p>در فهرست سفارش‌ها در عرض ۳۲۰ پیکسل، دو شناسهٔ <bdi dir="ltr">INV-27/A</bdi> و <bdi dir="ltr">INV-27/B</bdi> یکسان دیده می‌شوند. انتخاب سفارش اشتباه محتمل است.</p>
+<small><b>اصلاح و پذیرش</b> شناسه را با جهت مستقل در سطر کامل نشان دهید. در عرض کم و زوم ۲۰۰٪ هر دو پسوند باید خوانا و مقدار کپی‌شده با مقدار اصلی یکسان باشد.</small>
+</section>
+<h2>شرط بستن گزارش</h2>
+<p>در پروژهٔ واقعی، نسخهٔ ساخت، مرورگر، تصویر بدون اطلاعات شخصی و نتیجهٔ هر بازآزمایی ضمیمه می‌شود. دامنهٔ خدمت شامل یک بازآزمایی تا ۱۴ روز پس از تحویل است. اصلاح کد و گواهی انطباق در این خدمت گنجانده نشده‌اند.</p>
+<footer><span>وضعیت هر سه مورد · آزمون اجرا نشده است</span><bdi dir="ltr">SAMPLE — FA · 01</bdi></footer>
+</article>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>RTL Audit</title>
+<rect width="64" height="64" rx="16" fill="#073e39"/>
+<path d="M37 12H23L5 32l18 20h14L19 32Z" fill="#bff7d4"/>
+<path d="M30 31l9 9 16-18" fill="none" stroke="#fffdf5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

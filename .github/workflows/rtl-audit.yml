@@ -1,0 +1,50 @@
+name: RTL Audit preview
+on:
+  push:
+    branches: ['feature/rtl-audit-reports']
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'crm/**'
+      - 'tests/crm.test.mjs'
+      - 'tests/site-preview.test.mjs'
+      - 'scripts/build-site.mjs'
+      - 'pro/**'
+      - 'site/**'
+      - 'audit/**'
+      - 'extension/**'
+      - 'calibration/**'
+      - 'scripts/build-extension.mjs'
+      - 'scripts/calibrate.mjs'
+      - 'tests/extension-visual.test.mjs'
+      - 'tests/calibrate.test.mjs'
+      - 'scripts/audit-rtl.mjs'
+      - 'scripts/ci-audit.mjs'
+      - 'tests/audit-report.test.mjs'
+      - 'tests/rtl-audit-pilot.test.mjs'
+      - 'tests/ci-audit.test.mjs'
+      - '.github/workflows/rtl-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify CRM sessions, backups and public site packaging
+        run: node --test tests/crm.test.mjs tests/site-preview.test.mjs
+      - name: Verify the scoring policy and report boundary
+        run: node --test tests/extension-visual.test.mjs tests/audit-report.test.mjs tests/rtl-audit-pilot.test.mjs tests/ci-audit.test.mjs tests/calibrate.test.mjs
+      - name: Build and verify the extension bundle
+        run: |
+          node scripts/build-extension.mjs "$RUNNER_TEMP/rtl-extension"
+          node --check "$RUNNER_TEMP/rtl-extension/scan.js"
+          node --check "$RUNNER_TEMP/rtl-extension/popup.js"
+      - name: Summarize static RTL findings
+        run: node scripts/ci-audit.mjs site audit

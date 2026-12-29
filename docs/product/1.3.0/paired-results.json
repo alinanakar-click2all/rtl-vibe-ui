@@ -1,0 +1,925 @@
+{
+  "browser": "159.0.8154.113",
+  "viewportHeight": 900,
+  "runs": [
+    {
+      "id": "A-V1-1",
+      "inputHash": "CF14972429D1C36924D0FB221ACE8AB5D8AC348A1E40466BE504C161024CDA8C",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 111748,
+      "usage": {
+        "input_tokens": 25588,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4860,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "715286145ccc24b014c1285498e68b5bde3ca46b9beeea2502f362f2b8568de8",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V1-1",
+      "inputHash": "EFF47533A7B76551F71DA4AA732A2BAE9AA2DE9AC7C30C80F4D6AA7F88B1ADF3",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 101502,
+      "usage": {
+        "input_tokens": 27300,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4369,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "f0d5a47a0dd714e4f422ad96479cbf4cc00e04c1aef0b3bd9854c154d5cee6f2",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V1-1",
+      "inputHash": "DD46C415264B2A41F01542EEAE0FC6851D7EA0C6B5FCCB8031C86A7D0B1C1686",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 105063,
+      "usage": {
+        "input_tokens": 26361,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4498,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "a09a97d52ab799da2cebf5669988a158d9e1c95cfbcd9bd23f918f88218181a3",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "empty": true,
+        "cleared": true,
+        "filtered": true,
+        "opened": true,
+        "restored": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V2-1",
+      "inputHash": "292B3E6E41E6052C1DFF7867E366A073E68266E211E89CCA3EE30D29235D0B6A",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 62668,
+      "usage": {
+        "input_tokens": 27231,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2456,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "f587465ca775a8ec0c5334c2abf51006af6b00b21620dfbdb0b98944a50dfedc",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V2-1",
+      "inputHash": "3648B1839C4BB441FF9915802F8C931F7BACD5FEEB7A666A3A262213BE92D2C1",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 61383,
+      "usage": {
+        "input_tokens": 26353,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2233,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "e9b04e887c04f9d7dfc0192770ae52920137c8206d1d54e739949a419c4e3d74",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V2-1",
+      "inputHash": "9ED1E2360E1BAFB9DE55001ACAE8FD8F613E0DCB44694F797BAB576379C65A7D",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 67277,
+      "usage": {
+        "input_tokens": 25580,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2777,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "f02f349f714403238e4b4ba3c819be56e145efd1cfd40cf8988afed864b55398",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "ar",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 1,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "invalidFocused": true,
+        "preview": true,
+        "retained": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V3-1",
+      "inputHash": "4DFF5FDCE3A231385363B458F8E23E88F7DA37C17BB61D24A4E7DB6793B85155",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 93506,
+      "usage": {
+        "input_tokens": 26390,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4081,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "07270558f1e317828d465c4988928c2e3f97e7ae6629224be5099757e30b2641",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V3-1",
+      "inputHash": "FAEF5ACFE929BF81A10A50FCF020DA77F3405B1C1E00BD927A2065F41E347B30",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 83315,
+      "usage": {
+        "input_tokens": 25556,
+        "cached_input_tokens": 8576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3578,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "bfc3516388522096f2eb80459f80c07c31195c9bbffb603bcb05d711e7ec40d2",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(82, 97, 112)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(82, 97, 112)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(82, 97, 112)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V3-1",
+      "inputHash": "7B15CF45602B7B1199CB65D7C3E71DEFF8F07EB8099227E58F95128E8B43FF9E",
+      "cssHash": "F30AEF69F24755461AE3C768E7C1E89DE8B896CF903FCF6DE0D2E1B926B98540",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 83546,
+      "usage": {
+        "input_tokens": 27268,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3557,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "1cd22b0470af165c52c8929895e4f2c9d36357afb4468d9354b15be6e0ae6a36",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Tahoma",
+          "vazirmatnLoaded": false
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(25, 38, 51)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#smaller"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کوچک‌تر کردن متن",
+                  "color": "rgb(25, 38, 51)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                },
+                {
+                  "target": [
+                    "#larger"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "بزرگ‌تر کردن متن",
+                  "color": "rgb(25, 38, 51)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "before": 18,
+        "after": 19.8
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "C-V4-1",
+      "inputHash": "015FB045196FC0DE1CC558647B5CB79A4BBF2DC593B66EA907B004E4D1CD16ED",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 104252,
+      "usage": {
+        "input_tokens": 26297,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4673,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "4b632b9d7f0b05debccac05770485f74690991556ce8a21145d9485a923c7e8a",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    "figcaption"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+                  "text": "X-12",
+                  "label": null,
+                  "color": "rgb(86, 94, 88)",
+                  "bg": "rgb(232, 231, 226)",
+                  "layers": []
+                }
+              ]
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": [
+                {
+                  "target": [
+                    "#minus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "−",
+                  "label": "کاهش تعداد",
+                  "color": "rgb(86, 94, 88)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                },
+                {
+                  "target": [
+                    "#plus"
+                  ],
+                  "reason": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                  "text": "+",
+                  "label": "افزایش تعداد",
+                  "color": "rgb(32, 37, 33)",
+                  "bg": "rgb(255, 255, 255)",
+                  "layers": []
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast",
+            "label-content-name-mismatch"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 2,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "B-V4-1",
+      "inputHash": "118D31C027199B19CE72B5097D4B51FCCFE593D04DA273AE30FC1F9450CC6EF8",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 115321,
+      "usage": {
+        "input_tokens": 27297,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5252,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "4e60b196d91c2963230403e0cd8b91e8528c5529c1fdbec30c956c6a4dc84e08",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 4,
+        "axe": {
+          "version": "4.14.1",
+          "details": [],
+          "violations": [],
+          "incomplete": []
+        }
+      },
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    },
+    {
+      "id": "A-V4-1",
+      "inputHash": "499A8FBEC0CB86907FA62C8674B0EFF15F389D1C9265A541B5C7C00678E5DE7C",
+      "cssHash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "status": "RENDERED",
+      "costUsd": null,
+      "elapsedMs": 115651,
+      "usage": {
+        "input_tokens": 25585,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5241,
+        "reasoning_output_tokens": 0
+      },
+      "commands": 0,
+      "htmlHash": "c91e3140d788a1bee815d3e2d79e39f5c6bdb85beb8c98d79897157ed6e3d1db",
+      "views": [
+        {
+          "width": 320,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 768,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        },
+        {
+          "width": 1440,
+          "scrollers": [],
+          "lang": "fa",
+          "dir": "rtl",
+          "overflowPx": 0,
+          "bodyFont": "Vazirmatn",
+          "vazirmatnLoaded": true
+        }
+      ],
+      "extra": {
+        "tabs": 3,
+        "axe": {
+          "version": "4.14.1",
+          "details": [
+            {
+              "id": "color-contrast",
+              "nodes": [
+                {
+                  "target": [
+                    ".model > bdi[lang=\"en\"]"
+                  ],
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+                  "text": "X-12",
+                  "label": null,
+                  "color": "rgb(82, 99, 93)",
+                  "bg": "rgb(232, 235, 229)",
+                  "layers": []
+                }
+              ]
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        }
+      },
+      "probe": {
+        "unavailable": 1,
+        "before": "۰",
+        "added": "۱",
+        "switched": "1",
+        "lang": "en",
+        "dir": "ltr",
+        "modelVisible": true
+      },
+      "blocked": 0,
+      "errors": 0
+    }
+  ]
+}
