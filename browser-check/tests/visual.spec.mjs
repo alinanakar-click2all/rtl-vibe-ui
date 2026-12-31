@@ -11,6 +11,35 @@ test.use({
   reducedMotion: 'reduce', colorScheme: 'light'
 });
 const capture = { animations: 'disabled', caret: 'hide', scale: 'css' };
+// Chromium on Linux can round an antialiased corner channel by one level.
+// Decode PNGs and require exact content everywhere outside the 13px radius plus a 1px border.
+async function sameChart(page, a, b) {
+  if (a.equals(b)) return true;
+  return page.evaluate(async images => {
+    const [left, right] = await Promise.all(images.map(async encoded => {
+      const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], {type:'image/png'}));
+      const {width, height} = bitmap;
+      const ctx = new OffscreenCanvas(width,height).getContext('2d');
+      ctx.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      return ctx.getImageData(0,0,width,height);
+    }));
+    const {width, height, data} = left;
+    if (width !== right.width || height !== right.height) return false;
+    let changed = 0;
+    for (let i=0; i<data.length; i+=4) {
+      const x = (i/4) % width, y = Math.floor(i/4/width);
+      let delta = 0;
+      for (let c=0; c<4; c++) delta = Math.max(delta, Math.abs(data[i+c]-right.data[i+c]));
+      if (!delta) continue;
+      if (delta > 1 || ++changed > 32 || Math.min(x,width-1-x) >= 14 ||
+          Math.min(y,height-1-y) >= 14) return false;
+    }
+    return true;
+  }, [a.toString('base64'),b.toString('base64')]);
+}
+
 async function open(page) {
   if (!existsSync(official)) throw new Error('Missing official demo.html');
   const errors = [];
@@ -88,13 +117,15 @@ for (const width of [1440, 400, 320]) {
       images.push(await chart.screenshot(capture));
     }
     const [initial, changed, restored] = images;
-    if (initial.equals(changed) || !initial.equals(restored)) {
+    const changedMatches = await sameChart(page, initial, changed);
+    const restoredMatches = await sameChart(page, initial, restored);
+    if (changedMatches || !restoredMatches) {
       for (const [state, body] of [['initial-7', initial], ['changed-30', changed], ['restored-7', restored]]) {
         await info.attach(`chart-fa-rtl-${width}-${state}.png`, {body, contentType:'image/png'});
       }
     }
-    expect(initial.equals(changed), 'Period change must affect the chart card').toBe(false);
-    expect(initial.equals(restored), 'Restored chart differs from the initial capture').toBe(true);
+    expect(changedMatches, 'Period change must affect the chart card').toBe(false);
+    expect(restoredMatches, 'Restored chart differs from the initial capture').toBe(true);
   });
 
   test(`official visual dashboard at ${width}px has no root horizontal overflow`, async ({ page }) => {

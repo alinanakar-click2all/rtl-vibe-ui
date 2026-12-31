@@ -101,6 +101,7 @@ check(24,'only keyboard from document start',async p=>{
  for(let i=0;i<15&&!(await p.locator('[data-pick]').evaluate(e=>e===document.activeElement));i++)await key('Tab');
  await key('Enter');await p.keyboard.insertText('P-10000');await key('ArrowDown');await key('Enter');
  await expect(p.locator('#item1')).toHaveValue(/10000/);
+ await expect(p.locator('[data-pick]').first()).toBeFocused();
  await key('Shift+Tab');await key('Shift+Tab');await key('Shift+Tab');await expect(p.locator('#price1')).toBeFocused();
  await p.keyboard.insertText('100');await key('Enter');await expect(p.locator('#phase')).toContainText('بررسی مدیر');
 });
