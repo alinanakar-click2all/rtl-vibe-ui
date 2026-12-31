@@ -14,7 +14,11 @@ test('build eight canonical pages with matching preview images and language part
  const base='https://alinanakar-click2all.github.io/rtl-vibe-ui/';
  const xml=await readFile(join(output,'sitemap.xml'),'utf8');
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(new Set(urls).size,14);
+ assert.equal(new Set(urls).size,28);
+ for(const path of ['examples/organization.html','examples/office-lab.html']){
+  assert(urls.includes(base+path));
+  assert((await readFile(join(output,path),'utf8')).includes('office'));
+ }
  assert(urls.includes(base+'sales.html'));
  assert(urls.includes(base+'audit/'));
  for(const f of ['pro/index.html','pro/pricing.html']){

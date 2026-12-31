@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: "علی نعناکار"
-  version: "1.3.0-rc.1"
+  version: "1.3.0"
   repository: "https://github.com/alinanakar-click2all/rtl-vibe-ui"
 ---
 
@@ -58,6 +58,9 @@ For new UI and authorized layout changes use sections 1–3 of
 conflicting requirements, §6 for complex recovery, §§4 and 7 for UX review.
 Skip this guide for narrow repairs. Reuse supplied sections. Read missing
 sections together when possible. Keep proposals and reviews read-only.
+When choosing a visual style, tuning density, variance or motion, or carrying
+decisions across pages, use the relevant sections of
+[visual direction](references/11-visual-direction.md). Reuse project decisions first.
 Explain a consequential design decision in Changes. Check the narrowest
 view, the ordinary path and recovery. Link findings to evidence, impact,
 correction and a retest. Distinguish inferred risks from observations.
@@ -92,10 +95,14 @@ direction. Do not add multiple `<html>` elements to one document.
 For locally opposite-direction content, isolate the smallest appropriate span:
 
 ```html
-<p>برای ورود، <span lang="en" dir="ltr">example.com</span> را باز کنید.</p>
+<p>برای ورود، <bdi dir="ltr">example.com</bdi> را باز کنید.</p>
+<p>پیام راهنما: <span lang="ar">يرجى حفظ التغييرات</span></p>
 <p>نام کاربر: <bdi>Alex123</bdi></p>
 <p><span dir="auto">متن واردشده توسط کاربر</span></p>
 ```
+
+For language audits and locale switches, use [reference 06 §2](references/06-accessibility.md).
+Check language changes even within the same writing direction.
 
 Use `dir="auto"` for user-generated text when its direction is unknown; use
 `<bdi>` to isolate short unknown-direction values within surrounding text.
@@ -159,8 +166,12 @@ product's specified typography and deliberate monospace spans.
 
 - Navigation, breadcrumbs, drawers, dialogs, menus, tabs, forms, tables, charts,
   pagination, and carousels need behavior checks, not just alignment checks.
+- For charts and KPI cards, check the calculation and filtered values against
+  [report guidance §11](references/08-operational-workflows.md#11-reports-exports-and-print).
 - `translateX()` and many CSS transforms do not automatically reverse in RTL.
   Parameterize or explicitly test directional transitions in both directions.
+- For rapid toggles, interrupted gestures or multi-element animation, use
+  [motion guidance §§1, 8–9](references/05-motion.md) and test a reversal mid-flight.
 - Mirror **directional navigation** icons when their meaning changes; do not
   mirror brand marks, play icons, or non-directional symbols automatically.
 - Implement drawers and dialogs with correct initial focus, focus containment,
@@ -181,6 +192,10 @@ brand. A Persian-inspired palette may be offered as an opt-in theme; it is not
 required for RTL correctness.
 
 ### Step 7 — Accessibility and validation
+
+For dialog focus, disabled actions or form errors, use
+[reference 06 §§4, 7–8](references/06-accessibility.md). Check the rendered
+name, description and focus across failure, cancellation and completion.
 
 Use the visible action text as the accessible name of a text button. If
 extra context is essential, retain that exact text at the beginning of the
@@ -206,11 +221,26 @@ Use native semantic controls whenever possible. Review:
 Automated tools can detect some issues, but cannot establish full accessibility
 conformance. Report what was checked and what still requires manual testing.
 
+For web quality audits, webhint, Lighthouse or performance comparisons, use
+[reference 07 §1.1](references/07-checklist.md#11-web-quality-audits) to
+preserve live state and interpret measurements in context.
+For slow loading, sluggish interactions or unexpected layout shifts, use
+[Core Web Vitals diagnosis](references/07-checklist.md#71-diagnose-core-web-vitals)
+to choose a fix from the observed timing or shift sequence.
+For long values, clipped controls or data-heavy UI stress tests, use
+[field boundary checks](references/07-checklist.md#41-field-boundary-checks).
+For mobile web and installed PWA issues with touch, keyboards, scrolling
+or safe areas, use [mobile checks](references/07-checklist.md#42-mobile-browser-and-installed-pwa).
+For Playwright screenshot comparisons or baseline review, use
+[visual regression checks](references/07-checklist.md#51-playwright-visual-regression).
+
 ### Step 8 — For stateful operational interfaces (optional)
 
 For operational work, read the matching sections of [reference 08](references/08-operational-workflows.md)
-(data §§2–5, forms §6, request lifetime §7, offline §8, reports §11).
+(data §§2–5, forms §6, request lifetime §7, offline and draft recovery §8, reports §11).
 For acceptance testing select the corresponding [reference 09 scenarios](references/09-operational-acceptance.md).
+When evaluating existing RTL tests or closing a reported gap, use
+[test design notes](references/09-operational-acceptance.md#test-design-notes).
 Skip unrelated sections for local mockups without server contracts.
 For a stale request, include an out-of-order replay with an observable
 assertion that a late response cannot overwrite the current result.
@@ -239,6 +269,16 @@ Detailed guides belong in the following paths relative to this `SKILL.md`:
 | Stateful operational workflows, stale requests, offline, selectors and reports (optional) | `references/08-operational-workflows.md` |
 | Seven fictional Given/When/Then acceptance scenarios and evidence reporting (optional) | `references/09-operational-acceptance.md` |
 | New UI, layout changes, visual hierarchy or UX review (conditional) | `references/10-design-intelligence.md` |
+| Product styles, design controls, project defaults and page exceptions | `references/11-visual-direction.md` |
+| Data entry and approval forms | [Guide](references/12-enterprise-forms.md) |
+| Enterprise navigation | [Guide](references/13-enterprise-navigation.md) |
+| Print and spreadsheet export | [Guide](references/14-report-output.md) |
+| Identity and permissions | [Guide](references/15-identity-access.md) |
+| Notifications and messaging | [Guide](references/16-communication.md) |
+| Attachments and archives | [Guide](references/17-files-and-documents.md) |
+| Solar Hijri dates and scheduling | [Guide](references/18-calendar-scheduling.md) |
+| Work queues and process decisions | [Guide](references/19-workflow-and-inbox.md) |
+| Persian administrative writing | [Guide](references/20-office-correspondence.md) |
 
 The optional `assets/tailwind-tokens.css` targets Tailwind v4. Respect host
 tokens. The repository-only `../../scripts/audit-rtl.mjs` may be absent.

@@ -89,6 +89,13 @@
 5. A retry of the same ambiguous command preserves command ID **and body** when the mocked contract supports idempotency; an edited correction is a new command.
 6. No duplicate domain action is claimed without integration evidence.
 
+**If drafts persist:** open an older supported draft with code `00072` and
+note «پیش‌نویس دوم» beside a truncated record. Interrupt conversion before
+commit, restart offline, then reconnect. Expect one recoverable copy of the
+valid draft with its original code and note, a keyboard-reachable recovery
+action for the damaged item, and zero outbound submissions. Switch to a
+different workspace and verify neither the note nor the error leaks across.
+
 **Test levels:** unit for exact formats/IDs/command invariants; browser for draft interactions and state copy; integration for server deduplication. **Not run by this specification.**
 
 ## OP-06 — Period report, empty/zero and stale preview
@@ -103,6 +110,13 @@
 3. Preview and export reflect the same authorized scope/parameters as the UI contract.
 4. Closing cancels locally or ignores the result; it does not falsely claim remote job cancellation.
 5. Print/export are accessible and identify the chosen format; a broken download is not labelled successful.
+
+**If the report charts conversion per visit:** use two branches in period B.
+Branch X converted 1 of 2 visits and Y converted 9 of 98. The combined rate
+is 10%, and filtering to X gives 50%. Check both values in the summary and
+table. For X in the next two periods use 0 of 8 and unavailable data.
+Switch between Persian and English when supported. Verify the chart still
+associates 50%, 0% and the gap with their respective periods.
 
 **Test levels:** unit for date/number formatting; browser for stale preview, focus, states, printing UI; integration for authorized export. **Not run by this specification.**
 
@@ -123,6 +137,281 @@
 **Test levels:** deterministic unit simulation and browser with deferred promises; live acceptance for server-side idempotency, privacy and authorization **must be separately evidenced**. **Not run by this specification.**
 
 ## Test design notes
+
+### Select evidence for a release decision
+
+Use the relevant checks below. Keep the existing [review checklist](07-checklist.md)
+for layout, visual comparisons, accessibility and field performance.
+
+- **Change and regression.** State a measurable user outcome and a quality
+  constraint with the product owner. Reproduce the defect at the cheapest
+  faithful layer, fix it, then check adjacent states and other consumers
+  of the changed dependency. For integration name the real components
+  and every substitute. Reserve complete journeys for costly failures.
+  Keep user acceptance and release sign-off separate from automated results.
+- **Gray-box diagnosis.** Pair a visible result with one independent,
+  read-only signal from the fixture. After reply loss an offline retry
+  must preserve «نتیجه نامطمئن», retry focus and the existing effect count.
+  «در صف» applies to a queued command awaiting its first send. Test both.
+  Reconnect and verify acceptance without a duplicate. A mock counter
+  cannot demonstrate durable delivery.
+- **People and locales.** Give representative users a goal without naming
+  the controls. Record independent completion, assistance, mistakes and
+  recovery separately from preferences. Repeat with actual localized copy
+  and mixed IDs. For manual checks log device, browser, reader, language,
+  action, expected and heard words, timing, duplicate speech and focus.
+  Label simulated devices separately. For a requested A/B study define
+  stable assignment, primary outcome, guardrail and stopping rule first.
+- **Performance and recovery.** Compare repeated runs with the same build
+  settings, data, device and cache state. Record sample size, latency
+  distribution, errors and recovery. Distinguish normal traffic, sustained
+  peak with ramp and cooldown, sudden spikes and endurance. In an isolated
+  fixture inject one fault, define a stop condition and restore the baseline.
+  Check stale state, lost and duplicate records after recovery. Distinguish
+  switching to a standby from restoring a backup. Compare elapsed recovery
+  and the last recovered record with the stated time and data-loss goals.
+- **Project decisions.** Link an active decision to a repeatable check,
+  evidence and review trigger. Retire obsolete checks when rules change.
+  Map required controls to the applicable version and flag manual gaps.
+  Automated results alone cannot certify compliance.
+
+### Identify what the runner actually checked
+
+Before evaluating a gap, map the user action to the owning test, runner,
+selected project and observed assertion. Read imports, scripts, runner
+configuration and the CI invocation. File suffixes alone are weak evidence.
+In mixed stacks, check the browser and server suites separately. Use the
+host framework's conventions for fixtures, expected errors and exclusions.
+
+1. Compare discovery with run results. Inspect file patterns, project filters,
+   focused tests, conditional skips and pending cases. Distinguish an
+   unselected file from a collected but skipped case. Look for an unexpected
+   drop in executed cases even when the command succeeds.
+2. Follow setup, shared helpers and teardown. Locate the assertion that
+   observes the result. For asynchronous checks, verify the caller awaits or
+   returns the promise through every layer. Replace fixed delays with a
+   visible condition or controlled response. A caught error needs a check
+   that also fails when the expected error never occurs.
+3. Identify data dependencies such as intercepted requests, local files,
+   time, locale and shared storage. If state can leak, compare a fresh
+   isolated run with a suite run. Limit conclusions to the exercised layer.
+
+In this repository, Node tests use `node:test` and strict assertions.
+Playwright tests live in `browser-check`. From that directory use
+`npm test -- --list` to inspect selection per engine. Confirm execution
+from the run report. For example, a mocked Persian order page may prove
+the status label changed without proving a server write. An awaited
+`expect.poll` inside a helper counts when the test waits for that helper.
+For unknown runners document uncertainty before suggesting changes to tags
+or filters.
+
+### Review the quality of the assertion
+
+Start with failures that could let a wrong action pass. Cite the concrete
+test and the incorrect behavior it could accept. Keep style suggestions
+separate. Check helper assertions before reporting a missing check.
+
+For each risky behavior, name what the checks establish (presence, shape,
+exact identity or value, state change, side effect, or rejection). Try one
+plausible wrong result that would still pass. For example, two identical
+retries can both send item `72` instead of `00072` in the wrong scope.
+Check the expected scope and item independently of replay stability.
+A boolean check can fully cover a binary requirement such as visibility.
+If asked for metrics, state the sample size, count assertion statements
+once across wrapped lines, and flag unresolved helpers. Avoid quotas for
+assertion count or matcher variety. Prioritize a missed consequence.
+
+- **Independent expectations.** A comparison using the UI's own formatter
+  on both sides can verify wiring while missing a shared formatting defect.
+  Use a contract-derived example for the exact ID, amount and unit. For
+  a fixture that requires ASCII codes, check that copying 00072 preserves
+  both leading and significant digits. Avoid imposing that policy elsewhere.
+- **Expected failures.** Establish a valid starting state outside the failure
+  assertion. Isolate the operation under test. Prefer a specific domain code
+  or error type. If the fixture exposes only generic errors, match the stable
+  reason. A missing element or broken setup must not satisfy the check.
+  After a rejected action verify the promised state and effects, including
+  whether a write occurred. A missing exception must fail the test too.
+- **Order dependence.** When a case passes only after another, compare it
+  alone and in a different order with fresh locale, storage and clock state.
+  Keep an intentionally multi-step journey together. Report the observed
+  sequence before attributing the cause to a shared fixture.
+
+### Investigate flaky tests
+
+1. Separate a **risk** in code from **observed variability**. Look for an
+   unawaited operation, elapsed-time guess, shared mock or storage, changing
+   clock or random input, or live dependency. Mixed outcomes for the same
+   case on unchanged code under comparable conditions warrant investigation.
+   The cause may still be a product race or an infrastructure failure.
+2. Repeat a bounded sample with retries off. Record revision, browser,
+   locale, worker count, seed if relevant and first failure evidence.
+   Compare isolation with the suite, varying one factor at a time.
+   For stale RTL searches, hold the earlier response, wait for the newer
+   result, release the old one and verify row identity after it settles.
+   Await observable state, restore mocks and timers, and isolate storage.
+   Keep the original assertion. Extra sleeps or retries can hide a race.
+3. For CI history, group comparable runs by case and configuration. Report
+   the window and failed first attempts over actual first executions.
+   Exclude skips and cancellations, separate retry recoveries, and keep
+   job-only failures at job level. Prioritize recurring failures by impact
+   and sample size. After a fix repeat the same probe and report counts.
+   A clean sample means “not reproduced” within those conditions.
+
+### Diagnose test smells in RTL scenarios
+
+Report a smell only when its consequence is clear. Give the test location,
+the behavior it could miss or the failure it obscures, and a targeted fix.
+Prioritize silently skipped outcomes and intermittent failures ahead of
+diagnostic improvements. Avoid inferring a product defect from a test smell.
+
+| Signal | Check before reporting | Focused repair |
+| --- | --- | --- |
+| Conditional Test Logic | Can a missing mandatory action skip its own assertion? Generating a case per direction or width is legitimate. | Select the expected state from the fixture, then assert visibility and name directly. |
+| Assertion Roulette | Multiple distinct assertion statements make it unclear which check failed. A single compound assertion, even in a loop, can have poor diagnostics but does not qualify. Several well-labelled checks in one journey can be useful. | Use named cases or include a safe fixture ID, locale, step and expected property. Keep customer values out of logs. |
+| Sensitive Equality | Is exact presentation the requirement? Exact localized digits or currency text can be contractual. | For a state check compare the relevant fields instead of serialized markup. Preserve separate checks for required display and copy behavior. |
+| Eager Test | Are unrelated behaviors bundled so that one failure masks the rest? | Separate independent scenarios. Keep a single sequence when testing focus restoration, retry or return from details. |
+
+### Would the current tests catch this failure?
+
+Start with one costly user-visible mistake. Trace the relevant branch to
+the assertion that should detect it, including tests through callers. A
+visited line or a screenshot alone cannot show that the value is correct.
+
+| Plausible fault | Discriminating check |
+| --- | --- |
+| Old data wins after switching workspaces | Replay A → B → A with the same resource and repeated request number. Resolve the first A last. Check the latest query, row identity and action together. Also verify the current response succeeds. |
+| A short fraction is padded on the wrong side | At two decimal places compare ۱۲٫۳ and ۱۲٫۰۳ against exact minor-unit strings 1230 and 1203. A full-width fraction alone never exercises padding. |
+| A valid endpoint is rejected | Use the documented limit, a nearby permitted value and the first rejected value. Check the exact result or error type. Never infer business limits from sample data. |
+
+For review-only work, describe the proposed counterexample and label an
+untested prediction unverified. When test changes are in scope, run the
+relevant tests unchanged first. In an isolated local copy with synthetic
+data, introduce one plausible fault at a time and rerun the same tests.
+Keep edits away from the working source, shared services and real records.
+
+Count detection only when the intended behavior fails. A setup failure
+is inconclusive. For a passing run check reachability and demonstrate that
+the change alters a valid outcome before calling it a gap. Exclude equivalent
+changes. Add a focused assertion, repeat the fault and verify the restored
+code passes. Report the specific suite, fault, observed result and remaining
+scope. A gap in a test does not establish a defect in the original UI.
+
+### Black-box testing
+
+Derive cases from the stated contract before inspecting implementation.
+Group inputs by expected behavior (equivalence partitions), including
+distinct rejection reasons. Pick a representative per class, then add
+boundary checks. If the contract is silent, flag the question and label
+experience-based guesses as exploratory.
+
+For interacting rules, build a decision table with the starting state,
+conditions, observable result and effects. Exercise feasible combinations.
+Merge rows only when the contract makes a condition irrelevant. For the
+fictional receiver, start each row after one accepted command.
+
+| Same workspace and command ID? | Same body? | Second result | Total effects |
+| --- | --- | --- | --- |
+| Both match | Yes | Accepted retry | 1 |
+| Both match | No | Conflict | 1 |
+| Workspace, ID or both differ | Either | Accepted new command | 2 |
+
+Vary workspace and ID independently even when the expected result agrees.
+Use public actions and observable outcomes. Report the rules exercised.
+These results alone cannot establish branch coverage, root cause or
+deduplication on a live server.
+
+### White-box testing
+
+Trace a high-impact public action through guards, short-circuit conditions,
+state changes and error handlers. Map each outcome to a reachable input
+and an observable assertion. For example, an unknown command and a known
+command in the wrong workspace can take the same rejection branch through
+different operands. Exercise both and verify the queue remains unchanged.
+
+Compare this source review with runtime coverage for the same suite, file
+and runner before and after. Report measured line, statement or branch
+counts separately. If totals change, compare per-location records before
+interpreting percentages. A one-line guard can execute without taking its exit.
+For compound decisions vary each relevant operand with earlier guards
+permitting evaluation. For loops consider zero, one and several iterations.
+Select meaningful paths such as receiver failure → offline retry → online
+acceptance, checking intermediate states and effect counts.
+
+Record unmeasured paths and justify infeasible ones. Full branch coverage
+does not prove all condition combinations, sequences or requirements.
+Cross-check the black-box contract for missing behavior and probe whether
+assertions detect a plausible wrong result.
+
+### Boundary testing
+
+Identify the constrained quantity, unit, step and whether each endpoint
+is included. For each documented threshold, check the nearest representable
+value below, the threshold itself and the nearest value above. Deduplicate
+overlapping cases and keep other inputs valid. For amounts use the smallest
+declared unit. For text confirm whether the limit counts graphemes, code
+points or bytes. For pagination inspect row IDs around a full page and
+the first overflow, including whether the next action is available.
+
+Separate rules that apply to different parts of a value. In the strict
+decimal fixture, try 0–4 digits before the first thousands separator and
+2, 3 and 4 digits per following group. Check the exact amount or the
+specific rejection. Include an ungrouped control because the group limit
+does not cap the total digits. Keep separate cases for invalid formats.
+
+### Property-based testing
+
+For a pure transform, state the input domain and a rule that must hold for
+every generated case. Use the existing generator or enumerate a small
+domain deterministically. Construct related fields together (fraction
+length within scale). Generate invalid cases separately. Check that cases
+actually ran and include boundary values and mixed scripts.
+
+- A constant output passes idempotence. Also verify the exact canonical
+  ID from independently chosen digit values, keeping zeros and separators.
+- Build decimal text by inserting a separator into known minor-unit digits.
+  Parsing must recover those units exactly, even beyond safe JS integers.
+  For lossy search folding, check the canonical key and its stability
+  under the same options. Original spelling cannot always be recovered.
+
+On failure, replay the input (include seed and path if available), then
+shrink while preserving the domain and failure. Check the generator and
+the rule against the contract before attributing a bug. Keep a minimal
+confirmed example and rerun the property. Report the tested bounds.
+
+### Fuzz testing localized inputs
+
+Vary the input while keeping the implementation fixed. Start with a small
+corpus of fictional examples and verify their expected results first.
+For a bounded local run, insert, remove or repeat one token at a time.
+Deduplicate inputs and record the budget and number actually exercised.
+Describe deterministic enumeration accurately. Claim coverage guidance
+only when execution feedback guided the next inputs.
+
+Classify each edit against the contract. A second decimal mark is invalid
+in the strict fixture, while deleting a digit may yield a valid new amount
+and surrounding whitespace may be trimmed. Check exact valid results and
+specific expected rejections. Never swallow unrelated exceptions. Separate
+silent coercion, unexpected errors and timeouts from ordinary rejection.
+Replay with the seed text, position and Unicode code point, then minimize
+and retain a synthetic regression case per distinct confirmed failure.
+
+### Mutation testing for critical logic
+
+Prefer the project's configured runner and scoring rules when available.
+Otherwise select a small, reproducible set of manual changes in one module.
+Include boundary shifts (drop Arabic ٩ from the digit range) and swapped
+conditions (use the letter-folding flag for ZWNJ folding). Exercise mixed
+flag settings because both-on and both-off cases hide that substitution.
+
+Record each change once, even if several tests fail. Separate detected,
+surviving, uncovered, equivalent and inconclusive changes. For a manual
+sample, report detected / (detected + confirmed non-equivalent survivors)
+with all exclusions listed. If the denominator is zero, report no rate.
+Show the same sample before and after. Keep this local measure separate
+from tool scores and line coverage. Use only project-defined thresholds.
+Prioritize survivors by user impact and add a distinguishing input with
+an expected result derived from the contract.
 
 ### Example deferred request for browser tests
 

@@ -6,12 +6,24 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const official = join(root, 'demo.html');
 const artifacts = join(root, 'browser-check/artifacts');
+test.use({
+  locale: 'fa-IR', timezoneId: 'Asia/Tehran', deviceScaleFactor: 1,
+  reducedMotion: 'reduce', colorScheme: 'light'
+});
+const capture = { animations: 'disabled', caret: 'hide', scale: 'css' };
 async function open(page) {
   if (!existsSync(official)) throw new Error('Missing official demo.html');
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(pathToFileURL(official).href, { waitUntil: 'load' });
   await expect(page.locator('.v57-overview')).toBeVisible();
+  await expect(page.locator('#v57-data-body tr')).toHaveCount(7);
+  const fontLoaded = await page.evaluate(async () => {
+    const faces = await document.fonts.load('16px Vazirmatn', 'درآمد');
+    await document.fonts.ready;
+    return faces.some(face => face.status === 'loaded');
+  });
+  expect(fontLoaded, 'The dashboard must render with the bundled Persian font').toBe(true);
   expect(errors).toEqual([]);
 }
 
@@ -52,12 +64,45 @@ test('official visual dashboard keeps original theme, direction and tab controls
 });
 
 for (const width of [1440, 400, 320]) {
+  test(`RTL chart returns to the same image after a period change at ${width}px`, async ({page}, info) => {
+    await page.setViewportSize({width, height:850});
+    await open(page);
+    await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+    await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+    const chart = page.locator('.v57-chart-card');
+    const images = [];
+    for (const [period, rows] of [[7,7],[30,6],[7,7]]) {
+      const control = page.locator(`[data-v57-period="${period}"]`);
+      if (images.length) await control.click();
+      await expect(control).toHaveAttribute('aria-pressed','true');
+      await expect(page.locator('#v57-data-body tr')).toHaveCount(rows);
+      await expect(page.locator('#v57-chart-heading')).toContainText(period === 7 ? '۷ روز' : '۳۰ روز');
+      await page.mouse.move(0,0);
+      // Clicking the external period control can scroll the page differently
+      // from locator screenshots. Compare the same viewport position each time.
+      await chart.evaluate(async el => {
+        el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+        await document.fonts.ready;
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      images.push(await chart.screenshot(capture));
+    }
+    const [initial, changed, restored] = images;
+    if (initial.equals(changed) || !initial.equals(restored)) {
+      for (const [state, body] of [['initial-7', initial], ['changed-30', changed], ['restored-7', restored]]) {
+        await info.attach(`chart-fa-rtl-${width}-${state}.png`, {body, contentType:'image/png'});
+      }
+    }
+    expect(initial.equals(changed), 'Period change must affect the chart card').toBe(false);
+    expect(initial.equals(restored), 'Restored chart differs from the initial capture').toBe(true);
+  });
+
   test(`official visual dashboard at ${width}px has no root horizontal overflow`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await open(page);
     const bounds = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, html: document.documentElement.scrollWidth, body: document.body.scrollWidth }));
     expect(bounds.html, JSON.stringify(bounds)).toBeLessThanOrEqual(bounds.viewport + 1);
     mkdirSync(artifacts, { recursive: true });
-    await page.screenshot({ path: join(artifacts, `stage60-visual-${width}.png`), fullPage: true, animations: 'disabled' });
+    await page.screenshot({ ...capture, path: join(artifacts, `stage60-visual-${width}.png`), fullPage: true });
   });
 }

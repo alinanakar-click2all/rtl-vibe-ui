@@ -20,6 +20,44 @@ Before adding an animation, answer:
 
 Prefer an immediate state change to an animation with no clear purpose. Avoid repetitive entrance effects for every card, persistent bouncing, animated gradients behind text, and automatic carousel motion by default.
 
+### Pick a motion profile and try it
+
+For an open brief use the [offline motion lab](../examples/motion-lab.html).
+Its 0–4 presets are local examples. Preserve the host scale and the user's
+reduced-motion setting. Describe one trigger, owner, visible result,
+interruption and static equivalent per interaction.
+
+| Profile | Typical task | Effect to try |
+| --- | --- | --- |
+| 0 Static | Reduced motion or low capability | Immediate final state and readable feedback |
+| 1 Minimal | Repeated data entry or finance | Emphasize changed marks while preserving true lengths, amounts and units |
+| 2 Balanced | Choose a variant | Bounded spring on release, explicit option and cart feedback |
+| 3 Expressive | Introduce a place or product | One focal reveal and a secondary path or background |
+| 4 Cinematic | Deliberate storytelling | A longer coordinated sequence with a direct route to content |
+
+Keep Persian words and joining glyphs intact. Animate a wrapper or whole
+phrase, leaving the accessible name and selectable text stable. Never split
+ZWNJ sequences into glyph spans. For scroll-linked scenes map a bounded
+range to progress. Check reverse scroll, restored position and resize.
+Keep native scrolling and a visible fallback without timeline support.
+Mask decorative artwork rather than clipping labels or focus rings.
+Use a fine hovering pointer for tilt or spotlight. Reset on leave and
+preference changes. Keep the same choice available by tap and keyboard.
+
+### Coordinate changes by task
+
+Identify the first thing the user needs to see, then keep supporting
+changes together. Sequence only when the second change needs the first to
+make sense. A loading indicator may start immediately, but confirmation
+must wait for a real result. A popover should emerge from its actual anchor
+after collision handling, including when it flips sides in RTL.
+
+Check the whole sequence. With N items starting d milliseconds apart, the
+last starts after (N − 1) × d and still needs its own duration. For repeated
+searches or keyboard navigation, update the group together. Preserve focus,
+selection and immediate feedback. Avoid replaying an entrance per keystroke.
+With reduced motion, remove incidental travel and sequencing delays.
+
 ### Motion intent, not visual flourish
 
 | Intent | Preferred technique | Avoid |
@@ -316,6 +354,21 @@ Gesture direction is **not universally equivalent** to reading direction.
 - Respect `touch-action` and minimum gesture thresholds to prevent accidental navigation.
 - If the user prefers reduced motion, allow instant paging without momentum/inertia effects.
 
+For a draggable sheet, keep the current pointer ID and committed resting
+position. During direct manipulation follow displacement without an easing
+delay. Derive the backdrop and sheet position from the same progress value.
+If caught while settling, start at the displayed offset and rebase the drag.
+Use direction and release velocity only on a valid release, in the same
+coordinate system as the intended edge.
+
+On `pointercancel`, discard the pending gesture, release capture if held
+and return to the committed state without applying release momentum or
+submitting an action. Handle unexpected capture loss while tracking. Clear
+tracking before releasing capture so a later capture-loss event cannot
+undo a completed release. Preserve vertical scrolling for horizontal drags.
+Test cancellation, a second pointer, a deliberate release and the keyboard
+alternative. Check touch behavior on hardware when available.
+
 For a carousel that follows inline progression in horizontal text, a useful sign mapping is:
 
 ```js
@@ -343,9 +396,48 @@ The mapping converts a physical delta into one signed convention; the rest of th
 - Keep performance targets tied to real-user metrics such as INP, LCP, and CLS. Do not claim numbers without measurement.
 - An animation must never lock the app waiting for `transitionend`; reduced-motion or interrupted transitions may prevent that event from arriving as expected.
 
+### Optional effects and measurement
+
+Use a shared timeline for dependent phases and cancel its callbacks on
+navigation. For list reordering read old and new bounds in batches, animate
+stable IDs and preserve the focused record. A disappearing duplicate must
+be inert and hidden from assistive technology. For spring release sample
+elapsed time from the actual displacement, cap overshoot and settle at the
+exact target. Cancel without committing a selection.
+
+Use a 3D renderer only when spatial inspection matters. Start with a static
+poster. Test picking against the canvas bounds and provide DOM controls.
+Compare frame cost before and after shaders or post-processing, lower
+render resolution or remove passes on weaker devices, pause when hidden,
+and dispose of textures and listeners on teardown. Never require a renderer
+for checkout or reading a report.
+
+Capture start, midpoint and settled frames under normal and reduced motion
+at matching widths. Check clipping, focus and whether a cancelled action
+still fires. After warm-up report sample count, median and slow-tail frame
+intervals with browser and viewport. Callback timing does not measure
+presented GPU frames or real-device responsiveness.
+
 ### State and timing are separate concerns
 
 For every component, define a state machine independent of animation (`closed`, `opening`, `open`, `closing` only if needed). UI state and focus behavior remain correct even when duration is zero, when a user clicks twice quickly, or when a direction/theme change occurs mid-transition. Cancel obsolete animation work if the framework requires it.
+
+### Reverse before completion
+
+Track the latest requested state separately from the rendered position.
+Reverse from that position. Prefer a reversible CSS transition for simple
+toggles. For scripted work, invalidate obsolete completion callbacks before
+retargeting so an old exit cannot unmount a reopened panel or unlock its
+background. Keep input active throughout. Avoid fixed timeouts as evidence
+that a transition finished.
+
+In a test fixture, open a drawer, interrupt with Escape partway through,
+then reopen during exit. Sample the offset immediately before and at the
+start of each reversal. Expect continuity and motion toward the new target.
+Check both inline edges, focus destination, inert regions, pointer blocking
+and scroll lock after the last command and final close. With zero duration
+assert the same end states without waiting for animation events. A slowed
+or paused test timeline verifies continuity, not real-time frame performance.
 
 ## 10. QA matrix and acceptance criteria
 

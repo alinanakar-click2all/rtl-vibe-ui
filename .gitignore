@@ -26,3 +26,9 @@
 
 # Local, trial-only Playwright report
 /browser-check/playwright-report-table-trial/
+
+# Large synthetic stress samples distributed as release assets
+/docs/report-review/pages-100.pdf
+/docs/report-review/pages-500.pdf
+/docs/report-review/100000.xlsx
+/docs/report-review/500000.xlsx

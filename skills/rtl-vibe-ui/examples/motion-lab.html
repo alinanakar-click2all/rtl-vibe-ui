@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدار | آزمایشگاه حرکت فارسی</title>
+<link rel="stylesheet" href="../assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ec;color:#123538;font:16px/1.65 Vazirmatn,Tahoma,sans-serif}
+main{max-width:1180px;margin:auto;padding:22px clamp(12px,3vw,40px) 60px}
+header,nav,.row,.controls,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.meta{justify-content:space-between}
+header{border-bottom:1px solid #b7c6bd;padding-bottom:16px}
+header b{font-size:1.45rem}
+.logo{display:inline-grid;place-items:center;width:42px;height:42px;background:#133f40;color:#ffbf74;border-radius:50%;font-size:28px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2rem);margin-top:24px}
+small,.hint{font-size:.88rem;color:#496460}
+button,select,input{font:inherit;accent-color:#146558}
+button,select{cursor:pointer;background:#fffef9;color:inherit;border:1px solid #8b9e95;border-radius:10px;min-height:44px;padding:6px 14px;max-width:100%}
+button:hover{border-color:#126456;background:#e7f2eb}
+button[aria-pressed=true],.primary{background:#13594f;color:white;border-color:#13594f}
+.primary:hover{background:#08463e}
+:focus-visible{outline:3px solid #b14215;outline-offset:4px}
+nav{gap:6px;margin:18px 0 14px}
+nav button{font-weight:600}
+#play{margin-inline-start:auto}
+.controls{padding:16px;background:#fffef9;border-radius:16px;border:1px solid #d6dbd2;gap:14px 24px;margin:14px 0}
+.controls label{display:grid;gap:4px;font-size:.9rem;flex:1 1 140px;min-width:0}
+.controls select{padding-inline:8px}
+.controls input[type=range]{width:100%;margin:0;min-height:44px}
+.controls .check{display:flex;align-items:center;min-height:44px}
+.check input{width:21px;height:21px}
+#stage{border-radius:22px;overflow:hidden;background:#10343e;color:white;isolation:isolate;position:relative;max-width:100%;margin:auto;container-type:inline-size}
+.scene{min-height:370px;display:grid;align-items:center;grid-template-columns:1fr 1.2fr;gap:22px;padding:clamp(24px,5cqw,64px);position:relative}
+[hidden]{display:none!important}
+.scene h2{font-size:clamp(1.9rem,5cqw,3.8rem);line-height:1.35;font-weight:800}
+.scene p{max-width:32em;line-height:1.95;margin-block:12px 20px}
+.scene button{background:#ffcb88;color:#143337;border:none;font-weight:700}
+.scene button:hover{background:#ffe1b6}
+.scene :focus-visible{outline-color:#fff}
+.kicker{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#ffce8d;font-weight:600;margin-bottom:14px}
+.kicker:before{content:"";width:30px;height:2px;background:currentColor}
+#hero{background:linear-gradient(120deg,#13243f,#104450);isolation:isolate}
+#halo{position:absolute;inset:0;width:55%;z-index:-1;background:radial-gradient(ellipse,#388b9070,transparent 69%);pointer-events:none}
+#art{position:relative;perspective:850px}
+#art svg{display:block;width:100%;overflow:visible}
+#art .light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#fff6c535,transparent 36%);border-radius:50%;opacity:0}
+#chart{background:#143d37}
+#bars{display:flex;align-items:end;gap:4%;height:230px;border-bottom:1px solid #88aa99;padding-bottom:28px}
+.bar{flex:1;text-align:center;position:relative;height:100%;display:flex;flex-direction:column;justify-content:end}
+.bar i{display:block;background:#9ad8b6;border-radius:6px 6px 0 0;transform-origin:center bottom}
+.bar:last-child i{background:#ffca85}
+.bar span{position:absolute;top:100%;width:100%;font-size:.85rem}
+#shop{background:#442e3d}
+#product{display:block;width:100%;max-height:300px;touch-action:pan-y;cursor:grab;user-select:none}
+#basket{padding:4px 10px;border:1px solid #c0a5b6;border-radius:10px}
+#pick{background:transparent;border:1px solid #ffcb88;color:white}
+#note{min-height:1.8em;margin-bottom:0}
+.meta{margin:12px 0}
+#meter{font-variant-numeric:tabular-nums}
+details{border-top:1px solid #bdcbc3;padding-top:14px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px}
+@container(max-width:680px){
+.scene{grid-template-columns:minmax(0,1fr);gap:12px}
+.scene h2{font-size:2rem}
+#art,#bars,#product{max-width:390px;width:100%;margin:auto}
+#bars{margin-block:18px}
+}
+@media(max-width:540px){#play{margin:0}nav button{flex:auto;padding:5px 9px}header small{display:none}.controls{gap:10px}.controls label{flex-basis:115px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><div class="row"><span class="logo" aria-hidden="true">◉</span><b>مدار</b><small>آزمایشگاه حرکت فارسی</small></div>
+<div class="row"><button id="dir" aria-pressed="false">چیدمان LTR</button><button id="phone" aria-pressed="false">نمای موبایل</button></div></header>
+<h1>حرکت را تجربه کنید</h1>
+<p class="hint">یک صحنه انتخاب کنید و اثر سرعت، شدت و جهت را ببینید.</p>
+<nav aria-label="صحنه‌ها">
+<button data-scene="hero" aria-pressed="true">معرفی</button>
+<button data-scene="chart" aria-pressed="false">داشبورد</button>
+<button data-scene="shop" aria-pressed="false">فروشگاه</button>
+<button class="primary" id="play">پخش دوباره</button>
+</nav>
+<div id="stage">
+<section id="hero" class="scene" aria-labelledby="hero-title">
+<div id="halo"></div>
+<div><div class="kicker">مسیرهای ایران</div>
+<h2 id="hero-title">تا افق کویر</h2>
+<p>از میان تپه‌های شنی تا آخرین روشنایی روز، مسیر را روی نقشه دنبال کنید.</p>
+<button id="route">نمایش مسیر</button></div>
+<div id="art">
+<svg viewBox="0 0 480 290" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#285870"/><stop offset=".56" stop-color="#ec9073"/><stop offset="1" stop-color="#ffcd82"/></linearGradient>
+<linearGradient id="dune"><stop stop-color="#bf5b49"/><stop offset="1" stop-color="#ffba71"/></linearGradient>
+<clipPath id="window"><path d="M18 266V151C18 75 86 16 162 16h156c76 0 144 59 144 135v115Z"/></clipPath>
+</defs>
+<g clip-path="url(#window)">
+<rect width="480" height="280" fill="url(#sky)"/>
+<g fill="#ffe3ac"><circle cx="112" cy="76" r="2"/><circle cx="170" cy="40" r="1.8"/><circle cx="280" cy="69" r="1.5"/><path d="M224 45l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+<circle id="sun" fill="#ffe8a9" cx="347" cy="127" r="52"/>
+<g id="ridges">
+<path fill="#91596a" d="M-10 177 37 139 83 157 152 102 198 132 234 118 289 154 348 142 403 165 465 118 492 160V290H0Z"/>
+<path fill="#67475e" d="M-12 138 90 182 191 136 235 162 298 145 378 185 470 131 500 170V290H0Z"/>
+<path fill="#ffc27a" d="M0 170Q130 133 240 180T500 147V290H0Z"/>
+<path fill="url(#dune)" d="M0 202Q103 240 226 187T500 175V290H0Z"/>
+<path fill="#944455" d="M0 156Q70 171 147 224T480 194V290H0Z"/>
+</g>
+<path fill="#472f49" d="M0 211Q104 172 239 233T500 216V295H0Z"/>
+<path fill="#192f40" d="M0 253Q147 292 306 223T490 201V290H0Z"/>
+<path id="trail" d="M55 234C116 201 132 255 222 206S323 224 416 172" pathLength="1" stroke="#fff3bf" stroke-width="3" stroke-linecap="round" fill="none"/>
+<g fill="#ffdf95" stroke="#632c39" stroke-width="3"><circle cx="55" cy="234" r="6"/><circle cx="416" cy="172" r="6"/></g>
+</g>
+<path d="M8 277V151C8 69 79 6 162 6h156c83 0 154 63 154 145v126Z" fill="none" stroke="#ffdb9b" opacity=".7"/>
+<path d="M56 110q9-5 18 2 5-11 16-12m-2 24q7-4 12 0 3-7 10-8" fill="none" stroke="#153e51" stroke-width="3"/>
+</svg><div class="light"></div></div>
+</section>
+<section id="chart" class="scene" hidden aria-labelledby="chart-title">
+<div><div class="kicker">گزارش نمونه</div><h2 id="chart-title">فروش هفتگی</h2>
+<p>فروش روزانه به میلیون تومان</p><button id="period">هفتهٔ قبل</button><p role="status" id="total"></p></div>
+<div id="bars"></div>
+</section>
+<section id="shop" class="scene" hidden aria-labelledby="shop-title">
+<div><div class="kicker">کارگاه سفال</div><h2 id="shop-title">کوزهٔ کویری</h2>
+<p>برای تغییر رنگ، کوزه را به طرفین بکشید یا دکمهٔ تغییر رنگ را بزنید.</p>
+<div class="row"><button id="pick">تغییر رنگ</button><button id="add">افزودن به سبد</button><span id="basket">سبد ۰</span></div><p id="note" role="status"></p></div>
+<svg id="product" viewBox="0 0 350 270" aria-hidden="true">
+<defs><linearGradient id="clay"><stop stop-color="#4c132b" stop-opacity=".5"/><stop offset=".38" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="#311329" stop-opacity=".48"/></linearGradient></defs>
+<ellipse cx="175" cy="245" rx="119" ry="15" fill="#271526"/>
+<g id="pot" fill="#ef935b">
+<path d="M130 30Q160 74 115 105Q49 163 125 237Q175 255 225 237Q301 163 235 105Q190 74 220 30Z"/>
+<path fill="url(#clay)" d="M130 30Q160 74 115 105Q49 163 125 237Q175 255 225 237Q301 163 235 105Q190 74 220 30Z"/>
+<rect x="120" y="21" width="110" height="18" rx="9"/>
+<ellipse cx="175" cy="23" rx="48" ry="6" fill="#482836"/>
+<path d="M104 125Q175 143 246 125M90 175Q175 196 260 175M100 142l16 24 20-17 20 24 19-18 19 18 20-24 20 17 16-24" fill="none" stroke="#ffe7ba" stroke-width="6"/>
+</g></svg>
+</section>
+</div>
+<div class="controls">
+<label>شدت حرکت<select id="level"><option value="auto">پیشنهادی صحنه</option><option value="0">۰ · ثابت</option><option value="1">۱ · کمینه</option><option value="2">۲ · متعادل</option><option value="3">۳ · پویا</option><option value="4">۴ · نمایشی</option></select></label>
+<label>منحنی حرکت<select id="curve"><option value="ease-out">خروج نرم</option><option value="linear">یکنواخت</option><option value="ease-in-out">آرام در دو سر</option></select></label>
+<label>سرعت <span id="rateLabel">۱ برابر</span><input aria-label="سرعت پخش" id="rate" type="range" min="0.5" max="2" step=".25" value="1" dir="ltr"></label>
+<label class="check"><input id="reduce" type="checkbox">کاهش حرکت</label>
+</div>
+<div class="meta"><b id="mode"></b><span id="meter" dir="auto"></span></div>
+<details><summary>راهنمای مقایسه و سنجش</summary>
+<p>در حالت پیشنهادی، معرفی پویا، گزارش کمینه و فروشگاه متعادل است. برای مقایسه، شدت را تغییر دهید و دوباره پخش کنید. تنظیم کاهش حرکت دستگاه همیشه اولویت دارد. در نمای معرفی، نشانگر را روی تصویر حرکت دهید یا صفحه را پیمایش کنید.</p>
+<p>زمان ثبت‌شده فاصلهٔ بین فراخوانی‌های مرورگر هنگام پخش است. داده‌ها و سبد آزمایشی‌اند و چیزی ارسال نمی‌شود.</p></details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:1});
+const preferred=matchMedia('(prefers-reduced-motion: reduce)');
+const pointer=matchMedia('(hover:hover) and (pointer:fine)');
+const defaults={hero:3,chart:1,shop:2};
+const scenes=Object.keys(defaults);
+const level=()=>preferred.matches||$('reduce').checked?0:
+  $('level').value==='auto'?defaults[active]:Number($('level').value);
+let active='hero',lastWeek=false,blue=false,basket=0,frame=0,drag=null;
+let motion=[],samples=[];
+function stopMotion(){
+  cancelAnimationFrame(frame);
+  for(const a of motion)a.cancel();
+  motion=[];
+}
+function animate(el,frames,ms,delay=0,easing=$('curve').value){
+  if(!level()||!el.animate)return;
+  const speed=Number($('rate').value);
+  const a=el.animate(frames,{duration:ms/speed,delay:delay/speed,easing,fill:'backwards'});
+  motion.push(a);
+  return a;
+}
+function measure(){
+  cancelAnimationFrame(frame);
+  samples=[];
+  $('meter').textContent=motion.length?'در حال اندازه‌گیری…':'حرکت خاموش است';
+  if(!motion.length)return;
+  let prev;
+  function tick(t){
+    if(prev!==undefined)samples.push(t-prev);
+    prev=t;
+    if(motion.some(a=>a.playState==='running'))frame=requestAnimationFrame(tick);
+    else{
+      const sorted=[...samples].sort((a,b)=>a-b);
+      const median=sorted[Math.floor(sorted.length/2)];
+      $('meter').textContent=median?'میانهٔ فاصلهٔ فریم‌ها '+fa(median)+' میلی‌ثانیه · '+fa(samples.length)+' نمونه':'نمونهٔ کافی نیست';
+    }
+  }
+  frame=requestAnimationFrame(tick);
+}
+function draw(){
+  const values=lastWeek?[55,38,65,52,36,47,61]:[38,54,42,68,57,73,86];
+  $('bars').replaceChildren(...values.map((v,i)=>{
+    const el=document.createElement('div');
+    el.className='bar';
+    el.innerHTML='<b>'+fa(v)+'</b><i style="height:'+v+'%"></i><span>'+['شنبه','یک','دو','سه','چهار','پنج','جمعه'][i]+'</span>';
+    return el;
+  }));
+  $('period').textContent=lastWeek?'هفتهٔ جاری':'هفتهٔ قبل';
+  $('total').textContent=(lastWeek?'هفتهٔ قبل':'هفتهٔ جاری')+' · '+fa(values.reduce((a,b)=>a+b))+' میلیون تومان';
+}
+// Damped spring response sampled on an absolute timeline, independent of frame rate.
+function settle(x){
+  const el=$('product');
+  el.style.transform='';
+  if(!level())return;
+  const frames=Array.from({length:45},(_,i)=>{
+    const t=i/44;
+    const offset=i===44?0:x*Math.exp(-7*t)*(Math.cos(10*t)+.7*Math.sin(10*t));
+    return {transform:'translateX('+offset+'px)'};
+  });
+  animate(el,frames,620,0,'linear');
+}
+function resetArt(){
+  $('art').style.transform='';
+  $('art').querySelector('.light').style.opacity=0;
+  $('ridges').style.transform='';
+}
+function play(direction=0){
+  stopMotion();resetArt();cancelDrag();
+  const n=level(),duration=340+160*n;
+  $('mode').textContent=preferred.matches?'کاهش حرکت دستگاه فعال است':'شدت مؤثر '+fa(n)+' از ۴';
+  if(n){
+    if(direction){
+      const dx=direction*(document.documentElement.dir==='rtl'?-1:1)*n*10;
+      animate($(active),[{opacity:.65,transform:'translateX('+dx+'px)'},{opacity:1,transform:'none'}],300);
+    }
+    if(active==='hero'){
+      animate($('hero-title'),[{opacity:.55,transform:'translateY('+n*4+'px)'},{opacity:1,transform:'none'}],duration*.7);
+      animate($('trail'),[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],duration,n>1?140:0);
+      if(n>1){
+        animate($('sun'),[{transform:'translateY('+n*15+'px)'},{transform:'none'}],duration);
+        animate($('halo'),[{opacity:.25,transform:'scale(.8)'},{opacity:1,transform:'none'}],duration);
+      }
+    }else if(active==='chart'){
+      [...$('bars').querySelectorAll('i')].forEach((bar,i)=>animate(bar,
+        [{opacity:.45},{opacity:1}],duration,n>1?i*25:0));
+    }else settle((document.documentElement.dir==='rtl'?-1:1)*n*24);
+  }
+  measure();
+}
+function show(){
+  const next=location.hash.slice(1);
+  const id=scenes.includes(next)?next:'hero';
+  const direction=Math.sign(scenes.indexOf(id)-scenes.indexOf(active));
+  const inside=$(active).contains(document.activeElement);
+  active=id;
+  for(const key of scenes)$(key).hidden=key!==id;
+  for(const button of document.querySelectorAll('[data-scene]')){
+    button.setAttribute('aria-pressed',String(button.dataset.scene===id));
+    if(inside&&button.dataset.scene===id)button.focus();
+  }
+  play(direction);
+}
+document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{
+  if(active===b.dataset.scene)play();else location.hash=b.dataset.scene;
+});
+window.addEventListener('hashchange',show);
+$('play').onclick=$('route').onclick=()=>play();
+$('period').onclick=()=>{lastWeek=!lastWeek;draw();play();};
+function paint(){
+  $('pot').setAttribute('fill',blue?'#54cabe':'#ef935b');
+  $('note').textContent=blue?'رنگ فیروزه‌ای':'رنگ سفالی';
+}
+$('pick').onclick=()=>{blue=!blue;paint();play();};
+$('add').onclick=()=>{
+  stopMotion();basket++;
+  $('basket').textContent='سبد '+fa(basket);
+  $('note').textContent=(blue?'کوزهٔ فیروزه‌ای':'کوزهٔ سفالی')+' به سبد آزمایشی اضافه شد.';
+  animate($('basket'),[{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],300);
+  measure();
+};
+function cancelDrag(){
+  if(!drag)return;
+  const id=drag.id;drag=null;
+  $('product').style.transform='';
+  if($('product').hasPointerCapture(id))$('product').releasePointerCapture(id);
+}
+const product=$('product');
+product.onpointerdown=e=>{
+  if(drag||!e.isPrimary||e.button!==0)return;
+  const start=product.getBoundingClientRect().left;
+  stopMotion();
+  $('meter').textContent='در حال انتخاب رنگ';
+  const offset=start-product.getBoundingClientRect().left;
+  drag={id:e.pointerId,origin:e.clientX,offset,x:offset};
+  product.setPointerCapture(e.pointerId);
+  if(level())product.style.transform='translateX('+offset+'px)';
+};
+product.onpointermove=e=>{
+  if(e.pointerId!==drag?.id)return;
+  drag.x=Math.max(-60,Math.min(60,drag.offset+e.clientX-drag.origin));
+  if(level())product.style.transform='translateX('+drag.x+'px)';
+};
+product.onpointerup=e=>{
+  if(e.pointerId!==drag?.id)return;
+  const x=drag.x;
+  if(Math.abs(e.clientX-drag.origin)>=32){blue=!blue;paint();}
+  cancelDrag();settle(x);measure();
+};
+product.onpointercancel=product.onlostpointercapture=e=>{
+  if(drag?.id===e.pointerId){cancelDrag();$('meter').textContent='حرکت لغو شد';}
+};
+$('art').onpointermove=e=>{
+  if(!pointer.matches||e.pointerType!=='mouse'||level()<2)return;
+  const rect=$('art').getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+  $('art').style.transform='perspective(850px) rotateY('+((x-.5)*level()*4)+'deg) rotateX('+((.5-y)*level()*3)+'deg)';
+  const light=$('art').querySelector('.light');
+  light.style.setProperty('--x',x*100+'%');light.style.setProperty('--y',y*100+'%');light.style.opacity=1;
+};
+$('art').onpointerleave=resetArt;
+window.addEventListener('scroll',()=>{
+  if(active==='hero'&&level()>=3)$('ridges').style.transform='translateY('+Math.min(14,scrollY*.06)+'px)';
+},{passive:true});
+$('dir').onclick=()=>{
+  const ltr=document.documentElement.dir==='rtl';
+  document.documentElement.dir=ltr?'ltr':'rtl';
+  $('dir').setAttribute('aria-pressed',String(ltr));
+  $('dir').textContent=ltr?'چیدمان RTL':'چیدمان LTR';
+  play();
+};
+$('phone').onclick=()=>{
+  const small=$('phone').getAttribute('aria-pressed')!=='true';
+  $('phone').setAttribute('aria-pressed',String(small));
+  $('stage').style.maxWidth=small?'390px':'100%';
+  play();
+};
+for(const id of ['curve','level','reduce','rate'])$(id).onchange=()=>play();
+$('rate').oninput=()=>{$('rateLabel').textContent=fa(+$('rate').value)+' برابر';};
+preferred.addEventListener('change',()=>play());
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){stopMotion();resetArt();cancelDrag();$('meter').textContent='پخش پایان یافت';}
+});
+draw();paint();show();
+</script>
+</html>

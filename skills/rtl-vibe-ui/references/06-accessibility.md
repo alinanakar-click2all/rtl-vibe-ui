@@ -45,14 +45,22 @@
     <main>
       <h1>سفارش‌های امروز</h1>
       <p>شماره سفارش: <bdi>INV-2026-104</bdi></p>
-      <p>وب‌سایت: <span lang="en" dir="ltr">example.com</span></p>
-      <p>نظر کاربر: <span dir="auto">User-generated text</span></p>
+      <p>وب‌سایت: <bdi dir="ltr">example.com</bdi></p>
+      <p>راهنمای عربی: <span lang="ar">يرجى حفظ التغييرات</span></p>
+      <p>پیام انگلیسی: <span lang="en" dir="ltr">Your changes were saved.</span></p>
+      <p>نظر کاربر: <span dir="auto">متن نمونه</span></p>
     </main>
   </body>
 </html>
 ```
 
-برای صفحه عربی، مقدار `lang="ar"` را روی همان ریشه بگذار. برای رشته‌های کوتاه با جهت ناشناخته از `<bdi>` استفاده کن؛ برای بلوک متن کاربر که جهت آن ناشناخته است `dir="auto"` مناسب است. آدرس ایمیل، URL، کد، شناسه سفارش و اعداد را بر اساس *معنای داده* بررسی کن، نه صرفاً زبان رابط.
+برای زبان اصلی، برچسب BCP 47 متناسب با محتوای واقعی انتخاب کن. برای فارسی `fa` کافی است. در صورت نیاز به تمایز منطقه‌ای از `fa-IR` استفاده کن. مقدار داخلی برنامه مانند `fa_IR` را مستقیم به HTML منتقل نکن. معتبر بودن برچسب به‌تنهایی درستی زبان را نشان نمی‌دهد.
+
+زبان جمله را از نزدیک‌ترین عنصر دارای `lang` بررسی کن. تغییر زبان را روی همان بخش مشخص کن، حتی اگر جهت فارسی و عربی یکسان باشد. طبق [راهنمای زبان بخش‌ها](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html)، نام خاص، اصطلاح فنی، عبارت با زبان نامشخص و واژهٔ جاافتاده در زبان پیرامون استثنا دارند. از خط لاتینِ کد، دامنه یا شناسه، انگلیسی بودن آن را نتیجه نگیر. برای جهت ناشناخته از `<bdi>` در متن کوتاه یا `dir="auto"` در بلوک کاربر استفاده کن. جهت تلفن و داده‌های عددی را با قرارداد ورودی بسنج.
+
+پس از تغییر زبان در صفحهٔ فعال، زبان و جهت ریشه، عنوان سند، محتوای پنجرهٔ باز و پیام‌های تازه را بررسی کن. در تغییر فارسی به عربی، ریشه باید زبان عربی و همان جهت راست‌به‌چپ را داشته باشد. متن قابل مشاهدهٔ دکمه را با نام دسترس‌پذیر و زبان پیام خطای مرتبط مقایسه کن. متن ترجمه‌نشده را گزارش کن. اگر نمایش زبان دوم عمدی است، زبان همان بخش را مشخص کن.
+
+در مرورگر، وراثت زبان را با `:lang()` و جهت مؤثر را با سبک محاسبه‌شده جداگانه بسنج. در آزمون دستی با صفحه‌خوان و صداهای نصب‌شده، جملهٔ زبان دوم و بازگشت به زبان اصلی را بشنو. نتیجهٔ تلفظ، نام صفحه‌خوان و تنظیم تغییر خودکار زبان را ثبت کن. قبولی آزمون خودکار برای تأیید تلفظ کافی نیست.
 
 ```html
 <label for="email">ایمیل</label>
@@ -104,6 +112,7 @@
 Native modal dialog با `showModal()`، پس‌زمینه را inert می‌کند و مدیریت modal/focus مرورگر را در اختیار می‌گذارد. با این حال، نام قابل‌دسترس، مقداردهی فوکوس اولیه متناسب با محتوا، بازگشت فوکوس و رفتار بستن را **تست** کن.
 
 ```html
+<h2 id="orders-title" tabindex="-1">سفارش‌ها</h2>
 <button type="button" id="open-order-dialog">افزودن سفارش</button>
 
 <dialog id="order-dialog" aria-labelledby="order-dialog-title">
@@ -123,13 +132,17 @@ const heading = document.querySelector('#order-dialog-title');
 let returnFocusTo = null;
 
 trigger.addEventListener('click', () => {
-  returnFocusTo = document.activeElement;
+  returnFocusTo = trigger;
   dialog.showModal();
   heading.focus(); // Intentional initial focus for structured content.
 });
 
 dialog.addEventListener('close', () => {
+  if (dialog.open) return;
   if (returnFocusTo?.isConnected) returnFocusTo.focus();
+  if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
+    document.querySelector('#orders-title')?.focus();
+  }
 });
 ```
 
@@ -234,7 +247,7 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
     <label for="customer-email">ایمیل مشتری</label>
     <p id="email-help">مثال: name@example.com</p>
     <input id="customer-email" name="email" type="email" dir="ltr"
-           autocomplete="email" aria-describedby="email-help email-error" required>
+           autocomplete="email" aria-describedby="email-help" required>
     <p id="email-error" hidden>آدرس ایمیل را به‌درستی وارد کنید.</p>
   </div>
   <button type="submit">ثبت سفارش</button>
@@ -251,6 +264,7 @@ form.addEventListener('submit', (event) => {
   const valid = email.checkValidity();
   email.setAttribute('aria-invalid', String(!valid));
   error.hidden = valid;
+  email.setAttribute('aria-describedby', valid ? 'email-help' : 'email-help email-error');
   if (!valid) {
     email.focus();
     return;
@@ -259,6 +273,8 @@ form.addEventListener('submit', (event) => {
 });
 ```
 
+- توضیح دسترس‌پذیر را پیش از ارسال، هنگام خطا و پس از اعتبارسنجی دوباره بررسی کن. ارجاع مستقیم به متن پنهان ممکن است آن را وارد توضیح کند. شناسهٔ راهنما را نگه دار و فقط شناسهٔ خطای رفع‌شده را بردار.
+- دلیل غیرفعال بودن اقدام و راه تکمیل پیش‌نیاز را در متن قابل مشاهده کنار دکمه بگذار و با `aria-describedby` مرتبط کن. دکمهٔ `disabled` در مسیر معمول Tab نیست. توضیح نباید به فوکوس یا حرکت ماوس روی آن وابسته باشد. محدودیت مجوز را حفظ کن.
 - برای خطاهای چندفیلدی، Error Summary و لینک به فیلدهای مشکل‌دار اضافه کن.
 - خطا و توضیحات باید حتی پس از تغییر وضعیت DOM، از طریق Accessible Description قابل دریافت باشند.
 - پیام تأیید بعد از ارسال واقعی را اعلام کن؛ درخواست ناموفق نباید Toast موفقیت نشان دهد.
@@ -266,6 +282,8 @@ form.addEventListener('submit', (event) => {
 - فیلدهای OTP، رمز عبور و CAPTCHA باید با الزامات Accessible Authentication ارزیابی شوند.
 
 ## 8. Live regions، Toast، Tooltip و وضعیت‌های پویا
+
+برای هر نتیجهٔ مهم، پیام قابل بازبینی و یک مسیر اصلی اعلان انتخاب کن. به‌روزرسانی یک وضعیت زنده همراه با اعلان دوم همان نتیجه می‌تواند باعث تکرار شود. هنگام انصراف، فوکوس را به دکمهٔ آغازگر برگردان. اگر پس از موفقیت دکمه حذف یا غیرفعال شد، مقصد پایدار مانند عنوان فهرست یا خلاصهٔ همان رکورد را پس از به‌روزرسانی بررسی کن. رسیدن فوکوس به مقصد را با صفحه‌کلید و تعداد اعلان‌های شنیده‌شده را جداگانه با صفحه‌خوان بیازمای.
 
 ```html
 <div id="status-messages" role="status" aria-live="polite" aria-atomic="true"></div>

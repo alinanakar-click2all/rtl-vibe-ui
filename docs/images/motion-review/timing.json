@@ -1,0 +1,54 @@
+{
+  "browser": "159.0.8154.113",
+  "unit": "ms between requestAnimationFrame callbacks",
+  "runs": [
+    {
+      "width": 1280,
+      "id": "hero",
+      "n": 171,
+      "median": 16.7,
+      "p95": 16.8,
+      "over50": 0
+    },
+    {
+      "width": 1280,
+      "id": "chart",
+      "n": 89,
+      "median": 16.7,
+      "p95": 16.8,
+      "over50": 0
+    },
+    {
+      "width": 1280,
+      "id": "shop",
+      "n": 111,
+      "median": 16.7,
+      "p95": 16.8,
+      "over50": 0
+    },
+    {
+      "width": 390,
+      "id": "hero",
+      "n": 171,
+      "median": 16.7,
+      "p95": 16.8,
+      "over50": 0
+    },
+    {
+      "width": 390,
+      "id": "chart",
+      "n": 90,
+      "median": 16.7,
+      "p95": 16.8,
+      "over50": 0
+    },
+    {
+      "width": 390,
+      "id": "shop",
+      "n": 111,
+      "median": 16.7,
+      "p95": 16.8,
+      "over50": 0
+    }
+  ]
+}

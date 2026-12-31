@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقایسهٔ تصویری آزمایشگاه رابط عملیاتی</title>
+<link rel="stylesheet" href="../../../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vw;max-width:1550px;font:1rem/1.8 Vazirmatn,Tahoma,sans-serif;color:#153a39;background:#f5f6f4}
+h1{font-size:clamp(1.3rem,3vw,2rem);margin:0}p{margin:.5rem 0 1rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;background:white;color:inherit;padding:.45rem 1rem;border:1px solid #6c8886;border-radius:.6rem;cursor:pointer}
+[aria-pressed=true]{color:white;background:#103f41}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem}
+figure{margin:0}figcaption{font-weight:bold;padding:.7rem 0}img{display:block;width:100%;margin:auto;border:1px solid #c8d2d3}
+.mobile img{max-width:390px}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #c05516}
+</style>
+<h1>یک فهرست کالا، سه چیدمان</h1>
+<p>برای مقایسه، اندازه و محتوای تصاویر ثابت است. برای دیدن جزئیات روی تصویر بزنید.</p>
+<nav aria-label="انتخاب مقایسه"><button>دسکتاپ</button><button>موبایل</button><button>پوستهٔ تیره</button><button>سه طرح</button></nav>
+<section aria-live="polite"></section>
+<script>
+const views=['1440-light','390-light','1440-dark'];
+const buttons=[...document.querySelectorAll('button')],section=document.querySelector('section');
+function select(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  section.className=i===1?'mobile':'';
+  const pairs=i===3?[['concept-sequence','فرم مرحله‌ای'],['after-1440-light','میز کار دو ستونی • منتخب'],['concept-ledger','فهرست عریض']]:[['before-'+views[i],'پیش از تغییر'],['after-'+views[i],'پس از تغییر']];
+  section.replaceChildren(...pairs.map(([path,label])=>{
+    const f=document.createElement('figure'),c=document.createElement('figcaption'),a=document.createElement('a'),img=new Image();
+    c.textContent=label;a.href=img.src=path+'.png';img.alt=label+'، '+buttons[i].textContent;a.append(img);f.append(c,a);return f;
+  }));
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0);
+</script>
+</html>

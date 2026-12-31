@@ -93,6 +93,52 @@ test('modal traps Tab focus, closes with Escape and restores trigger focus', asy
   await expect(page.locator('#open-modal')).toBeFocused();
 });
 
+for (const dir of ['rtl', 'ltr']) {
+  test(`drawer reverses mid-transition without losing focus in ${dir}`, async ({page}) => {
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await openDemo(page);
+    if (dir === 'ltr') await page.locator('#dir-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('dir',dir);
+    // Switching direction moves the closed drawer across the viewport.
+    // Settle that setup transition before sampling the opening transition.
+    const drawer = page.locator('#drawer');
+    await drawer.evaluate(el => el.getAnimations().forEach(a => a.finish()));
+    // Slow only the test timeline so real key events cannot outrun the sample.
+    await page.addStyleTag({content:'#drawer { transition-duration: 60s }'});
+    const opener = page.locator('#open-drawer');
+    const offset = (part) => drawer.evaluate((el, fraction) => {
+      const transition = el.getAnimations().find(a => a.transitionProperty === 'transform');
+      if (!transition) throw new Error('Expected an active drawer transition');
+      transition.pause();
+      transition.currentTime = fraction * transition.effect.getTiming().duration;
+      return new DOMMatrix(getComputedStyle(el).transform).m41 / el.offsetWidth;
+    },part);
+    await opener.click();
+    const opening = await offset(0.35);
+    expect(Math.sign(opening)).toBe(dir === 'rtl' ? 1 : -1);
+    expect(Math.abs(opening)).toBeGreaterThan(0.1);
+    expect(Math.abs(opening)).toBeLessThan(0.9);
+    await page.keyboard.press('Escape');
+    expect(await offset(0)).toBeCloseTo(opening,2);
+    await expect(opener).toBeFocused();
+    await expect(drawer).toHaveAttribute('inert','');
+    await expect(page.locator('#drawer-backdrop')).toHaveCSS('pointer-events','none');
+    const closing = await offset(0.25);
+    expect(Math.abs(closing)).toBeGreaterThan(Math.abs(opening));
+    await page.keyboard.press('Enter');
+    expect(await offset(0)).toBeCloseTo(closing,2);
+    await drawer.evaluate(el => el.getAnimations().forEach(a => a.finish()));
+    await expect(drawer).toHaveAttribute('aria-hidden','false');
+    expect(await focusInside(page,'#drawer')).toBe(true);
+    await expect(page.locator('#drawer-backdrop')).toHaveCSS('pointer-events','auto');
+    await page.keyboard.press('Escape');
+    await drawer.evaluate(el => el.getAnimations().forEach(a => a.finish()));
+    await expect(opener).toBeFocused();
+    await expect(page.locator('.app')).not.toHaveAttribute('inert','');
+    await expect(page.locator('body')).not.toHaveClass(/has-overlay/);
+  });
+}
+
 test('filter drawer starts inert, traps focus, and becomes inert after closing', async ({ page }) => {
   await openDemo(page);
   await expect(page.locator('#drawer')).toHaveAttribute('inert', '');

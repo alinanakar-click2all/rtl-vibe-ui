@@ -148,10 +148,30 @@ function clearRows() {
   $("row-status").textContent = "";
   delete $("row-status").dataset.recordId;
 }
+// Only committed text owns search results. Some keyboards also emit a
+// final input after compositionend. Reset the committed value per view.
+function bindSearch(input,run) {
+  let committed=input.value;
+  let composing=false;
+  function commit(event) {
+    if (composing || event.isComposing || input.value===committed) return;
+    committed=input.value;
+    run();
+  }
+  input.addEventListener("input",commit);
+  input.addEventListener("compositionstart",()=>{composing=true;});
+  input.addEventListener("compositionend",event=>{composing=false;commit(event);});
+  return {
+    value:()=>committed,
+    reset(){composing=false;input.value=committed="";}
+  };
+}
+const directoryQuery=bindSearch($("search"),()=>{listPage=1;loadList();});
+const pickerQuery=bindSearch($("picker-search"),()=>{pickerPage=1;loadPicker();});
 async function loadList() {
   const ticket = fence.issue("directory");
   listTicket = ticket;
-  const all = matching(ticket.scope,$("search").value,ascending);
+  const all = matching(ticket.scope,directoryQuery.value(),ascending);
   const page = Math.min(listPage,Math.max(1,Math.ceil(all.length/pageSize)));
   clearRows();
   resetPager("list");
@@ -204,11 +224,15 @@ function clearTitleError() {
   $("title").removeAttribute("aria-invalid");
   $("title").removeAttribute("aria-describedby");
 }
+function clearSubmission(){
+  if ($("title-error").hidden) $("form-status").textContent="";
+}
 $("title").addEventListener("input",()=>{
   draft.title=$("title").value;
   if (draft.title.trim()) clearTitleError();
+  clearSubmission();
 });
-$("notes").addEventListener("input",()=>{ draft.notes=$("notes").value; });
+$("notes").addEventListener("input",()=>{ draft.notes=$("notes").value; clearSubmission(); });
 $("draft").addEventListener("submit",event=>{
   event.preventDefault();
   if (!draft.title.trim()) {
@@ -232,7 +256,7 @@ async function loadPicker() {
   if (!pickerActive || !$("picker").open) return;
   const session=pickerSession;
   const ticket=fence.issue("picker");
-  const all=matching(ticket.scope,$("picker-search").value);
+  const all=matching(ticket.scope,pickerQuery.value());
   const page=Math.min(pickerPage,Math.max(1,Math.ceil(all.length/pageSize)));
   clearPicker();
   $("picker-status").textContent="در حال جست‌وجو";
@@ -249,6 +273,7 @@ async function loadPicker() {
       const button=makeButton(row.name+" — "+row.id,()=>{
         if (!pickerActive || session!==pickerSession || !fence.isCurrent(ticket) || !pickerSet.some(r=>r.id===row.id&&r.version===row.version)) return;
         draft.selected={id:row.id,name:row.name};
+        clearSubmission();
         $("selected").value=row.name+" ("+row.id+")";
         closePicker();
       });
@@ -274,7 +299,7 @@ $("open-picker").addEventListener("click",()=>{
   if (pickerActive) return;
   pickerOpener=$("open-picker");
   pickerActive=true; pickerSession++; pickerPage=1;
-  $("picker-search").value="";
+  pickerQuery.reset();
   $("picker").showModal();
   $("picker-search").focus();
   loadPicker();
@@ -291,7 +316,6 @@ $("picker").addEventListener("cancel",event=>{ event.preventDefault(); closePick
 $("picker").addEventListener("close",()=>{ if (!$("picker").open && pickerActive) closePicker(); });
 $("close-picker").addEventListener("click",()=>closePicker());
 $("cancel-picker").addEventListener("click",()=>closePicker());
-$("picker-search").addEventListener("input",()=>{pickerPage=1;loadPicker();});
 $("picker-prev").addEventListener("click",()=>{pickerPage--;loadPicker();});
 $("picker-next").addEventListener("click",()=>{pickerPage++;loadPicker();});
 $("scope").addEventListener("change",()=>{
@@ -302,12 +326,11 @@ $("scope").addEventListener("change",()=>{
   fence.switchScope(next);
   draft=draftByScope.get(next)??emptyDraft();
   $("scope-status").textContent="محیط فعال: "+scopeLabel[next]+"؛ داده‌های ساختگی";
-  $("search").value=""; listPage=1;
+  directoryQuery.reset(); listPage=1;
   setTab(0);
   showDraft();
   loadList();
 });
-$("search").addEventListener("input",()=>{listPage=1;loadList();});
 $("refresh").addEventListener("click",loadList);
 $("prev").addEventListener("click",()=>{listPage--;loadList();});
 $("next").addEventListener("click",()=>{listPage++;loadList();});

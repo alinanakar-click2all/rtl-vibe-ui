@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   testMatch: '*.spec.mjs',
+  forbidOnly: !!process.env.CI,
   fullyParallel: false,
   workers: 1,
   timeout: 15_000,
@@ -15,7 +16,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', channel: process.env.CI ? undefined : 'chrome' } },
     ...['firefox', 'webkit'].map(browserName => ({
-      name: browserName, testMatch: '**/accessibility.spec.mjs', use: { browserName }
+      name: browserName, testMatch: ['**/accessibility.spec.mjs','**/motion-lab.spec.mjs','**/responsive-lab.spec.mjs','**/dashboard-lab.spec.mjs','**/forms-lab.spec.mjs','**/navigation-lab.spec.mjs'], use: { browserName }
     }))
   ],
   use: {

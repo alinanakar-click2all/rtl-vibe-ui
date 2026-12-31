@@ -14,7 +14,23 @@ Use the host application's existing components, styling, brand, framework, and s
 
 Before designing a screen, record: language/direction, scope key (such as company/branch), role and permissions source, entity identity and version, calendar/time zone, numeric unit/scale, list filtering/paging contract, offline policy, and whether a step writes data. Mark unknown items as assumptions, not facts.
 
+### Map a complex handoff before adding screens
+
+For a costly journey, trace one success and one interruption from the
+user's goal to verified completion. Separate observed friction from guesses.
+For each step record the actor, event and prerequisite, state before and
+after, visible evidence and next owner. Include what crosses the boundary
+and who resolves a missing response. Use a state view for legal transitions,
+a sequence for delayed replies or lanes for role transfers. One compact
+table often suffices. For example, after «ارسال برای بررسی» the submitter
+needs a receipt, the reviewer needs the correct version, and a lost reply
+requires reconciliation before claiming «تأیید شد». Run independent reads
+together only when they share no prerequisite. Preserve ordering for writes.
+
 ## 1. Operational shell, context, and role
+
+For sign-in, MFA, account lifecycle, sessions or permission matrices, use
+[identity and access UX](15-identity-access.md).
 
 An RTL shell may combine an inline-start grouped sidebar, a quiet header, breadcrumbs, current workspace, active organizational scope, network/sync status, and a role-appropriate landing page. Keep visible destinations consistent with the server-authorized navigation response; hidden menu entries do **not** substitute for server authorization.
 
@@ -103,6 +119,26 @@ Use a real table for relational data. Label the table and all column headers, bi
 
 ## 6. Forms, hidden tabs, and nested selectors
 
+For conditional fields, master/detail entry, Iranian field families,
+imports, conflicts or approval routing, use the
+[enterprise form guide](12-enterprise-forms.md) and its local lab.
+
+Reuse still-valid answers within the same authorized flow. Explain a
+suggestion (e.g. «بر اساس آخرین سفارش این شعبه»), allow change or dismissal,
+and keep manual edits. Recheck scope and version before reuse. Never carry
+approval or sensitive answers across records. Ask again when freshness or
+explicit confirmation matters.
+
+Separate text being composed from committed search text. While an input
+method editor (IME) owns the keys, avoid triggering shortcuts, selection,
+validation or lookups on intermediate text. Handle composition completion
+with or without a trailing input event. Commit once, preserve the displayed
+digits and caret, and reset query state when reopening a picker. Keep one
+stable status region per task. Announce the current outcome once. Remove
+obsolete errors after correction and stale success on draft edits. For an
+ambiguous save, say «پاسخ نرسید. وضعیت درخواست را بررسی کنید.» when that
+action exists. Avoid offering a second write as the default recovery.
+
 A multi-section form needs one owner for draft data, validation, and submit state. Every control keeps a visible label and an associated inline error. When a hidden tab contains the first invalid field, activate that tab, announce the error summary if needed, and focus the real invalid control after the panel becomes visible.
 
 A modal selector for person/product/address should support name **and** code, focus containment, Escape/cancel, keyboard selection, page/filter changes, and return of focus to its opener. It must not clear unrelated draft inputs.
@@ -152,6 +188,14 @@ The example guards rendering only; it is **not** a substitute for server concurr
 
 ## 8. Offline, uncertain outcomes, and recoverable operations
 
+For persisted drafts, check ownership, workspace, format version and required
+fields before showing or replaying a record. If the host supports migration,
+validate the converted copy before replacing the original. If reading or
+conversion fails, pause replay for that item, preserve recoverable data within
+the host retention policy and offer a labelled recovery action in the user's
+language. Keep unrelated valid drafts available. Reconnecting alone must
+never submit a draft. Test an upgrade followed by a restart (OP-05).
+
 Do not collapse different lifecycle steps into one optimistic green success label:
 
 | UI state | What it actually means | Suitable copy example |
@@ -186,6 +230,93 @@ Never assume file validation is sufficient on the client. The server must enforc
 **Acceptance:** choose multiple fictional photos, remove one, close and reopen preview, simulate a slow upload. No stale preview appears and cancel sends no upload.
 
 ## 11. Reports, exports, and print
+
+For documents, print or XLSX use [report design and export contracts](14-report-output.md).
+
+For a dashboard try the [offline five-view lab](../examples/dashboard-lab.html).
+Use its synthetic orders for demonstration only.
+
+### Decisions and linked views
+
+- Lead with the decision. Executives need exceptions to goals, sales teams
+  need drivers, finance needs reconciled components, operations needs the
+  next actionable record. Distinguish flows from balances. Do not infer
+  stock on hand from orders or cash from billed revenue.
+- Bind each KPI to its source, grain, formula, owner, unit, scope, freshness
+  and desirable direction. Show the target or comparison only when defined.
+  Distinguish percentage points from relative change. For a partial Persian
+  month compare equivalent elapsed days in the declared business zone.
+  Check Esfand length, missing days and zero or negative baselines before
+  showing growth. Do not color an increase as good by default.
+- Use one typed filter model. Show grouping (AND/OR), active criteria,
+  result count and reset. Label what stays fixed when drilling into a
+  period or branch. Restore the parent filters, focus and scroll on return.
+  Only persist shareable, non-sensitive parameters. Validate on restore.
+- Recompute from independent source IDs after joins, filtering and late
+  replies. Check duplicate keys, missing values, grand totals, pivot
+  margins, rounded labels and sign. Never use just the visible page.
+  Missing, zero, empty, denied, stale and partial require distinct feedback.
+  Block delivery on a wrong amount or scope even if visual checks pass.
+
+### Dense grids and delivery
+
+Use stable secondary sort keys across pages. Name the sticky key column,
+keep keyboard focus clear of pinned cells and offer density choices that
+preserve touch access. Test a long mixed-script row and the final column.
+For bulk edits distinguish this page from all matching records, bind the
+selection to query, tenant and exclusions, then reconfirm after a change.
+For inline edits specify commit, Escape, validation and conflicting revisions.
+Measure query, grouping, sorting and rendering separately with representative
+data. Bound the DOM by paging or windowing. Preserve headers, total count
+and focus, and offer paging if virtual navigation loses context.
+
+Exports must identify scope, generation time, units and applied filters.
+Check authorization again at export. Keep numeric types and identifiers
+distinct, protect spreadsheet consumers from formula interpretation of
+untrusted text, repeat print headers and verify Persian glyphs in the output.
+
+### Chart choice
+
+For each metric, establish what one observation represents, its unit, time
+bucket and how the product combines observations. For an overall conversion
+rate, divide total conversions by total eligible visits. Check the host rule
+for a zero denominator or incomplete coverage before displaying a percentage.
+
+Use bars for category comparisons with a zero baseline, a line for ordered
+trends with gaps for unknown periods, or a table when exact lookup matters.
+Keep each period bound to its value when direction changes. After filtering,
+compare a known point, its keyboard-accessible value, the equivalent table
+and the headline figure against the same source records (OP-06). Label any
+intentional difference in scope, such as a global benchmark.
+
+| Question | Starting view | Misleading result to guard against |
+| --- | --- | --- |
+| Which categories contribute to each total? | Stacked bars with total labels | A normalized view hides different absolute totals |
+| How are wait times distributed? | Histogram with explicit interval boundaries | An observation on a boundary is counted twice |
+| Are two measured values related? | Scatter plot with labelled axes and units | Overlapping points hide repeated observations |
+| Where do users leave a sequence? | Ordered stage counts with a declared cohort | Comparing different cohorts looks like abandonment |
+| How did a balance change? | Waterfall with signed deltas and closing balance | Reversing RTL labels detaches a sign from its amount |
+| What is the trend or cumulative magnitude? | Line, area with meaningful zero, or labelled sparkline | A tiny range exaggerates change |
+| How does each segment compare? | Small multiples with shared scales, or bars | Independent axes distort differences |
+| What parts form a whole? | Few labelled donut slices or hierarchical treemap | Negative parts or unstable denominators |
+| How far from target? | Bullet with explicit goal | Target and actual use different periods |
+| When is activity concentrated? | Heatmap or Persian calendar heatmap | Missing days look like zero |
+| How spread out are groups? | Box plot with quartile definition | Outlier rules or sample sizes hidden |
+| What are open, high, low and close? | Candlestick with session and zone | Inconsistent intervals |
+| What moves between stages? | Sankey with reconciled flows | Double counting |
+| Which work overlaps? | Gantt with date boundary rules | Off-by-one day bars |
+| How do a few normalized profiles differ? | Radar only for comparable scales, otherwise bars | Axis order alters perceived area |
+
+Use stable categorical colors, sequential intensity for magnitude and a
+diverging scale around a stated midpoint. Pair color with labels, patterns
+or signs. Check both themes. Mirror the interface while preserving domain
+order, isolate signed values, state scale and currency, and expose the full
+amount beyond abbreviated labels. Recheck keyboard values after resizing.
+
+For interactive plots expose equivalent values without hover. Preserve the
+selected record on language change and offer a way to reset zoom or filters.
+For dense series disclose aggregation and keep exact values available where
+the source permits. Check that grouping preserves consequential extremes.
 
 A report preview is scoped to its parameters, date period, and selected organization. Display the selected range, unit, data freshness, result status, and whether a zero means zero. Make export/print format and data scope explicit; report content must not silently change when a cached response returns.
 

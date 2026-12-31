@@ -1,0 +1,77 @@
+{
+  "chrome": "159.0.8154.113",
+  "perf": [
+    {
+      "name": "filter + render 50",
+      "n": 100,
+      "median": 7.8,
+      "max": 8.4
+    },
+    {
+      "name": "filter + render 50",
+      "n": 1000,
+      "median": 9.5,
+      "max": 12.3
+    },
+    {
+      "name": "filter + render 50",
+      "n": 10000,
+      "median": 17.7,
+      "max": 18.8
+    },
+    {
+      "name": "Persian search",
+      "n": 100000,
+      "median": 11.4,
+      "max": 14
+    },
+    {
+      "name": "aggregate",
+      "n": 10000,
+      "median": 4.1,
+      "max": 13.6
+    },
+    {
+      "name": "burst",
+      "n": 1000,
+      "median": 5.7,
+      "max": 7.3
+    },
+    {
+      "name": "history page",
+      "n": 100000,
+      "median": 5.2,
+      "max": 5.5
+    },
+    {
+      "name": "thread order",
+      "n": 5000,
+      "median": 0.1,
+      "max": 0.2
+    },
+    {
+      "name": "mention lookup",
+      "n": 100000,
+      "median": 44.1,
+      "max": 45
+    },
+    {
+      "name": "unread",
+      "n": 100000,
+      "median": 6,
+      "max": 6.3
+    },
+    {
+      "name": "routing",
+      "n": 10000,
+      "median": 5.3,
+      "max": 5.9
+    },
+    {
+      "name": "offline replay",
+      "n": 5000,
+      "median": 38,
+      "max": 43.8
+    }
+  ]
+}

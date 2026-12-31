@@ -49,7 +49,7 @@ for(const pair of pairs)for(const page of pair){
  if(html.includes('../'))throw new Error('Reference outside site');
  await writeFile(join(dest,page),addMetadata(html,page,pair));
 }
-await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'extension-privacy.html','extension-test.html','sales.html','audit/','pro/index.html','pro/pricing.html'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
+await writeFile(join(dest,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pairs.flat(),'examples/office-lab.html','examples/calendar-lab.html','examples/archive-lab.html','examples/communication-lab.html','examples/identity-lab.html','examples/report-lab.html','examples/navigation-lab.html','examples/forms-lab.html','examples/dashboard-lab.html','examples/responsive-lab.html','examples/motion-lab.html','examples/operational-lab.html','examples/recovery-lab.html','examples/organization.html','extension-privacy.html','extension-test.html','sales.html','audit/','pro/index.html','pro/pricing.html'].map(file=>'  <url><loc>'+url(file)+'</loc></url>').join('\n')+'\n</urlset>\n');
 await mkdir(join(dest,'share'));
 for(const kind of ['home','audit','github','square'])for(const lang of ['fa','en']){
  const name=kind+'-'+lang+'.png';
@@ -87,3 +87,9 @@ for(const file of ['audit/rules.js','extension/visual.js','extension/mark.svg'])
  await copyFile(new URL(file,repo),join(pro,file.split('/')[1]));
 }
 await cp(join(dest,'fonts'),join(pro,'fonts'),{recursive:true});
+
+// Preserve the packaged labs' relative paths. Only browser assets go live.
+await cp(new URL('skills/rtl-vibe-ui/examples/',repo),join(dest,'examples'),{
+ recursive:true,filter:path=>!path.endsWith('.md') && !path.endsWith('.json')
+});
+await cp(join(dest,'fonts'),join(dest,'assets','fonts'),{recursive:true});

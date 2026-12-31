@@ -58,6 +58,36 @@ test("OP-03 Persian calendar keyboard, leap day, month invalidation and date-onl
   await expect(page.locator("#date-value")).toHaveValue("1399/12/30");
   expect(errors).toEqual([]);
 });
+test("OP-05 offline retry preserves uncertain status until reconnection",async({page})=>{
+  const errors=await open(page,400);
+  const note="پیگیری سفارش PR-۰۰۷۲";
+  await page.getByLabel("شرح فرمان").fill(note);
+  await page.getByRole("button",{name:"ذخیره در حافظه"}).click();
+  const row=page.locator(".command").filter({hasText:note});
+  const status=page.locator("#queue-status");
+  const counts=()=>page.evaluate(()=>window.recoveryLab.counts());
+  await row.getByRole("button",{name:"قرار دادن در صف"}).click();
+  await page.getByLabel("پاسخ ارسال بعدی نامطمئن باشد").check();
+  await row.getByRole("button",{name:"ارسال فرضی"}).click();
+  await expect(status).toHaveText("نتیجه نامطمئن");
+  expect(await counts()).toEqual({attempts:1,effects:1});
+  await page.getByRole("button",{name:"قطع اتصال فرضی"}).click();
+  const retry=row.getByRole("button",{name:"تلاش مجدد"});
+  await retry.click();
+  await expect(retry).toBeFocused();
+  await expect(row).toContainText("نتیجه نامطمئن");
+  expect(await counts()).toEqual({attempts:1,effects:1});
+  await expect(status).toHaveRole("status");
+  await expect(status).toContainText("آفلاین");
+  await expect(status).toContainText("نتیجه نامطمئن");
+  await page.getByRole("button",{name:"وصل اتصال فرضی"}).click();
+  await retry.click();
+  await expect(status).toHaveText("پذیرفته‌شده توسط دریافت‌کننده فرضی");
+  await expect(row.getByRole("button",{name:"اعلام تکمیل آزمایشی"})).toBeFocused();
+  expect(await counts()).toEqual({attempts:2,effects:1});
+  expect(errors).toEqual([]);
+});
+
 test("OP-05 mock offline retry: immutable body, one effect and separate completion",async({page})=>{
   await open(page);
   await page.locator("#save-local").click();
@@ -67,6 +97,7 @@ test("OP-05 mock offline retry: immutable body, one effect and separate completi
   await page.locator("#network").click();
   await entry.getByRole("button",{name:"ارسال فرضی"}).click();
   await expect(entry).toHaveAttribute("data-state","queued");
+  await expect(page.locator("#queue-status")).toContainText("در صف");
   expect(await page.evaluate(()=>window.recoveryLab.counts())).toEqual({attempts:0,effects:0});
   await page.locator("#network").click();
   await page.locator("#lose-reply").check();
@@ -157,12 +188,15 @@ test("OP-06 report failure keeps export disabled; retry recovers",async({page})=
 });
 test("OP-04 guarded decision requires expanded detail and role; cancel has zero writes",async({page})=>{
   await open(page);
+  const confirm = page.getByRole("button",{name:"تأیید تصمیم",exact:true});
+  await expect(confirm).toHaveAccessibleDescription("ابتدا جزئیات را باز کنید.",{timeout:1000});
   await expect(page.locator("#review-confirm")).toBeDisabled();
   await page.locator("#review-details summary").focus();
   await page.keyboard.press("Enter");
   await page.locator("#review-ready").check();
   await expect(page.locator("#review-confirm")).toBeEnabled();
   await page.locator("#review-role").selectOption("viewer");
+  await expect(confirm).toHaveAccessibleDescription("نقش فرضی مجاز نیست.");
   await expect(page.locator("#review-confirm")).toBeDisabled();
   await page.locator("#review-role").selectOption("reviewer");
   await page.locator("#review-confirm").click();
@@ -172,6 +206,9 @@ test("OP-04 guarded decision requires expanded detail and role; cancel has zero 
   await page.locator("#review-confirm").click();
   await page.locator("#apply-review").click();
   expect(await page.evaluate(()=>window.recoveryLab.reviewWrites())).toBe(1);
+  await expect(page.locator("#review-details summary")).toBeFocused();
+  await expect(confirm).toHaveAccessibleDescription("تصمیم آزمایشی ثبت شده است.");
+  await expect(page.locator("section:has(#review-confirm) [role=status]")).toHaveCount(1);
   await expect(page.locator("#review-confirm")).toBeDisabled();
 });
 for(const width of [320,1440])test("recovery fixture responsive and theme "+width,async({page})=>{

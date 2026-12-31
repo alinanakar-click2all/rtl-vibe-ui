@@ -63,7 +63,7 @@ The Unicode Bidirectional Algorithm determines visual order of text. Simple `tex
 
 ```html
 <p dir="rtl" lang="fa">
-  مستندات در <a href="https://example.com/docs" lang="en" dir="ltr">example.com/docs</a> قرار دارند.
+  مستندات در <a href="https://example.com/docs" dir="ltr">example.com/docs</a> قرار دارند.
 </p>
 ```
 

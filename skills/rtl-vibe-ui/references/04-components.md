@@ -20,6 +20,24 @@ For each component an agent builds or repairs, describe and verify:
 
 **MUST:** preserve the current product's brand and component API unless explicitly asked to redesign. Do not use fixed right/left offsets as RTL patches. Prefer logical CSS properties and appropriate `lang`/`dir` attributes. Do not reverse DOM order to make a screenshot look correct. Avoid inventing a one-off component when a working native or existing library primitive already solves the problem.
 
+### Shared variants and locale changes
+
+When flags allow contradictory states, give each independent concern one
+owner. Model mutually exclusive states as named variants and compose optional
+actions or content around the same semantic control. Preserve the public API.
+Check the same component in a narrow panel and wide page at one viewport.
+When importing tokens, preview changes per theme, trace aliases to their
+consumers and flag missing references or collisions before renaming.
+Keep the project's source of truth. No design tool is required.
+
+Test language and direction separately. In a tree or diagram, distinguish
+label editing and chip order from branch geometry, pan coordinates and
+shortcut text. Mirror each directional control once, accounting for host
+mirroring. Keep shortcut chords like `Ctrl+K` isolated LTR. Translate whole
+messages with named placeholders and locale plural rules. Check visible
+labels, accessible names, error descriptions and announcements together
+for missing keys, mismatched placeholders and fallback-language leaks.
+
 ### Visual DNA of this repository
 
 `demo.html` is the baseline: Persian Vazirmatn typography; layered surfaces; dark navy/lajvard primary with firouzeh accents; subtle borders, compact dashboard cards, rounded corners, and limited shadows. Keep these characteristics when evolving the demo. The palette is **optional for other brands**. Improvements should prioritize legibility, purposeful hierarchy, responsive density, correct states, and polished feedback—not arbitrary gradients or excessive glass effects.
@@ -38,6 +56,10 @@ For each component an agent builds or repairs, describe and verify:
 | Toast / Alert | Feedback | Unannounced or intrusive status changes |
 
 ## 2. Application shell and responsive navigation
+
+For module architecture, document workspaces, search commands or role
+changes, consult [enterprise navigation](13-enterprise-navigation.md)
+and the [offline Rahbar shell](../examples/navigation-lab.html).
 
 The DOM should follow meaningful reading order. In an RTL dashboard, the sidebar can appear on the **inline start** (normally right), with primary content next. Grid layout follows the element's direction without manually swapping its DOM children. This is a baseline example—not a replacement for the demo's implementation.
 
@@ -463,6 +485,8 @@ For simple expandable FAQ content, prefer `<details><summary>` rather than a cus
 If product requirements call for only one open item, animation, or advanced focus behavior, implement and test that contract explicitly rather than assuming the native primitive handles everything. For anchor positioning, adopt feature detection or CSS fallbacks; never make content unusable when an enhancement is unavailable.
 
 ## 12. Notifications, toasts, status, and empty states
+
+For inboxes, document conversations, delivery rules or live updates, load [communication](16-communication.md) on demand.
 
 Use status announcements thoughtfully. A success message should not unexpectedly take focus, while a blocking destructive-error dialog may need focus. Avoid repeatedly announcing changing counters on every keystroke.
 

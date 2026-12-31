@@ -111,7 +111,7 @@ function renderQueue(){
       const loseReply=$("lose-reply").checked;
       const result=queue.send(e.id,owner,{online,loseReply});
       if(online)$("lose-reply").checked=false;
-      $("queue-status").textContent=online?stateNames[result]:"آفلاین فرضی؛ فرمان در صف باقی ماند.";
+      $("queue-status").textContent=online?stateNames[result]:"اتصال فرضی آفلاین است. ارسال انجام نشد. وضعیت فرمان همچنان «"+stateNames[result]+"» است.";
       renderQueue();
     }));
     if(e.state==="accepted")item.append(button("اعلام تکمیل آزمایشی",()=>{if(!valid())return;queue.complete(e.id,owner);renderQueue();}));
@@ -241,7 +241,14 @@ function cancelReview(){reviewOwner=null;close("review-dialog","review-confirm")
 $("review-confirm").addEventListener("click",()=>{if(canReview()){reviewOwner=scope();$("review-dialog").showModal();}});
 $("cancel-review").addEventListener("click",cancelReview);
 dialog("review-dialog","review-confirm",cancelReview);
-$("apply-review").addEventListener("click",()=>{if(canReview()&&reviewOwner===scope()){reviewWrites++;reviewedScopes.add(scope());cancelReview();renderReview();$("review-details").querySelector("summary").focus();$("review-status").textContent="تأیید فرضی انجام شد.";}else cancelReview();});
+$("apply-review").addEventListener("click",()=>{
+  if(!canReview() || reviewOwner!==scope()) return cancelReview();
+  reviewWrites++;
+  reviewedScopes.add(scope());
+  cancelReview();
+  renderReview();
+  $("review-details").querySelector("summary").focus();
+});
 $("scope").addEventListener("change",()=>{
   if(previousScope===scope())return;
   datesByScope.set(previousScope,savedDate);notesByScope.set(previousScope,$("command-note").value);
@@ -255,7 +262,7 @@ $("scope").addEventListener("change",()=>{
   if($("evidence-dialog").open)cancelEvidence();
   if($("review-dialog").open)cancelReview();
   $("queue-status").textContent="";$("evidence-status").textContent="";
-  $("review-ready").checked=false;$("review-details").open=false;$("review-status").textContent="";
+  $("review-ready").checked=false;$("review-details").open=false;
   renderQueue();renderAttached();renderReview();
 });
 $("theme").addEventListener("click",()=>{

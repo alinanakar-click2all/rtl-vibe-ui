@@ -1,0 +1,19 @@
+# Calendars, scheduling and organizational actions
+
+Use [Gahyar](../examples/calendar-lab.html) only for local synthetic rehearsal. It has a fixed reference day, a bounded ICU calendar and ephemeral sample policies. The opt-in demo bridge carries a phase and completion flag. Never use client role controls, local clocks or browser channels as production authority.
+
+## Civil dates and time
+
+- For short known dates accept labelled manual input. For proximity use a calendar, for reporting use a range with explicit endpoints, for deadlines show the work calendar and calculated due date. Normalize Persian, Arabic and Latin digits, preserve leading zeros, reject ambiguous years, validate month length before converting. Allow correction without resetting other fields. Show both calendars when it helps verification.
+- Keep a civil day, local clock, zoned appointment and duration distinct. In .NET consider DateOnly/TimeOnly, DateTimeOffset with an explicit zone ID, TimeSpan and an injected TimeProvider. Specify calendar at conversion (e.g. PersianCalendar). Exchange date-only fields as agreed ISO dates. Never move birthdays or all-day events by applying a UTC offset.
+- Resolve local wall times with dated zone rules. Require a policy for missing and repeated times. Test historical transitions separately. Keep the intended zone for future meetings. For all-day iCalendar use DATE and exclusive end. Preserve UID and revision, distinguish cancellations, exceptions and updates. Validate size, escaping, folding and CRLF. Avoid importing unsupported rules as single events.
+- For Jalali repeats anchor each candidate to the original day and month, explicitly skip or clamp missing days, handle leap Esfand and last working day. Separate one occurrence, future series and whole-series edits. Store exceptions by original occurrence identity. Bound expansion. A Gregorian monthly rule does not preserve a Solar Hijri month. Export bounded explicit occurrences where necessary.
+- Configure weekends, half days, holidays with source/year/version, closures, fiscal start and deadline roll by tenant. Explain inclusive vs exclusive endpoints. Revalidate existing bookings after policy changes.
+
+## Interaction and decisions
+
+- Use Saturday-first only when appropriate. Give each day a full spoken date, selected and unavailable states, visible focus, one tab stop in the grid and adjacent-day movement matching the visible direction. Provide week boundaries, month paging, labelled month changes and a text alternative to drag. Keep a mobile agenda for truncated events. Distinguish occupancy without relying on color.
+- Intersect required participants, capacity, hours, buffers and resources. Treat occupied intervals as [start,end), including overnight shifts. Show why a proposal fits without exposing private detail. Recheck availability and permissions in an atomic server write with concurrency and idempotency controls.
+- Keep one task ID across board, list, chart and calendar. Validate dependency cycles, blocked moves, WIP and capacity before committing. Separate effort from elapsed duration. Explain calendars, slack, baseline and constraints before presenting critical paths. Offer a keyboard move action, readable list and undo.
+- Separate invitation response, attendance, quorum, vote, decision and publication. Scope visibility of votes and attachments. Freeze approved minutes, version corrections and create one action per resolution revision. Keep owner, deadline, reminder, evidence and final acceptance distinct. Recheck access for print and export. Clear private previews and stale callbacks when switching contexts.
+- Test both calendar directions against an independent implementation and the accepted jurisdictional calendar. Include Nowruz, Esfand, half days, midnight, race/retry, guest privacy, focus, real file readback and large-window performance. Report mock integrations separately.

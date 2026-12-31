@@ -19,6 +19,37 @@ const surfaces = {
   recovery: ['#open-calendar', '#open-evidence', '#open-report', '#review-confirm']
 };
 
+// These routes are local fixtures. Their synthetic HTTP responses cannot
+// establish deployment header, redirect or transport behavior.
+async function verifyTarget(page, response, expectedUrl, name, timeout = 5000) {
+  expect(response?.ok(), 'Audit document failed to load').toBe(true);
+  expect(page.url(), 'Unexpected audit route').toBe(expectedUrl);
+  const ready = {
+    demo: '.v57-overview .v57-svg',
+    operational: '#list-status[data-state="ready"]',
+    recovery: '#open-calendar'
+  };
+  await expect(page.locator(ready[name]), 'Missing rendered audit target').toBeVisible({timeout});
+  if (name === 'demo') await expect(page.locator('#v57-data-body tr')).toHaveCount(7);
+  else await expect(page.locator('html')).toHaveAttribute('data-lab-ready','true');
+  await expect(page.locator('html')).toHaveAttribute('lang','fa');
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  expect(page.url()).toBe(expectedUrl);
+}
+
+test('a successful login response or loading shell cannot stand in for the dashboard', async ({page}) => {
+  const target = origin + '/demo.html';
+  await page.route('**/*', route => route.fulfill({
+    contentType:'text/html', body:route.request().url() === target
+      ? '<html lang="fa" dir="rtl"><main aria-busy="true">در حال بارگذاری</main></html>'
+      : '<html lang="fa" dir="rtl"><h1>ورود</h1></html>'
+  }));
+  const login = await page.goto(origin + '/login');
+  await expect(verifyTarget(page, login, target, 'demo')).rejects.toThrow('Unexpected audit route');
+  const shell = await page.goto(target);
+  await expect(verifyTarget(page, shell, target, 'demo', 250)).rejects.toThrow('Missing rendered audit target');
+});
+
 async function inspect(page, state, info) {
   const result = await page.evaluate(async () => {
     const {violations, incomplete} = await window.axe.run(document, {
@@ -35,6 +66,70 @@ async function inspect(page, state, info) {
   expect.soft(result.violations, state).toEqual([]);
 }
 
+test('guide 06 dialog returns focus when its opener survives or disappears', async ({page}) => {
+  const guide = readFileSync(new URL('skills/rtl-vibe-ui/references/06-accessibility.md', root), 'utf8');
+  const markup = guide.match(/<h2 id="orders-title"[\s\S]*?<\/dialog>/)[0];
+  const script = guide.match(/const dialog = document.querySelector\('#order-dialog'\);[\s\S]*?(?=\r?\n```)/)[0];
+  await page.setContent('<html lang="fa" dir="rtl"><body>' + markup + '</body></html>');
+  await page.addScriptTag({content:script});
+  const trigger = page.locator('#open-order-dialog');
+  await page.keyboard.press('Tab');
+  await expect(trigger).toBeFocused();
+  for (const remove of [false, true]) {
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#order-dialog-title')).toBeFocused();
+    if (remove) await trigger.evaluate(el => el.remove());
+    await page.keyboard.press('Escape');
+    await expect(remove ? page.locator('#orders-title') : trigger).toBeFocused();
+  }
+});
+
+test('checkout description follows validation and recovery in guide 06', async ({page}) => {
+  const guide = readFileSync(new URL('skills/rtl-vibe-ui/references/06-accessibility.md', root), 'utf8');
+  const form = guide.match(/<form id="checkout-form"[\s\S]*?<\/form>/)[0];
+  const script = guide.match(/const form = document.querySelector\('#checkout-form'\);[\s\S]*?(?=\r?\n```)/)[0];
+  await page.setContent('<html lang="fa" dir="rtl"><body>' + form + '</body></html>');
+  await page.addScriptTag({content:script});
+  const email = page.getByRole('textbox', {name:'ایمیل مشتری'});
+  const help = 'مثال: name@example.com';
+  await expect(email).toHaveAccessibleDescription(help, {timeout:1000});
+  await page.keyboard.press('Tab');
+  await expect(email).toBeFocused();
+  await email.fill('bad');
+  await page.keyboard.press('Enter');
+  await expect(email).toHaveAttribute('aria-invalid','true');
+  await expect(email).toHaveAccessibleDescription(help + ' آدرس ایمیل را به‌درستی وارد کنید.');
+  await email.fill('sample@example.test');
+  await page.keyboard.press('Enter');
+  await expect(email).toHaveAttribute('aria-invalid','false');
+  await expect(email).toHaveAccessibleDescription(help);
+  await expect(email).toHaveValue('sample@example.test');
+});
+
+test('language of parts follows the published RTL accessibility example', async ({page}) => {
+  const guide = readFileSync(new URL('skills/rtl-vibe-ui/references/06-accessibility.md', root), 'utf8');
+  const example = guide.match(/<!doctype html>[\s\S]*?<\/html>/i);
+  expect(example).not.toBeNull();
+  await page.setContent(example[0]);
+  const arabic = page.getByText('يرجى حفظ التغييرات', {exact:true});
+  const english = page.getByText('Your changes were saved.', {exact:true});
+  const code = page.getByText('INV-2026-104', {exact:true});
+  const language = (node, tag) => node.evaluate((el, lang) => el.matches(':lang(' + lang + ')'), tag);
+  expect(await language(page.locator('h1'), 'fa')).toBe(true);
+  expect(await language(arabic, 'ar')).toBe(true);
+  await expect(arabic).toHaveCSS('direction', 'rtl');
+  expect(await language(english, 'en')).toBe(true);
+  await expect(english).toHaveCSS('direction', 'ltr');
+  expect(await language(code, 'fa')).toBe(true);
+  await expect(code).toHaveCSS('direction', 'ltr');
+  await expect(page.getByText('متن نمونه', {exact:true})).toHaveCSS('direction', 'rtl');
+  await page.addScriptTag({path:fileURLToPath(new URL('../node_modules/axe-core/axe.min.js', import.meta.url))});
+  const violations = await page.evaluate(async () => (await window.axe.run(document, {
+    runOnly: {type:'rule', values:['html-has-lang','html-lang-valid','valid-lang']}
+  })).violations.map(rule => rule.id));
+  expect(violations).toEqual([]);
+});
+
 for (const [name, triggers] of Object.entries(surfaces)) {
   test(name + ' font, keyboard, reflow and accessibility', async ({page}, info) => {
     test.setTimeout(90000);
@@ -49,8 +144,8 @@ for (const [name, triggers] of Object.entries(surfaces)) {
       return route.fulfill({ contentType: types[path.split('.').pop()], body: readFileSync(new URL(path, root)) });
     });
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.goto(origin + '/' + entry);
-    if (name !== 'demo') await expect(page.locator('html')).toHaveAttribute('data-lab-ready','true');
+    const target = origin + '/' + entry;
+    await verifyTarget(page, await page.goto(target), target, name);
     await page.addScriptTag({path:fileURLToPath(new URL('../node_modules/axe-core/axe.min.js', import.meta.url))});
     const fonts = await page.evaluate(async () => {
       const faces = await document.fonts.load('700 18px Vazirmatn', 'سلام ۱۲۳ العربية');

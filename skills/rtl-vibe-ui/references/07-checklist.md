@@ -25,6 +25,53 @@ Use three result states: **PASS**, **FAIL**, and **NOT RUN / N/A**. Never hide `
 
 Automated checks cover only part of usability and accessibility. Review static diagnostics against the task and actual rendered behavior.
 
+### 1.1 Web quality audits
+
+Match the audit target to the claim before interpreting a clean report.
+
+| Target | Evidence available | Further check |
+| --- | --- | --- |
+| Built files | Generated markup, asset references and manifest contents | Inspect real responses for served headers and redirects. A manifest alone cannot confirm installation. |
+| Served URL | Final route, response status, headers and resource delivery in that environment | Confirm the expected page actually rendered. A login page or loading shell can return 200. |
+| Interactive browser | Rendered language, direction, accessible controls and exercised states | Check an identifying element and the expected data or explicit empty state. A local intercepted response cannot verify deployment settings. |
+
+When using webhint, inspect the project's local package, scripts and
+`.hintrc`. Record the command, version, configuration, connector, build and
+sanitized target. Check required browser availability. A failed launch,
+unexpected redirect or missing readiness signal leaves the intended check
+unmeasured. Report the blocker separately from product findings. Retain
+valid results for the surface actually inspected. A file-only fallback has
+narrower coverage. Re-run the same target and rule set after correction.
+Keep results for delivery, markup, accessibility, performance and PWA
+separate. Use the project's language linters for source-level checks.
+
+Choose a representative route, locale, access level and user action. Record
+the initial state before investigating the code. For a live draft or a
+transient error, inspect the current view without navigation, submission or
+reload. For validation errors, compare the focused field's visible position
+with its name, invalid state and error description in the accessibility tree.
+Reproduce destructive or reload-dependent checks on a disposable
+fixture. Keep private routes, form values and unredacted traces out of
+external audit services and reports.
+
+| Question | Evidence to collect | Retest |
+| --- | --- | --- |
+| What moved or stalled? | In a local trace, locate the affected element and event. For example, compare the bounds of an Arabic label and its adjacent action during font loading. Check failed requests and console errors around that event. | Replay the same interaction. Confirm the suspected cause with a controlled change before attributing the delay or shift. |
+| Can a user or assistant operate the control? | Compare the visible label, role, accessible name, focus and exposed state before and after keyboard activation. Check the rendered accessibility tree, including overlays. | Open and close in each supported direction. Verify state changes and focus restoration even if an automated score is high. |
+| Is a public page described accurately? | For pages intended for discovery, compare rendered language, title, description, main heading and link destinations with the selected locale. Inspect canonical and language links against the product's URL policy where applicable. | Check direct entry and in-app locale switching separately. Skip indexing advice for private screens. Semantics and scores cannot establish ranking or assistant visibility. |
+
+For a before/after comparison record build, route, state, locale, viewport,
+device profile, throttling, cache and measurement method. Hold conditions
+constant except for the change under test. Repeat variable runs and report
+the spread. If conditions differ, report individual observations and the
+missing comparison. For field data label URL or origin, time window, device
+segment and percentile. Origin-wide data cannot establish a route's result.
+
+In Verification, connect each finding to its evidence source, affected
+task and repeatable check. Distinguish reported symptoms, direct observations
+and code hypotheses. If only source is available, name the missing runtime
+observation. Keep untested categories explicit within the requested scope.
+
 ## 2. Copy-ready Pull Request checklist
 
 Paste this section into an applicable PR or adapt it for `.github/pull_request_template.md`. Do not overwrite an existing project-specific template without review.
@@ -170,6 +217,93 @@ Recommended viewport coverage **as a testing starting point**, not a claim of un
 
 Additionally check the applicable 200% text resize behavior, effective 400% zoom/reflow, landscape orientation, large user fonts, and browser zoom where relevant. WCAG 1.4.10 does **not** prohibit all horizontal scrolling in intrinsically two-dimensional content such as complex data tables; assess exceptions rather than concealing data.
 
+### 4.1 Field boundary checks
+
+Trace the displayed value from its source through formatting to the actual
+cell or control. Record optionality, known bounds and what must remain
+distinguishable. A stress string tests layout. It cannot establish a new
+validation limit. Start with one ordinary record, change one field at a time,
+then combine the longest relevant values in adjacent records.
+
+| Field | Synthetic variation | What to preserve |
+| --- | --- | --- |
+| Name or avatar | «ژ», «مُؤسّسهٔ پژوهش‌های بین‌رشته‌ای», an absent optional name, a joined emoji | Allow wrapping and marks above the line. If deriving initials, use whole grapheme clusters and a meaningful fallback. |
+| Contact or code | A long unbroken mailbox at example.test, two codes ending in -A and -B | Preserve exact copy and distinguish the suffixes. Isolate direction. For shortened secondary text provide full access by keyboard and touch. |
+| Quantity, amount or date | Zero, unavailable, largest supported precision and a negative value only if valid | Keep signs, dates, precision and units intact. Never round for layout. Omit orphan punctuation around missing optional fields. |
+| Collection | Empty, filtered empty, one, page size minus one, full page and one extra record | Verify the last single row and its action after paging. Keep missing and broken images distinct where relevant. |
+
+Use the existing local test harness with synthetic records. Simulate large
+totals with bounded pages. Keep fixtures out of customer APIs, persistent
+storage and offline queues. Avoid adding production switches for test data.
+
+Measure the component's available width as well as the viewport. A wide
+screen can contain a narrow panel. Check local clipping even if document
+overflow is zero. Inspect flex minimums and grid tracks before trying
+`min-inline-size: 0` or `minmax(0, 1fr)` on the flexible item. Protect the
+action from shrinking. Verify it by keyboard and pointer against the correct
+record, including inside an intentional table scroll region. Repeat with
+ordinary data and enlarged text. Record the field, safe sample, container
+width, state and observed effect alongside the retest.
+
+### 4.2 Mobile browser and installed PWA
+
+Try the [offline responsive lab](../examples/responsive-lab.html) for a
+Persian purchase loop. For a real review use the product's own content.
+
+- **Choose the layout by task.** Rank essential decision data, primary
+  actions, supporting details, rare tools and decoration. Preserve aligned
+  rows, identities and units for comparison (local scrolling if needed).
+  A record task can use stacked cards. Collapse a split view to list/detail
+  with Back restoring the query, selection, scroll and focus. A short picker
+  can become a bottom sheet with explicit close. Give a long form a full
+  scrolling page. Keep one state owner through resizing and rotation.
+- **Find the failing boundary.** Resize the actual parent, including a
+  tablet split pane. Sweep for overflow, clipping, overlapping controls
+  and unreadable measures. Refine around each change and retest immediately
+  below, at and above it. Prefer container queries for reused blocks.
+  Bound fluid type with scalable units. Repeat with 200% text, Persian
+  joining and ZWNJ, mixed codes, long amounts with units and both directions.
+- **Prove completion.** Search, filter, inspect, edit, rotate during entry,
+  go back, verify the exact item and total, submit once in a fixture and
+  confirm the receipt. Repeat with interrupted connectivity where supported.
+  Record viewport, container, input, failure and recovery. A thumb map is
+  approximate. Try both hands and actual touch. A local 44px warning is a
+  review prompt. Never average away a covered action, lost data or wrong
+  total. Simulated insets and keyboards need confirmation on real hardware.
+
+Reproduce the reported symptom in its actual container. Inspect the viewport
+meta tag, ancestor styles and existing layout tokens before changing defaults.
+
+- **A bottom action disappears.** Compare browser controls expanded and
+  collapsed, then focus the last field and open and dismiss the keyboard.
+  Check the visible viewport, scroll owner, error text and action together.
+  A dynamic viewport height alone cannot guarantee keyboard clearance.
+  Let the form scroll or return its action to normal flow when covered.
+  Preserve the user's zoom. Check input font size and focus zoom on iOS.
+  Choose `inputmode` and `enterkeyhint` for the expected entry and next
+  step without changing the stored value, precision or submission rules.
+- **Edge spacing looks wrong.** Check `viewport-fit`, effective safe-area
+  insets and existing padding in both landscape orientations. Assign each
+  inset to one layout owner. Keep physical left and right insets on their
+  physical edges when RTL changes inline start. Compare installed and tab
+  modes, including manifest and browser theme colors under an app override.
+- **A table stops panning.** Inspect `touch-action` on the target and its
+  ancestors. Preserve browser horizontal scrolling and pinch zoom. A vertical
+  pan restriction used by a custom swipe handler can block a native table.
+  Scope scroll containment to the affected region. Verify the last column
+  is reachable and identifiers, addresses and errors remain selectable.
+- **A tap sticks or fires twice.** Test touch followed by mouse on hybrid
+  hardware. Gate hover effects on hover capability. Keep press feedback and
+  keyboard focus visible. Use pointer down for feedback only. Commit through
+  the native control's activation path. Test a cancelled press, a scroll
+  starting on a control, a tap and keyboard activation with a mock counter.
+  Expect zero effects on cancellation or scroll and one per activation.
+  Keep permission and duplicate-submit protections intact.
+
+Use synthetic local fixtures. Report emulated viewport and input separately
+from physical device checks. List untested keyboard, zoom, browser chrome,
+orientation, Safari and installed-mode behavior relevant to the symptom.
+
 ## 5. Visual acceptance: premium without unnecessary decoration
 
 For new layouts or UX reviews, use the [task-based design guide](10-design-intelligence.md).
@@ -205,6 +339,39 @@ For new layouts or UX reviews, use the [task-based design guide](10-design-intel
 | Reduced motion | Content and state remain usable without animated travel |
 
 For review, capture matching before/after states at the **same** viewport, scale, theme, locale and data. A screenshot diff reveals visual changes; it does not establish whether those changes are good or accessible.
+
+### 5.1 Playwright visual regression
+
+Choose the assertion that answers the question. A saved screenshot alone
+documents a state. For changes between builds, prefer Playwright's
+`expect(locator).toHaveScreenshot(...)` against a reviewed reference. Use
+a component crop for local issues and a page view for displacement or
+overflow outside the crop. Reuse an existing project comparator when needed.
+
+Without a reviewed reference, test a reversible interaction within one run.
+For example, assert the selected period and row count for 7 → 30 → 7 days.
+Confirm the middle capture differs and the last matches the first. Keep
+all three on failure. This detects a failure to restore the state, but a
+defect present in both endpoints can still pass.
+
+1. Use isolated synthetic data and a fresh context. Match OS, browser build,
+   headless mode, installed fonts, viewport, scale, locale, time zone, theme
+   and direction. Include the relevant dimensions and state in artifact names.
+2. Wait for the intended content, selected control, decoded images and
+   actual Persian or Arabic font face. Check that the face loaded. Avoid
+   fixed sleeps. Freeze changing dates or timers in fixtures. Disable motion
+   for settled views and test transitions separately (§7.1).
+3. Mask only unavoidable volatile content outside the assertion. Keep
+   distinguishing code suffixes, units, validation messages, focus indicators
+   and directional icons visible. Check keyboard behavior independently.
+4. Inspect expected, actual and diff together. Reproduce in the reference
+   environment. Separate unstable rendering, outdated references, intentional
+   changes and regressions. Resolve instability before adjusting a tolerance.
+   Document why a tolerance still catches the smallest meaningful defect.
+5. Keep missing or changed baselines visible in pull requests. Preserve safe
+   failure artifacts, report and trace. Never auto-approve replacements in CI.
+   Generate candidates in the comparison environment and review the affected
+   states before accepting a scoped update. Report untested engines and themes.
 
 ## 6. Accessibility acceptance: exact standards, not invented rules
 
@@ -244,6 +411,76 @@ Performance checks must use a repeatable environment and distinguish field measu
 - [ ] Performance measurements include device/browser/network assumptions.
 
 Useful **field performance targets** from Core Web Vitals are LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, typically evaluated at the 75th percentile. These are targets, **not results claimed for this project**. A single Lighthouse run is a lab measurement and cannot prove those field thresholds.
+
+### 7.1 Diagnose Core Web Vitals
+
+Use §1.1 for measurement conditions. Start with the affected route, locale
+and device. Use field data when available to prioritize the problem, then
+replay it locally. With source alone, report a hypothesis and the missing
+measurement. Choose the relevant branch below.
+
+**LCP — when did the main content become visible?** Identify the actual
+element for this viewport. A Persian heading may replace a desktop image
+as the largest element on mobile. For an image, compare navigation to first
+byte, delay until the image request, transfer duration and time from download
+completion to paint. Investigate the longest avoidable interval. Check late
+discovery or lazy loading before adding priority hints. If the image arrives
+early, inspect blocking styles, scripts and hidden entrance states before
+preloading. For text, trace font availability and content insertion. Retest
+with the intended face and verify the resulting LCP element again.
+
+**INP — where did the interaction wait?** Replay the exact key, tap or click
+with realistic row counts and localized content. Inspect three intervals:
+
+| Dominant interval | Inspect | Trial change |
+| --- | --- | --- |
+| Before callbacks | Work already occupying the main thread | Split or postpone unrelated startup tasks |
+| During callbacks | Repeated filtering, sorting or parsing | Reuse computed values and defer nonessential work |
+| After callbacks until the next paint | Invalidated styles, layout, paint and other tasks | Limit updates to affected rows and avoid alternating DOM writes and geometry reads |
+
+Keep immediate feedback, keyboard focus, selection and reading order intact.
+Repeat the action and check both the next frame and the final result. A fast
+spinner can conceal slow completion. One slow click cannot establish field INP.
+
+**CLS — what changed before the movement?** Inspect the largest unexpected
+shift cluster, including late updates after load. Compare frames and the
+geometry of preceding siblings and ancestors. Trace late inserts, media
+dimensions and font swaps before changing the element that moved. For a
+wrapping Arabic heading, compare fallback and final line breaks at the same
+width. Test a closer fallback or measured font metrics with cold and warm
+caches separately. Preserve full text at zoom. For media, reserve its actual
+aspect ratio. Replay the sequence to verify the trigger and check for new
+shifts elsewhere.
+
+**Jumping controls and flicker.** Separate persistent overflow from movement.
+In an isolated RTL fixture, delay data, fonts and media one at a time.
+Track a stable record ID and its action during loading, refresh, validation
+and recovery as applicable. Compare viewport rectangles and the hit target
+at the original pointer location before, during and after the change. Sample
+intermediate frames for a transform or a temporary jump that returns to the
+same coordinates. Distinguish an intentional overlay from background drift.
+Prioritize a possible wrong action even when the score looks good.
+
+For a browser test, install a buffered layout-shift PerformanceObserver
+before navigation where supported. Keep timestamps, values, hadRecentInput,
+available source rectangles and synthetic labels. Report unsupported
+observation as unmeasured. For a single visit, process entries in time
+order. Set recent-input entries aside for a separate interaction review.
+Start a new group when the gap from the previous eligible entry reaches
+1000 ms or the elapsed time from the group's first entry reaches 5000 ms.
+Use the largest group sum as the observed CLS estimate. Keep the grouping
+across load and refresh even when reporting these phases separately.
+See [CLS measurement](https://web.dev/articles/cls).
+
+Try matching the loading placeholder to the final content or reserving
+inline space for an expected count such as ۹۹ → ۱۰۰. Equal-width digits
+alone cannot absorb an extra digit. Allow larger values and errors to wrap
+or grow at zoom. Replay the same transitions at narrow and wide widths.
+Report movement in CSS pixels and verify the target, focus, readable text
+and enabled state throughout.
+
+Report the local before/after evidence under equivalent conditions. Confirm
+field changes separately once new visits cover the deployed version.
 
 ## 8. AI-agent acceptance contract
 

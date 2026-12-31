@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "package": "کارتابل و صف کار",
+    "source": "https://www.skills.sh/scratchpad-sh/skills/inbox-triage",
+    "skill": "inbox-triage"
+  },
+  {
+    "id": 2,
+    "package": "کارتابل و صف کار",
+    "source": "https://www.skills.sh/odysseus-dev/odysseus/support-triage-and-routing",
+    "skill": "support-triage-and-routing"
+  },
+  {
+    "id": 3,
+    "package": "کارتابل و صف کار",
+    "source": "https://www.skills.sh/samclaassen/internal-tool-blueprints/help-desk",
+    "skill": "help-desk"
+  },
+  {
+    "id": 4,
+    "package": "کارتابل و صف کار",
+    "source": "https://www.skills.sh/erphq/skills/ticket-lifecycle",
+    "skill": "ticket-lifecycle"
+  },
+  {
+    "id": 5,
+    "package": "کارتابل و صف کار",
+    "source": "https://www.skills.sh/chatway-app/chatway-mcp-server/chatway-smart-routing",
+    "skill": "chatway-smart-routing"
+  },
+  {
+    "id": 6,
+    "package": "طراحی گردش‌کار",
+    "source": "https://www.skills.sh/architawr/claude-bpmn-skill/bpmn",
+    "skill": "bpmn"
+  },
+  {
+    "id": 7,
+    "package": "طراحی گردش‌کار",
+    "source": "https://www.skills.sh/prateek11rai/tldraw-canvas-kit/activity-diagram",
+    "skill": "activity-diagram"
+  },
+  {
+    "id": 8,
+    "package": "طراحی گردش‌کار",
+    "source": "https://www.skills.sh/involvex/skills/react-flow-architect",
+    "skill": "react-flow-architect"
+  },
+  {
+    "id": 9,
+    "package": "طراحی گردش‌کار",
+    "source": "https://www.skills.sh/camunda/skills/camunda-dmn",
+    "skill": "camunda-dmn"
+  },
+  {
+    "id": 10,
+    "package": "طراحی گردش‌کار",
+    "source": "https://www.skills.sh/camunda/skills/camunda-process-mgmt",
+    "skill": "camunda-process-mgmt"
+  },
+  {
+    "id": 11,
+    "package": "تأیید و تفویض",
+    "source": "https://www.skills.sh/ag-ui-protocol/ag-ui/agui-dotnet-human-in-the-loop",
+    "skill": "agui-dotnet-human-in-the-loop"
+  },
+  {
+    "id": 12,
+    "package": "تأیید و تفویض",
+    "source": "https://www.skills.sh/refoundai/lenny-skills/delegating-work",
+    "skill": "delegating-work"
+  },
+  {
+    "id": 13,
+    "package": "تأیید و تفویض",
+    "source": "https://www.skills.sh/peterbamuhigire/proposal-skills/internal-controls-library",
+    "skill": "internal-controls-library"
+  },
+  {
+    "id": 14,
+    "package": "تأیید و تفویض",
+    "source": "https://www.skills.sh/oldwinter/skills/running-decision-processes",
+    "skill": "running-decision-processes"
+  },
+  {
+    "id": 15,
+    "package": "تأیید و تفویض",
+    "source": "https://www.skills.sh/composiohq/awesome-claude-skills/docusign-automation",
+    "skill": "docusign-automation"
+  },
+  {
+    "id": 16,
+    "package": "دبیرخانه و نامه‌نگاری",
+    "source": "https://github.com/hgolmohammadi/persian-administrative-writing-skill",
+    "skill": "persian-administrative-writing"
+  },
+  {
+    "id": 17,
+    "package": "دبیرخانه و نامه‌نگاری",
+    "source": "https://github.com/ali2000hos/persian-writing",
+    "skill": "persian-writing"
+  },
+  {
+    "id": 18,
+    "package": "دبیرخانه و نامه‌نگاری",
+    "source": "https://github.com/srmoosavi/persian-word-documents",
+    "skill": "persian-word-documents"
+  },
+  {
+    "id": 19,
+    "package": "دبیرخانه و نامه‌نگاری",
+    "source": "https://www.skills.sh/inbharatai/claude-skills/mail-merge",
+    "skill": "mail-merge"
+  },
+  {
+    "id": 20,
+    "package": "دبیرخانه و نامه‌نگاری",
+    "source": "https://www.skills.sh/alirezarezvani/claude-skills/quality-documentation-manager",
+    "skill": "quality-documentation-manager"
+  },
+  {
+    "id": 21,
+    "package": "پایش و آزمون",
+    "source": "https://www.skills.sh/erphq/skills/sla-management",
+    "skill": "sla-management"
+  },
+  {
+    "id": 22,
+    "package": "پایش و آزمون",
+    "source": "https://www.skills.sh/okou-ai/okou-skills/escalation-brief",
+    "skill": "escalation-brief"
+  },
+  {
+    "id": 23,
+    "package": "پایش و آزمون",
+    "source": "https://www.skills.sh/happy-technologies-llc/happy-platform-skills/process-mining-insights",
+    "skill": "process-mining-insights"
+  },
+  {
+    "id": 24,
+    "package": "پایش و آزمون",
+    "source": "https://www.skills.sh/camunda/skills/camunda-process-test",
+    "skill": "camunda-process-test"
+  },
+  {
+    "id": 25,
+    "package": "پایش و آزمون",
+    "source": "https://www.skills.sh/proffesor-for-testing/agentic-qe/n8n-workflow-testing-fundamentals",
+    "skill": "n8n-workflow-testing-fundamentals"
+  }
+]

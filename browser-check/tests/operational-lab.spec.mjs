@@ -42,6 +42,87 @@ const pendingId=async(page,kind)=>{
 };
 const release=async(page,id)=>page.evaluate(id=>window.operationalLab.release(id),id);
 const writes=page=>page.evaluate(()=>window.operationalLab.writes());
+
+test.describe('mobile RTL table interaction', () => {
+  test.use({hasTouch:true, isMobile:true});
+  test('native horizontal pan stays local and cancelled touch does not activate a row', async ({page, browserName}) => {
+    test.skip(browserName !== 'chromium', 'Touch sequences use the Chromium protocol');
+    const errors = await openLab(page,375);
+    await page.evaluate(() => document.fonts.ready);
+    const panel = page.locator('.table-wrap');
+    const action = page.locator('[data-row-action="PR-00109"]');
+    const status = page.locator('#row-status');
+    await panel.evaluate(el => el.scrollIntoView({block:'center'}));
+    const client = await page.context().newCDPSession(page);
+    const touch = (type,x,y) => client.send('Input.dispatchTouchEvent',{
+      type, touchPoints:x === undefined ? [] : [{x,y,id:1}]
+    });
+    const bounds = await panel.boundingBox();
+    const y = bounds.y + bounds.height / 2;
+    const start = await action.boundingBox();
+    expect(start.x).toBeLessThan(bounds.x);
+    // Drag toward the right to reveal inline-end. No programmatic scrollLeft.
+    for (let pass=0; pass<3; pass++) {
+      await touch('touchStart',bounds.x + 15,y);
+      for (let i=1;i<=8;i++) await touch('touchMove',bounds.x + 15 + i*(bounds.width-30)/8,y);
+      await touch('touchEnd');
+      if ((await action.boundingBox()).x >= bounds.x) break;
+    }
+    await expect(action).toBeInViewport({ratio:0.99});
+    await noRootOverflow(page);
+    await expect(status).toBeEmpty();
+    const box = await action.boundingBox();
+    const x = box.x + box.width/2, cy = box.y + box.height/2;
+    expect(await action.evaluate((el,[x,y])=>el.contains(document.elementFromPoint(x,y)),[x,cy])).toBe(true);
+    await action.evaluate(el => {
+      el.dataset.clicks = '0';
+      el.addEventListener('click', () => { el.dataset.clicks = String(Number(el.dataset.clicks)+1); });
+    });
+    await touch('touchStart',x,cy);
+    await expect(status).toBeEmpty();
+    await touch('touchCancel');
+    await expect(status).toBeEmpty();
+    await expect(action).toHaveAttribute('data-clicks','0');
+    await action.tap();
+    await expect(action).toHaveAttribute('data-clicks','1');
+    await expect(status).toHaveAttribute('data-record-id','PR-00109');
+    await action.press('Enter');
+    await expect(action).toHaveAttribute('data-clicks','2');
+    expect(await writes(page)).toBe(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+for (const width of [320, 1440]) {
+  test(`boundary fields keep RTL row actions reachable at ${width}px`, async ({page}) => {
+    const errors = await openLab(page, width);
+    const panel = page.locator('.table-wrap');
+    const cell = page.locator('[data-row-id="PR-00109"] td:nth-child(2)');
+    const original = await cell.textContent();
+    // Constrain the real scroll region independently of the desktop viewport.
+    await panel.evaluate(el => { el.style.maxInlineSize = '320px'; });
+    await page.evaluate(() => document.fonts.ready);
+    for (const name of [original, 'مُؤسّسهٔ پژوهش‌های بین‌رشته‌ای ' + 'Alpha'.repeat(20), original]) {
+      // Exercise rendered geometry only. Keep the fixture IDs and event handlers.
+      await cell.evaluate((el, value) => { el.textContent = value; }, name);
+      expect(await panel.evaluate(el => el.clientWidth <= 320 && el.scrollWidth > el.clientWidth)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await cell.evaluate(el => el.scrollHeight <= el.clientHeight + 1 &&
+        el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      const first = page.locator('[data-row-action="00072"]');
+      const second = page.locator('[data-row-action="PR-00109"]');
+      await first.click();
+      await expect(page.locator('#row-status')).toHaveAttribute('data-record-id','00072');
+      await page.keyboard.press('Tab');
+      await expect(second).toBeFocused();
+      await expect(second).toBeInViewport({ratio:0.99});
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#row-status')).toHaveAttribute('data-record-id','PR-00109');
+    }
+    expect(await writes(page)).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}
 const ignored=page=>page.evaluate(()=>window.operationalLab.ignored());
 async function evidence(page,name) {
   const dir=resolve(here,'../artifacts');
@@ -51,6 +132,52 @@ async function evidence(page,name) {
 async function noRootOverflow(page) {
   const m=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
   expect(m.s).toBeLessThanOrEqual(m.w+1);
+}
+
+for (const kind of ['list','picker']) {
+  test('OP-03 IME commits one Persian search in '+kind,async({page})=>{
+    const errors=await openLab(page,400);
+    if(kind==='picker'){
+      await page.locator('#tab-notes').click();
+      await page.locator('#open-picker').click();
+    }
+    const input=page.locator(kind==='picker'?'#picker-search':'#search');
+    const status=page.locator('#'+kind+'-status');
+    await expect(status).toHaveAttribute('data-state','ready');
+    const initial=await status.textContent();
+    await input.focus();
+    await hold(page,kind);
+    await input.evaluate(el=>{
+      el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+      el.value='۰۰۰';
+      el.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+    });
+    expect(await page.evaluate(()=>window.operationalLab.pending())).toEqual([]);
+    await expect(status).toHaveText(initial);
+    await input.evaluate(el=>{
+      el.value='۰۰۰۷۲';
+      el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:el.value}));
+      el.dispatchEvent(new InputEvent('input',{bubbles:true}));
+    });
+    const id=await pendingId(page,kind);
+    await expect(status).toHaveAttribute('data-state','loading');
+    await release(page,id);
+    await expect(status).toHaveAttribute('data-state','ready');
+    await expect(page.locator(kind==='picker'?'[data-picker-id]':'#rows tr')).toHaveCount(1);
+    await expect(page.locator(kind==='picker'?'[data-picker-id="00072"]':'[data-row-id="00072"]')).toBeVisible();
+    await expect(input).toHaveValue('۰۰۰۷۲');
+    await expect(input).toBeFocused();
+    if(kind==='picker'){
+      await page.keyboard.press('Escape');
+      await page.locator('#open-picker').click();
+      await expect(input).toHaveValue('');
+      await input.fill('۰۰۰۷۲');
+      await expect(page.locator('[data-picker-id]')).toHaveCount(1);
+      await expect(page.locator('[data-picker-id="00072"]')).toBeVisible();
+    }
+    expect(await writes(page)).toBe(0);
+    expect(errors).toEqual([]);
+  });
 }
 
 test('OP-03 invalid hidden tab is revealed and focused; notes survive and invalid submit does not write',async({page})=>{
@@ -66,10 +193,15 @@ test('OP-03 invalid hidden tab is revealed and focused; notes survive and invali
   expect(await writes(page)).toBe(0);
   await page.locator('#title').fill('درخواست نمونه');
   await expect(page.locator('#title-error')).toBeHidden();
+  await expect(page.locator('#form-status')).toBeEmpty();
   await expect(page.locator('#title')).not.toHaveAttribute('aria-describedby','title-error');
   await page.locator('#tab-notes').click();
   await expect(page.locator('#notes')).toHaveValue('یادداشت ساختگی برای آزمون');
   await page.locator('#submit-draft').click();
+  expect(await writes(page)).toBe(1);
+  await expect(page.locator('#form-status')).toContainText('دریافت شد');
+  await page.locator('#notes').fill('ویرایش پس از ارسال');
+  await expect(page.locator('#form-status')).toBeEmpty();
   expect(await writes(page)).toBe(1);
   expect(errors).toEqual([]);
 });
@@ -134,6 +266,26 @@ test('OP-07 stale picker response after close/reopen cannot replace current resu
   await expect(page.locator('[data-picker-id="00072"]')).toHaveCount(0);
   await page.locator('[data-picker-id="PR-00310"]').click();
   await expect(page.locator('#selected')).toHaveValue(/PR-00310/);
+});
+
+test('OP-07 returning to A keeps the new search when the earlier A response arrives', async ({page})=>{
+  await openLab(page);
+  const search = page.locator('#search');
+  await hold(page,'list');
+  await search.fill('00072');
+  const old = await pendingId(page,'list');
+  await page.locator('#scope').selectOption('B');
+  await expect(page.locator('[data-row-id="PR-00420"]')).toBeVisible();
+  await page.locator('#scope').selectOption('A');
+  await expect(page.locator('[data-row-id="00072"]')).toBeVisible();
+  await search.fill('PR-00310');
+  await expect(page.locator('[data-row-id="PR-00310"]')).toBeVisible();
+  await release(page,old);
+  await expect.poll(()=>ignored(page)).toBe(1);
+  await expect(search).toHaveValue('PR-00310');
+  expect(await rowIds(page)).toEqual(['PR-00310']);
+  await page.locator('[data-row-action="PR-00310"]').click();
+  await expect(page.locator('#row-status')).toHaveAttribute('data-record-id','PR-00310');
 });
 
 test('OP-01/07 scope change isolates drafts and rejects an old list response',async({page})=>{

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'; style-src 'self' file: 'unsafe-inline'">
+<title>هویت | آزمایشگاه ورود و دسترسی</title>
+<link rel="stylesheet" href="../assets/fonts/vazirmatn.css">
+<link rel="stylesheet" href="identity.css">
+<header><strong>هویت</strong><label>نمونه <select id="scene"></select></label>
+<label>طرح <select id="look"><option>ایوان</option><option>مدار شب</option><option>سپید</option></select></label>
+<button id="reset">شروع دوباره</button></header>
+<p class="hint">محیط آزمایشی است. فقط از داده‌های نمونه استفاده کنید.</p>
+<main id="box">
+<section id="panel" tabindex="-1">
+<h1>ورود به آفتاب</h1>
+<p>برای ورود از حساب آزمایشی استفاده کنید.</p>
+<label>شناسه یا موبایل<input id="loginId" autocomplete="username" dir="auto" value="آفتاب"></label>
+<label>رمز نمونه<input id="secret" type="password" dir="ltr" autocomplete="current-password" value="Demo-125"></label>
+<button id="reveal">نمایش رمز</button>
+<button id="enter">ورود</button>
+</section>
+</main>
+<p role="status" id="status"></p>
+<script src="identity.js"></script>
+</html>

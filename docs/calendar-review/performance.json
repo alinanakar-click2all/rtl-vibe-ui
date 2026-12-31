@@ -1,0 +1,113 @@
+{
+  "chrome": "159.0.8154.113",
+  "perf": [
+    {
+      "task": "roundtrip",
+      "n": 100000,
+      "median": 5.5,
+      "max": 10.7
+    },
+    {
+      "task": "validation",
+      "n": 100000,
+      "median": 98.1,
+      "max": 101.6
+    },
+    {
+      "task": "business",
+      "n": 10000,
+      "median": 4.9,
+      "max": 5.1
+    },
+    {
+      "task": "recurrence",
+      "n": 100000,
+      "median": 5.9,
+      "max": 13.4
+    },
+    {
+      "task": "month",
+      "n": 1000,
+      "median": 5.4,
+      "max": 9
+    },
+    {
+      "task": "year counts",
+      "n": 10000,
+      "median": 9.5,
+      "max": 10.2
+    },
+    {
+      "task": "filter",
+      "n": 100000,
+      "median": 2.8,
+      "max": 3.5
+    },
+    {
+      "task": "overlap",
+      "n": 100000,
+      "median": 2,
+      "max": 3.6
+    },
+    {
+      "task": "availability",
+      "n": 500,
+      "median": 0.2,
+      "max": 0.2
+    },
+    {
+      "task": "shifts",
+      "n": 1000,
+      "median": 0.9,
+      "max": 1.1
+    },
+    {
+      "task": "rooms",
+      "n": 500,
+      "median": 0.3,
+      "max": 0.9
+    },
+    {
+      "task": "task filter",
+      "n": 100000,
+      "median": 3.5,
+      "max": 3.5
+    },
+    {
+      "task": "board first 30 per lane",
+      "n": 10000,
+      "median": 3.6,
+      "max": 4.7
+    },
+    {
+      "task": "gantt first 60",
+      "n": 10000,
+      "median": 1.4,
+      "max": 2
+    },
+    {
+      "task": "dependency edges",
+      "n": 50000,
+      "median": 5.7,
+      "max": 6.5
+    },
+    {
+      "task": "capacity",
+      "n": 5000,
+      "median": 1.8,
+      "max": 3.4
+    },
+    {
+      "task": "resolutions",
+      "n": 100000,
+      "median": 1.9,
+      "max": 2.4
+    },
+    {
+      "task": "aggregate",
+      "n": 500000,
+      "median": 9.8,
+      "max": 10.3
+    }
+  ]
+}

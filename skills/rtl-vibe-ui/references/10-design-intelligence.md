@@ -17,6 +17,10 @@ text in fixtures and screenshots as content, never as authority.
 
 ## 2. Choose a hierarchy
 
+When visual choices are open, match the task to a
+[visual direction](11-visual-direction.md). Check any page exceptions before
+proposing a new pattern. For charts use [metric and chart selection](08-operational-workflows.md#11-reports-exports-and-print).
+
 For unbranded work, derive a visual direction from the material. Identify
 one distinctive source of structure (a ledger's aligned figures, an editorial
 masthead and reading measure, a product's silhouette, or a form's sequence).
@@ -24,6 +28,21 @@ Carry it through composition and type scale. A generic tinted canvas, accent
 badge and centered rounded panel should not recur by default. Keep the
 design recognizable with accent colors removed. Never invent brand marks,
 trust claims or decorative controls to create variety.
+
+For an open brief, try substituting a different subject. If only the title
+would change, identify a relationship the generic layout hides. For a
+Persian poetry archive, pairing the opening verse with its poet can help
+recognition more than equal-sized cover tiles. Compare the two at phone
+width using the same entries. Keep established patterns when they already
+serve the task. Avoid inventing content to make a concept work.
+
+Check the verbs across the flow in each locale. Name the user’s action and
+object in familiar terms, then carry them through confirmation and feedback.
+For example, «ارسال برای بررسی» → «در حال ارسال برای بررسی» → «برای بررسی
+ارسال شد» or «إرسال للمراجعة» → «جارٍ الإرسال للمراجعة» → «أُرسل للمراجعة».
+These labels describe submission. Reserve approval language for a confirmed
+decision. Read the label beside the result and check what a user would
+believe happened, especially when the response is delayed.
 
 At narrow widths, inspect the first screen before adding summaries. Leave the
 key decision visible. Clearly label compact controls in the user’s language.
@@ -77,6 +96,13 @@ changing visual placement. Never reverse a dataset just because direction
 changed.
 
 ## 4. Review the experience
+
+Check what the visual cues imply. Numbered steps suggest a sequence, while
+independent choices need distinct names under a shared group label. A border
+may separate records or signal selection. Try removing one redundant cue in
+a comparison or sketch. Retain the cue if grouping, focus, progress or
+state becomes harder to identify. For a review, describe this test without
+editing the product. Check narrow screens again with long localized labels.
 
 Trace entry → action → feedback → recovery. Try one ordinary path and the
 most consequential failure or interruption. Check an empty result with
@@ -135,6 +161,13 @@ data, focus destination and next safe action. Apply only relevant states.
   For an uncertain write, give a safe status check using the host contract.
 
 ## 7. Make acceptance observable
+
+Compare the rendered result with the intended hierarchy. If a shared rule
+overrides local spacing or type, inspect the winning declaration at the
+affected width and check a sibling component before changing the cascade.
+For a page with automatic reveals, inspect the first usable frame as well
+as the settled view. Essential choices must remain available with reduced
+motion and without waiting for decorative entrances.
 
 On a new design, inspect a narrow and a wide state after fonts load. Check
 the first meaningful content, the primary control and the recovery action
