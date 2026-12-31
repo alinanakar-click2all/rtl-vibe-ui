@@ -130,9 +130,11 @@ function dateKey(x){
 function line(id){return {id,item:'',qty:'۱',price:'',discount:'۰'}}
 function fresh(){return {v:{},lines:[line(1)],seq:1,state:0,rev:0,logs:[],finance:false}}
 // Snapshot of simulated sales capabilities, never an authorization source.
-const salesView=new URLSearchParams(location.search).get('demoSales');
+const snapshot=new URLSearchParams(location.search);
+const salesView=snapshot.get('demoSales');
 const permits=i=>salesView===null||(/^[01]{5}$/.test(salesView)&&salesView[i]==='1');
-const key='rtl-vibe:forms-v1'+(salesView===null?'':':identity');
+// Never adopt drafts from the old shared identity slot.
+const key='rtl-vibe:forms-v1'+(salesView===null?'':':identity:'+JSON.stringify([snapshot.get('demoScope'),salesView]));
 if(salesView!==null){
  $('role').options[1].disabled=!permits(2);
  $('role').options[2].disabled=true;
@@ -209,7 +211,8 @@ function canEdit(){return permits(1)&&[0,4].includes(doc().state)&&!$('role').se
 function panel(){
  const d=doc(),r=$('role').selectedIndex;
  const item=d.lines[0];
- $('reportDemo').hidden=!(index===2&&d.state===3&&d.v.buyer===sample.buyer&&d.v.start===sample.start&&d.lines.length===1&&item.item==='سفال لعاب‌دار'&&scaled(item.qty)===200n&&scaled(item.discount)===1000n&&norm(item.price)==='500000'&&net(item)===900000n);
+ const fullReport=permits(4)&&(!snapshot.has('demoScope')||snapshot.get('demoAccess')==='11');
+ $('reportDemo').hidden=!(fullReport&&index===2&&d.state===3&&d.v.buyer===sample.buyer&&d.v.start===sample.start&&d.lines.length===1&&item.item==='سفال لعاب‌دار'&&scaled(item.qty)===200n&&scaled(item.discount)===1000n&&norm(item.price)==='500000'&&net(item)===900000n);
  $('phase').textContent=stages[d.state]+' • نسخهٔ '+fa(d.rev);
  const path=[0,1,...(d.finance||index===6?[2]:[]),[4,5].includes(d.state)?d.state:3];
  $('route').innerHTML=path.map(s=>'<span aria-current="'+(s===d.state?'step':'false')+'">'+stages[s]+'</span>').join(' ');

@@ -34,7 +34,7 @@ function pathFor(p,value){
  return [0,1,...(value>a?[2]:[]),...(value>c?[3]:[]),...(value>b?[4]:[]),5];
 }
 function dueAt(start,hours,p){
- let day=start,m=8*60,left=hours*60;
+ let day=start,m=p.open,left=hours*60;
  for(let i=0;i<366;i++,day++){
   const h=work(p,day);if(!h)continue;
   if(left<=h*60)return day*1440+m+left;
@@ -42,11 +42,31 @@ function dueAt(start,hours,p){
  }
  throw RangeError('مهلت خارج از محدوده');
 }
+// The remaining SLA is measured by the same shifts used at creation.
+function shiftWindow(p,day){
+ const start=day*1440+p.open;
+ return [start,start+work(p,day)*60];
+}
+function afterPause(p,paused,resumed,due){
+ if(due<=paused)return due; // a breach stays a breach
+ let remaining=0;
+ for(let day=Math.floor(paused/1440);day<=Math.floor(due/1440);day++){
+  const [a,b]=shiftWindow(p,day);
+  remaining+=Math.max(0,Math.min(due,b)-Math.max(paused,a));
+ }
+ for(let day=Math.floor(resumed/1440);day<=Math.floor(resumed/1440)+366;day++){
+  const [a,b]=shiftWindow(p,day),start=Math.max(a,resumed);
+  if(start>=b)continue;
+  if(remaining<=b-start)return start+remaining;
+  remaining-=b-start;
+ }
+ throw RangeError('مهلت خارج از محدوده');
+}
 function sample(){
  const p=policyFor();p.closed=new Set(policy.closed);
  const entries=['خرید تجهیزات اداری','تمدید قرارداد پشتیبانی','پرداخت صورت‌وضعیت','مرخصی استحقاقی','تأمین اقلام انبار','گزارش مغایرت مالی','درخواست مأموریت','استعلام قیمت تجهیزات','تغییر سطح دسترسی','بررسی نامهٔ محرمانه'];
- const items=entries.map((name,i)=>({id:125+i,name,value:[185,90,120,0,45,20,5,85,0,10][i]*1000000,unit:['فناوری اطلاعات','حقوقی','مالی','منابع انسانی','انبار'][i%5],state:[0,0,2,1,0,7,5,4,0,0][i],owner:[0,0,2,1,null,2,0,5,0,5][i],private:i===9,creator:1,version:1,form:1,plan:plan(),votes:[],log:[],read:[],star:false,urgent:i<2,files:3,created:base*1440+480,due:i===1?base*1440+540:dueAt(base,policy.hours+i,p)}));
- return {items,p,clock:base*1440+600,delegate:null,disabled:[],commands:new Map(),published:plan(),draft:plan(),letters:[],serial:0,log:[],stage:0,notices:[],letter:{to:'مدیریت محترم شرکت نقش آبی',title:'سفارش تجهیزات اداری',body:'با سلام و احترام\nپیرو مصوبهٔ کمیتهٔ خرید، لطفاً شرایط تحویل تجهیزات اداری به مبلغ {مبلغ} تومان را تا {مهلت} اعلام کنید.',type:1,sign:0,revision:1},lines:[{name:'رایانه',count:4,price:40000000},{name:'نمایشگر',count:5,price:8000000}]};
+ const items=entries.map((name,i)=>({id:125+i,name,value:[185,90,120,0,45,20,5,85,0,10][i]*1000000,unit:['فناوری اطلاعات','حقوقی','مالی','منابع انسانی','انبار'][i%5],state:[0,0,2,1,0,7,5,4,0,0][i],owner:[0,0,2,1,null,2,0,5,0,5][i],private:i===9,creator:1,version:1,form:1,plan:plan(),votes:[],log:[],read:[],stars:[],urgent:i<2,files:3,created:base*1440+480,due:i===1?base*1440+540:dueAt(base,policy.hours+i,p)}));
+ return {items,p,clock:base*1440+600,delegate:null,disabled:[],commands:new Map(),published:plan(),draft:plan(),letters:[],serial:0,log:[],stage:0,notices:[],letter:{to:'مدیریت محترم شرکت نقش آبی',title:'سفارش تجهیزات اداری',body:'با سلام و احترام\nلطفاً شرایط تحویل تجهیزات اداری به مبلغ {مبلغ} تومان را تا {مهلت} اعلام کنید.',type:1,sign:0,revision:1},lines:[{name:'رایانه',count:4,price:40000000},{name:'نمایشگر',count:5,price:5000000}]};
 }
 const total=d=>d.lines.reduce((a,x)=>a+x.count*x.price,0);
 const delegated=(d,u)=>u===6&&d.delegate>d.clock&&!d.disabled.includes(0);
@@ -71,10 +91,16 @@ function command(d,id,u,version,op,arg='',key=id+'/'+u+'/'+version+'/'+op){
  }else if(op==='fix'){
   if(x.state!==1||x.creator!==u||!Number.isSafeInteger(arg)||arg<0)return 'اصلاح مجاز نیست';
   x.before=x.value;x.value=arg;x.form++;x.state=0;x.owner=0;x.votes=[];x.signed=false;
+  if(x===d.items[0]){
+   d.lines=d.lines.filter(v=>!v.adjustment);
+   const difference=arg-total(d);
+   if(difference)d.lines.push({name:'تعدیل مبلغ درخواست',count:1,price:difference,adjustment:true});
+   revokeDraft(d);
+  }
  }else if(op==='withdraw'){
   if(u!==x.creator||x.state!==0)return 'بازپس‌گیری مجاز نیست';x.state=1;x.owner=u;
  }else if(op==='resume'){
-  if(x.state!==7||u!==0)return 'ادامه مجاز نیست';x.state=x.prior??0;x.due+=d.clock-(x.pause??d.clock);x.owner=x.priorOwner??0;
+  if(x.state!==7||u!==0)return 'ادامه مجاز نیست';x.state=x.prior??0;x.due=afterPause(d.p,x.pause??d.clock,d.clock,x.due);x.owner=x.priorOwner??0;
  }else{
   if(!eligible(d,x,u))return 'اختیار معتبر نیست';
   if(op==='approve'){
@@ -107,15 +133,32 @@ function advance(d,min){
   x.escalated=true;d.notices.push('پیگیری مدیر • '+x.id);
  }
 }
+function revisionKey(d,l){
+ const x=d.items[0];
+ return JSON.stringify([x.id,x.form,x.value,x.plan.version,d.lines,l.revision,l.type,l.to,l.title,renderText(d,l.body)]);
+}
+function revokeDraft(d){
+ if(!d.letter.number){d.letter.sign=0;delete d.letter.approvedKey}
+}
+function endorse(d){
+ const l=d.letter;
+ if(l.number||d.items[0].value!==total(d))return false;
+ const key=revisionKey(d,l);
+ if(l.approvedKey!==key)revokeDraft(d);
+ l.approvedKey=key;l.sign=Math.min(2,l.sign+1);return true;
+}
 function number(d,l){
- if(l.number||l.sign<2)return false;
+ if(l!==d.letter||l.number||l.sign!==2)return false;
+ if(l.approvedKey!==revisionKey(d,l)||d.items[0].value!==total(d)){revokeDraft(d);return false}
+ l.lines=structuredClone(d.lines);
+ delete l.approvedKey;
  l.body=renderText(d,l.body);
  l.number=policy.prefix+'/'+parts(base)[0]+'/'+String(++d.serial).padStart(4,'0');
- d.letters.push({...l});return true;
+ d.letters.push(structuredClone(l));return true;
 }
 function replaceLetter(d,data){
  const l=d.letter;if(l.number)return false;
- Object.assign(l,data);l.revision++;l.sign=0;return true;
+ Object.assign(l,data);l.revision++;revokeDraft(d);return true;
 }
 function renderText(d,body){
  const dict={'مهلت':fa(jal(addWork(d.p,base,3))),'شماره':d.letter.number||'۱۲۵','موضوع':d.letter.title,'نام':d.letter.to,'مبلغ':d.items[0].value.toLocaleString('fa-IR')};

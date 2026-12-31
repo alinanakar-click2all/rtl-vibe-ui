@@ -99,7 +99,10 @@ function stamp(minute,zone='Asia/Tehran'){
  return new Date(guess).toISOString().replace(/[-:]/g,'').replace('.000','');
 }
 function ics(x){
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gahyar//Local Demo//FA','BEGIN:VEVENT','UID:purchase-'+x.start+'@example.invalid','DTSTAMP:20260401T000000Z','DTSTART:'+stamp(x.start),'DTEND:'+stamp(x.end),'SUMMARY:کمیته خرید','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const key=x.uid??(x.id!=null?'event-'+encodeURIComponent(String(x.id))+'@example.invalid':(x.uid=crypto.randomUUID()+'@example.invalid'));
+ if(/[\r\n]/.test(key))throw Error('شناسهٔ نامعتبر');
+ const summary=(x.title||'کمیته خرید').replace(/([\\;,])/g,'\\$1').replace(/\r\n?|\n/g,'\\n');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gahyar//Local Demo//FA','BEGIN:VEVENT','UID:'+key,'DTSTAMP:20260401T000000Z','DTSTART:'+stamp(x.start),'DTEND:'+stamp(x.end),'SUMMARY:'+summary,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
 }
 function readEvent(s){
  const lines=s.replace(/\r?\n[ \t]/g,'').split(/\r?\n/);

@@ -53,7 +53,7 @@ thead{background:#16414b;color:white}tbody th{white-space:nowrap}
 .diff{background:#fff1d2}small{display:block}
 #changes,#reason{background:#e7f4ef;padding:14px;border-radius:12px;margin:12px 0}
 a{display:inline-block;color:#075d56;padding:6px}
-#status{position:sticky;bottom:10px;width:fit-content;margin:18px auto;background:#183c46;color:white;border-radius:12px}
+#status{width:fit-content;max-width:100%;overflow-wrap:anywhere;margin:12px auto;background:#183c46;color:white;border-radius:12px}
 #status:not(:empty){padding:12px 20px}
 @media(max-width:800px){
  .auth{display:flex;flex-direction:column-reverse;min-height:0}

@@ -108,8 +108,10 @@ function explain(u){
 }
 function workspace(){
  const u=users[account],can=id=>decide(u,id,order||{})[0];
- const sales='?demoSales='+[0,1,2,5,10].map(id=>Number(can(id))).join('');
  const flags='?demoAccess='+[13,14].map(id=>Number(can(id))).join('');
+ // Partition local fixtures by synthetic IDs. URL flags never authorize server data.
+ const sales='?demoSales='+[0,1,2,5,10].map(id=>Number(can(id))).join('')+
+  '&demoScope='+[org,branch,account].join('-')+'&demoAccess='+flags.slice(-2);
  return pick('شرکت','org',config.organization,org)+pick('شعبه','branch',config.branches,branch)+pick('دید کاربر نمونه','actor',users.map(x=>x.name+' / '+roles[x.role]),account)+
  '<h2>فروش نمونه</h2>'+(!session||!u.active?'دسترسی ندارید':(can(0)?'<p>'+(order?'سند ۰۰۱۲۵ / '+(order.done?'تأیید شده':'در انتظار تأیید'):'بدون سند')+'</p>':'')+
  (!order&&can(1)?btn('submitOrder','ثبت فاکتور ۱۲۵٬۰۰۰ تومانی'):'')+

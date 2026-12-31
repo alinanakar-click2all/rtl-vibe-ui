@@ -44,3 +44,43 @@ footer{margin-top:auto;border-top:1px solid #adc1cb;padding-top:2mm;text-align:c
  article:last-child{break-after:auto}
  tr,.total,.sign{break-inside:avoid}
 }
+/* Studio controls and paper stay separate so preview and print use identical geometry. */
+@media screen{
+ body{background:#e8eef1}
+ header strong{display:flex;gap:10px;align-items:center}
+ header strong::before{content:"";width:16px;height:21px;border:1px solid #e6faf5;border-radius:2px;background:linear-gradient(#8ee4ca 0 3px,transparent 3px 7px,#e6faf5 7px 8px,transparent 8px 11px,#e6faf5 11px 12px,transparent 12px);box-shadow:3px 3px 0 #518e8a}
+ aside{border-inline-end:1px solid #c7d4da}
+ aside h2{display:flex;align-items:center;gap:10px}
+ aside h2::after{content:"";height:1px;flex:1;background:#c7d4da}
+ aside label{font-weight:550;margin-bottom:10px}
+ aside select,aside input{border-color:#8194a0;font-weight:400;background:#fcfdff}
+ aside label:has([type=checkbox]){min-height:32px;display:flex;align-items:center;gap:6px;cursor:pointer;margin:0}
+ aside input[type=checkbox]{width:17px;height:17px;margin:0}
+ aside a{display:block;border-top:1px solid #c7d4da;padding-top:12px;margin-top:12px}
+ .pair label{min-width:0}
+ section{background-image:radial-gradient(#bacbd4 .8px,transparent .9px);background-size:16px 16px}
+ nav{background:#e8eef1;border-bottom:1px solid #becdd6;margin-bottom:10px;padding-block:12px}
+ nav output{font-variant-numeric:tabular-nums}
+ #view{scrollbar-color:#617b89 #dce5eb}
+ #view:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9a3800;outline-offset:2px}
+ header button:focus-visible{outline-color:#ffd390}
+ article{box-shadow:0 1px 3px #18384033,0 8px 22px #19324414}
+}
+@media screen and (max-width:740px){
+ header{padding:10px 12px}
+ header strong{font-size:17px}
+ header button{padding-inline:6px;min-height:40px}
+ aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:10px 14px}
+ aside h2,aside .pair,aside #options,aside a,aside #fee{grid-column:1/-1}
+ aside label,aside h2{margin:0}
+ aside #fee:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+ #fee #tax{width:46%;margin:0}
+ aside a{margin:0;padding-top:6px}
+ aside select,aside input{font-size:16px;padding:6px 4px;max-width:100%;min-width:0}
+ aside #options:not([hidden]){display:grid;gap:6px}
+ #info{font-size:14px}
+ nav{padding-block:8px}
+}
+@media screen and (max-width:365px){
+ header strong::before{display:none}
+}
