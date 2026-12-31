@@ -354,7 +354,8 @@ function lookup(b){opener=b;$('query').value='';find();$('lookup').showModal()}
 $('query').oninput=e=>{if(!e.isComposing)find()};
 $('query').onkeydown=e=>{if(e.key==='ArrowDown'&&!e.isComposing)$('results').querySelector('button')?.focus()};
 $('cancel').onclick=()=>$('lookup').close();
-$('lookup').onclose=()=>opener.focus();
+// Native dialog.close() restores the opener synchronously. An asynchronous
+// close listener would steal focus back after the next Shift+Tab.
 $('conflict').onclick=()=>{
  $('diff').textContent='توضیح قبلی خالی بود. مقدار محلی «'+(doc().v.note||'خالی')+'» و مقدار پیشنهادی همکار «نیاز به بازبینی» است.';
  $('merge').showModal();
