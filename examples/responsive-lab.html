@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقش | آزمایشگاه واکنش‌گرایی فارسی</title>
+<link rel="stylesheet" href="../assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box;min-inline-size:0}
+[hidden]{display:none!important}
+body{margin:0;background:#e7eae7;color:#172f33;font:1rem/1.8 Vazirmatn,Tahoma,sans-serif}
+header{background:#16373c;color:white;padding:1rem 4vw}
+h1,h2,p,h3{margin:0}
+h1{font-size:1.2rem}
+.tools,.row{display:flex;align-items:center;gap:.65em;flex-wrap:wrap}
+.tools{margin-top:.6rem}
+input,select,button{font:inherit;border:1px solid #809393;border-radius:.55em;padding:.4em .75em;min-height:46px;max-width:100%;color:#18353b;background:white}
+input[type=checkbox]{min-height:0;width:1.2em;height:1.2em;vertical-align:middle}
+button,select,label{cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px #da8646}
+:focus-visible{outline:3px solid #cb6d13;outline-offset:2px}
+#report{color:#b6e9df;margin-top:.7em}
+#rail{overflow:auto;padding:1rem 0}
+#device{margin:auto;position:relative;max-width:100%;background:#efdcca;box-shadow:0 8px 28px #18353b25}
+#view{container:shop / inline-size;overflow:auto;height:100%;background:#fffbf4;color:#1c3838;overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding:1em}
+#view.dark{background:#142c30;color:#fff4de;--muted:#c2d5d0;--primary:#ffd39a;--on:#182e31;--line:#65787a}
+#view :is(button,input,select){font-size:1em}
+main{max-width:68em;margin:auto;padding:clamp(.85em,4cqi,2.3em)}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line,#ced6ce);padding-bottom:.7em;margin-bottom:1em}
+nav strong{font-size:1.65em}
+small{color:var(--muted,#4c6262)}
+#find{flex:1 1 12em}
+#filter{flex:1 1 8em}
+#product{margin-block:1em;display:grid;gap:1.5em;align-items:center}
+svg{width:100%;display:block;border-radius:48% 48% .7em .7em;max-height:26em}
+h2{font-size:clamp(1.5em,4.8cqi,2.6em);line-height:1.45}
+.price{font-weight:bold;font-size:1.2em;margin:.55em 0}
+.primary{background:var(--primary,#175652);color:var(--on,white);border:none;font-weight:700;width:100%;margin-block:.6em}
+#view label{display:block;margin:.6em 0 .25em}
+#view form :is(input,select){width:100%}
+#view form{max-width:38em;margin:auto}
+#view form p{padding:.7em 0;border-bottom:1px solid var(--line,#ced6ce)}
+summary{cursor:pointer;padding:.6em 0;min-height:46px}
+@container shop (min-width:40em){#product{grid-template-columns:1fr 1fr;gap:5%}}
+#map{pointer-events:none;position:absolute;inset:0;background:radial-gradient(circle at var(--side) 100%,#00996255 0 30%,#f6a32f55 30% 55%,#b41d1930 55%);z-index:1}
+#keys{text-align:center;color:#47372b;padding:1em}
+#view.debug :is(button,input,select,summary){outline:2px dashed #c45613;outline-offset:-2px}
+@media(max-width:38rem){header{padding:.6rem 1rem}.tools{gap:.45rem}#rail{padding:0}}
+</style>
+<header>
+<h1>آزمایشگاه واکنش‌گرایی فارسی</h1>
+<div class="tools">
+<select id="widths" aria-label="عرض نمونه"><option value="0">عرض خودکار</option></select>
+<button id="rotate">چرخش</button>
+<button id="direction">RTL ⇄ LTR</button>
+<select id="scale" aria-label="اندازهٔ متن"><option value="1">متن ۱۰۰٪</option><option value="1.5">۱۵۰٪</option><option value="2">۲۰۰٪</option></select>
+<select id="reach" aria-label="نقشهٔ تقریبی دسترسی"><option value="">بدون نقشه</option><option value="right">شست راست</option><option value="left">شست چپ</option></select>
+<label><input type="checkbox" id="theme">تیره</label>
+<label><input type="checkbox" id="keyboard">کیبورد فرضی</label>
+<label><input type="checkbox" id="inset">حاشیهٔ امن</label>
+<label><input type="checkbox" id="debug">هدف لمس</label>
+</div>
+<p id="report" role="status"></p>
+<small id="legend" hidden style="color:white">فاصلهٔ فرضی از گوشهٔ پایین، سبز نزدیک، زرد میانی و قرمز دور است. نقشه برای مقایسهٔ چیدمان است.</small>
+</header>
+<div id="rail"><div id="device">
+<div id="view"><main>
+<nav aria-label="فروشگاه"><strong>✳ نقش</strong><small>چاپ هنری • خرید آزمایشی</small></nav>
+<section id="catalog">
+<div class="row">
+<input id="find" type="search" placeholder="جست‌وجوی اثر یا کد" aria-label="جست‌وجو" enterkeyhint="search">
+<select id="filter" aria-label="دسته"><option value="">همهٔ آثار</option><option value="nature">طبیعت</option><option value="city">شهر</option></select>
+</div>
+<p id="empty" role="status" hidden>اثری پیدا نشد. جست‌وجو یا دسته را تغییر دهید.</p>
+<article id="product">
+<svg viewBox="0 0 400 390" role="img" aria-label="تصویرسازی سروهای سبز کنار دریاچه و خورشید نارنجی">
+<defs><g id="tree"><path fill="#104746" d="M0 0Q-30 -22 0 -166Q30 -22 0 0"/><path stroke="#dfb975" stroke-width="2" d="M0 14V-116M0 -30l9 -13M0 -60l-7 -11"/></g></defs>
+<path fill="#f5d2a3" d="M0 0h400v390H0z"/><circle cx="232" cy="122" r="62" fill="#df6336"/>
+<path fill="#cd8260" d="M0 215L89 112l100 88 98 -61 113 77v80H0"/>
+<path fill="#9a5550" d="M0 193l78 -33 133 65 151 -63 38 36v60H0"/>
+<path fill="#428382" d="M0 224H400V390H0"/>
+<path stroke="#f9d397" stroke-width="4" stroke-linecap="round" d="M185 236h92m-77 12h63m-47 12h34m-50 12h39m-19 12h33m-38 12h14"/>
+<path fill="#173d40" d="M0 229Q108 239 315 390H0M400 224Q361 227 260 290L400 280"/>
+<use href="#tree" transform="translate(85 237)"/><use href="#tree" transform="translate(124 255) scale(.7)"/><use href="#tree" transform="translate(347 248) scale(.84)"/>
+<path fill="none" stroke="#303b38" stroke-width="3" d="M155 77q9 -4 16 4q3 -10 14 -11m-54 29q9 -4 16 4q3 -10 14 -11"/>
+<path fill="#efac62" d="M0 328Q120 375 400 311V390H0"/>
+<path fill="#b75539" d="M0 355Q186 400 400 325V390H0"/>
+</svg>
+<div><small>مجموعهٔ طبیعت　<bdi dir="ltr">NK-0012</bdi></small>
+<h2 tabindex="-1" id="name">سروهای دریاچه</h2>
+<p class="price">۴۸۰٬۰۰۰ تومان</p>
+<details id="detail"><summary>مشخصات چاپ</summary>چاپ مات روی کاغذ بافت‌دار، ۳۰ × ۴۰ سانتی‌متر، بدون قاب</details>
+<label for="paper">رنگ حاشیه</label><select id="paper"><option>کرم</option><option>سفید</option></select>
+<button id="add" class="primary">افزودن به سبد و ادامه</button>
+</div></article></section>
+<form id="checkout" hidden>
+<h2 tabindex="-1">ارسال سفارش</h2><p id="line"></p>
+<label for="address">نشانی آزمایشی</label>
+<input id="address" placeholder="مثلاً خیابان نمونه، پلاک ۱۲" required autocomplete="off" enterkeyhint="next" pattern=".*\S.*">
+<label for="shipping">روش ارسال</label>
+<select id="shipping"><option value="0">دریافت حضوری • رایگان</option><option value="50000">پست • ۵۰٬۰۰۰ تومان</option></select>
+<p id="total" aria-live="polite"></p>
+<button id="submit" class="primary">ثبت سفارش آزمایشی</button>
+<button type="button" id="back">ویرایش کالا</button>
+</form>
+<section id="done" hidden><h2 tabindex="-1">سفارش آزمایشی ثبت شد</h2>
+<p id="receipt"></p><p>اطلاعاتی ارسال نشد.</p>
+<button id="return" class="primary">بازگشت به آثار</button></section>
+</main></div>
+<div id="keys" hidden>فضای شبیه‌سازی‌شدهٔ کیبورد</div>
+<div id="map" hidden></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id), view=$('view'), device=$('device');
+const fa=n=>n.toLocaleString('fa-IR');
+for(const w of [320,360,375,390,412,430,600,768,1024,1280,1440,1920,2560]){
+  $('widths').add(new Option(fa(w)+' px',w));
+}
+let rotated=false;
+function layout(){
+  let w=+$('widths').value||document.documentElement.clientWidth;
+  let h=+$('widths').value?(w<600?844:w<1000?1024:900):innerHeight;
+  if(rotated)[w,h]=[h,w];
+  device.style.maxWidth='none';
+  device.style.width=w+'px';
+  device.style.height=h+'px';
+  const keys=$('keyboard').checked?Math.min(290,Math.floor(h*.4)):0;
+  $('keys').hidden=!keys;
+  $('keys').style.height=keys+'px';
+  view.style.height=h-keys+'px';
+  view.style.padding=$('inset').checked?'20px 8px 32px 16px':'0';
+  view.style.fontSize=$('scale').value+'rem';
+  view.classList.toggle('dark',$('theme').checked);
+  view.classList.toggle('debug',$('debug').checked);
+  $('map').hidden=$('legend').hidden=!$('reach').value;
+  $('map').style.setProperty('--side',$('reach').value);
+  audit();
+}
+function audit(){
+  const count=[...view.querySelectorAll('button,input,select,summary')].filter(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width && (r.width<44 || r.height<44);
+  }).length;
+  $('report').textContent=fa(view.clientWidth)+' × '+fa(view.clientHeight)+' پیکسل • سرریز افقی '+fa(view.scrollWidth-view.clientWidth)+' پیکسل • اهداف زیر ۴۴ پیکسل '+fa(count);
+}
+new ResizeObserver(audit).observe(view.querySelector('main'));
+$('widths').onchange=()=>{rotated=false;layout()};
+$('rotate').onclick=()=>{rotated=!rotated;layout()};
+$('direction').onclick=()=>{view.dir=view.dir==='ltr'?'rtl':'ltr';audit()};
+for(const id of ['scale','reach','theme','keyboard','inset','debug'])$(id).onchange=layout;
+window.addEventListener('resize',layout);
+view.addEventListener('focusin',e=>e.target.scrollIntoView({block:'nearest'}));
+function filter(){
+  const visible=$('filter').value!=='city' && 'سروهای دریاچه nk-0012'.includes($('find').value.trim().toLowerCase());
+  $('product').hidden=!visible;
+  $('empty').hidden=visible;
+}
+$('find').oninput=filter;
+$('filter').onchange=filter;
+function show(panel,focus){
+  for(const id of ['catalog','checkout','done'])$(id).hidden=id!==panel;
+  view.scrollTop=0;
+  (focus||$(panel).querySelector('h2')).focus();
+  audit();
+}
+function total(){
+  $('total').textContent='مبلغ نهایی '+fa(480000+Number($('shipping').value))+' تومان';
+}
+$('shipping').onchange=total;
+$('add').onclick=()=>{
+  $('line').textContent=$('name').textContent+' با حاشیهٔ '+$('paper').value+' • ۴۸۰٬۰۰۰ تومان';
+  total();show('checkout');
+};
+$('back').onclick=()=>show('catalog',$('add'));
+$('checkout').onsubmit=e=>{
+  e.preventDefault();
+  $('receipt').textContent=$('line').textContent+' • '+$('total').textContent;
+  $('checkout').reset();
+  show('done');
+};
+$('return').onclick=()=>show('catalog',$('find'));
+layout();
+</script></html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کاربرگ | آزمایشگاه فرم‌های فارسی</title>
+<link rel="stylesheet" href="../assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:1rem/1.8 Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+:root{--bg:#f1f4f7;--ink:#182f44;--paper:white;--line:#bccbd4;--main:#145b57;--soft:#e0f1ec;--error:#aa2c18;--sub:#526578}
+.dark{color-scheme:dark;--bg:#101c2a;--ink:#f6f9fa;--paper:#1a2e41;--line:#6c8394;--main:#94e6cb;--soft:#234a4b;--error:#ffb196;--sub:#cbdae1}
+header,main{padding:1.25rem max(1rem,(100% - 77rem)/2)}
+h1,h2,h3,p{margin:0}h1{font-size:1.55rem}h2{font-size:1.3rem}h3{font-size:1.03rem}
+.row,nav{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.spread{justify-content:space-between}
+main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(17rem,1fr);gap:1rem;align-items:start}
+section,aside,dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.85rem;padding:1rem}
+button,input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:.55rem;background:var(--paper);color:inherit;padding:.42rem .68rem;max-width:100%;min-height:46px}
+button,select,summary{cursor:pointer}
+button:hover{outline:1px solid var(--main)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #d78019;outline-offset:2px}
+input:not([type=checkbox]),textarea{width:100%}
+label{display:block}
+small,.sub{color:var(--sub)}
+fieldset{border:0;margin:0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.85rem;margin:1rem 0}
+.line{display:grid;grid-template-columns:1.5fr .75fr 1.35fr .7fr auto;align-items:end;gap:.6rem;padding:.8rem 0;border-block-start:1px solid var(--line)}
+.line output{grid-column:1/-1;color:var(--main)}
+[aria-invalid=true]{border:2px solid var(--error)}
+#err{color:var(--error);font-weight:700}
+.primary,[aria-current=true]{color:var(--paper);background:var(--main);border-color:transparent}
+summary{padding:.6rem 0;color:var(--main)}
+ol{padding-inline-start:1.4rem}
+#preview{max-height:13rem;overflow:auto}
+#preview p{border-bottom:1px solid var(--line)}
+#preview .bad{color:var(--error)}
+dialog{width:min(95%,30rem)}
+dialog::backdrop{background:#10203188}
+#results button{display:block;width:100%;margin:.35rem 0;text-align:start}
+#status{margin-block:.5rem;color:var(--main)}
+nav{margin-block-start:1rem}
+#history{font-size:.92rem}
+@media(max-width:56rem){main{grid-template-columns:1fr}}
+@media(max-width:42rem){.line{grid-template-columns:1fr 1fr}header,main{padding:.75rem}}
+header{background:#163a42;color:white;padding-block:.85rem}
+header small{color:#c2e3df;font-size:.9rem;font-weight:400;margin-inline-start:.65rem}
+header button{background:#214c55;border-color:#51818a}
+nav button{background:transparent;border-color:transparent}
+nav button[aria-current=true]{background:#a5ebd4;color:#123a3e;font-weight:bold}
+header button:hover{outline-color:#a5ebd4}
+#sum,#phase{background:var(--soft);color:var(--main);padding:.68rem .9rem;border-radius:.6rem;margin:.7rem 0}
+#total{font-size:1.25rem}
+#phase{border-inline-start:.32rem solid var(--main)}
+.line output{grid-column:2/-1;grid-row:2;text-align:end;font-weight:700}
+.line [data-pick]{grid-column:1;grid-row:2}
+.line [data-del]{color:var(--error)}
+.line{padding:.55rem 0}
+#route{font-size:.9rem;margin-block:.6rem;display:flex;gap:.3em;flex-wrap:wrap}
+#route span{padding:.25em .6em;background:var(--bg);border-radius:.4em}
+#route [aria-current=step]{color:var(--paper);background:var(--main)}
+#history{border-inline-start:2px solid var(--line)}
+aside h2{margin-bottom:.65rem}
+@media(max-width:42rem){
+ .line output{grid-column:1/-1;grid-row:auto}
+ .line [data-pick]{grid-row:auto;grid-column:auto}
+ .line{border:1px solid var(--line);padding:.6rem;border-radius:.75rem;margin:.6rem 0}
+ nav{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem}
+ nav button{border-color:#51818a}
+}
+</style>
+<header>
+<div class="row spread"><h1>کاربرگ <small>آزمایشگاه فرم‌های سازمانی</small></h1>
+<div class="row"><button id="theme" aria-pressed="false">تیره</button><button id="dir">RTL ⇄ LTR</button></div></div>
+<nav id="nav" aria-label="انتخاب فرم"></nav>
+</header>
+<main>
+<section>
+<div class="row spread"><h2 id="title"></h2><button id="sample">تکمیل با دادهٔ نمونه</button></div>
+<p class="sub">فقط دادهٔ ساختگی وارد کنید. پیش‌نویس در همین زبانه ذخیره می‌شود.</p>
+<form id="form" novalidate autocomplete="off">
+<fieldset id="editor"><div id="body"></div></fieldset>
+<p id="err" role="alert"></p><p role="status" id="status"></p>
+<div class="row spread"><button id="submit" type="submit" class="primary">ارسال برای بررسی</button><button type="button" id="conflict">آزمایش تعارض</button></div>
+</form>
+</section>
+<aside>
+<h2>کارتابل</h2>
+<label>نقش آزمایشی <select id="role"><option>درخواست‌دهنده</option><option>مدیر</option><option>مالی</option></select></label>
+<div id="queue" class="row"></div>
+<div id="phase"></div>
+<a hidden id="reportDemo" href="dashboard-lab.html#sample-invoice">مشاهدهٔ فروش نمونه در دیدبان و چاپ</a>
+<div id="route" role="group" aria-label="مسیر بررسی"></div>
+<button hidden id="again">سند نمونهٔ جدید</button>
+<div id="review" hidden>
+<label>علت رد یا اصلاح<input id="reason"></label>
+<div class="row"><button id="approve" class="primary">تأیید</button><button id="revise">اصلاح</button><button id="reject">رد</button></div>
+</div>
+<details open><summary>تاریخچهٔ سند</summary><ol id="history"></ol></details>
+<details id="settings"><summary>قواعد و شبیه‌سازی</summary>
+<label>سقف ارجاع خرید به مالی (تومان)<input id="limit" inputmode="numeric" value="1000000"></label>
+<label><input id="offline" type="checkbox"> قطع ارتباط</label>
+<label><input id="delay" type="checkbox"> پاسخ با تأخیر</label>
+<p class="sub">هزینه همیشه به مالی می‌رود. برای خرید بالاتر از سقف، تأیید مالی هم لازم است. قواعد فقط برای نمونه‌اند.</p></details>
+</aside>
+</main>
+<dialog id="lookup" aria-labelledby="lt"><h2 id="lt">انتخاب کالا</h2><label>نام یا کد<input id="query" type="search" autofocus></label><div id="results"></div><button id="cancel">انصراف</button></dialog>
+<dialog id="merge" aria-labelledby="mt"><h2 id="mt">دو نسخهٔ متفاوت</h2><p id="diff"></p><div class="row"><button id="mine">نگه‌داشتن مقدار من</button><button id="theirs">پذیرش تغییر همکار</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR');
+const norm=x=>String(x).trim().replace(/[۰-۹٠-٩]/g,d=>d.charCodeAt(0)%16);
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const names=['مشتری','پرسنل','فاکتور فروش','درخواست خرید','رسید انبار','مرخصی','ثبت هزینه','ورود گروهی'];
+const roles=['درخواست‌دهنده','مدیر','مالی'];
+const sample={name:'سارا پارسا',code:'۰۰۱۲۵',phone:'۰۹۰۰۰۰۰۰۰۰۰',company:'پژوهش نمونه',reg:'۰۰۲۳',dept:'توسعه',start:'۱۴۰۳/۱۲/۳۰',end:'۱۴۰۴/۰۱/۰۳',buyer:'شرکت نقش آبی',subject:'خرید تجهیزات',amount:'۲۵۰۰۰۰۰',barcode:'۰۰۸۲۱',qty:'۳',serial:'AB-001',center:'کارگاه',note:'نمونهٔ آموزشی',csv:'001,سفال,3\n002,چوب,۵'};
+const labels={name:'نام و نام خانوادگی',code:'کد شناسایی',phone:'شماره تماس',company:'نام شرکت',reg:'شماره ثبت',dept:'واحد سازمانی',start:'تاریخ شروع شمسی',end:'تاریخ پایان شمسی',buyer:'مشتری',subject:'موضوع',amount:'مبلغ (تومان)',barcode:'بارکد',qty:'تعداد',serial:'شماره سریال',center:'مرکز هزینه',note:'توضیح اختیاری'};
+const schema=[['name','code','phone'],['name','code','dept','start'],['buyer','start'],['subject','dept','amount'],['barcode','qty','serial'],['name','start','end'],['subject','center','amount'],[]];
+const calendar=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'});
+function dateKey(x){
+ const parts=norm(x).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+ if(!parts)return 0;
+ const [,y,m,d]=parts.map(Number);
+ if(y<1390||y>1420||m<1||m>12||d<1||d>31)return 0;
+ const approx=Date.UTC(y+621,2,20+(m-1)*30+Math.min(m-1,6)+d-1);
+ for(let t=approx-86400000;t<=approx+172800000;t+=86400000){
+  const p=Object.fromEntries(calendar.formatToParts(t).map(x=>[x.type,+x.value]));
+  if(p.year===y&&p.month===m&&p.day===d)return y*10000+m*100+d;
+ }
+ return 0;
+}
+function line(id){return {id,item:'',qty:'۱',price:'',discount:'۰'}}
+function fresh(){return {v:{},lines:[line(1)],seq:1,state:0,rev:0,logs:[],finance:false}}
+// Snapshot of simulated sales capabilities, never an authorization source.
+const salesView=new URLSearchParams(location.search).get('demoSales');
+const permits=i=>salesView===null||(/^[01]{5}$/.test(salesView)&&salesView[i]==='1');
+const key='rtl-vibe:forms-v1'+(salesView===null?'':':identity');
+if(salesView!==null){
+ $('role').options[1].disabled=!permits(2);
+ $('role').options[2].disabled=true;
+}
+let docs=names.map(fresh),index=2,token=0,pending=false,storage=true;
+try{const d=JSON.parse(sessionStorage.getItem(key));if(d?.docs?.length===8&&names[d.index]){docs=d.docs;index=d.index}}catch{storage=false}
+const doc=()=>docs[index];
+const money=n=>fa(n)+' تومان';
+function persist(){
+ try{sessionStorage.setItem(key,JSON.stringify({docs,index}));storage=true}catch{storage=false}
+ $('status').textContent=storage?'نسخهٔ محلی ذخیره شد.':'ذخیره در این مرورگر ممکن نیست.';
+}
+function field(k){
+ const numeric=['qty','barcode','code','reg','phone','amount'].includes(k);
+ return '<label>'+labels[k]+'<input id="'+k+'" data-field="'+k+'" value="'+esc(doc().v[k])+'" '+(numeric?'dir="ltr" inputmode="numeric"':'dir="auto"')+(['start','end'].includes(k)?' placeholder="۱۴۰۴/۰۱/۰۱"':'')+'></label>';
+}
+function active(){return index===0&&doc().v.type==='org'?['company','reg','phone']:schema[index]}
+function scaled(x){
+ const s=norm(x).replace('٫','.');
+ return /^\d+(\.\d{1,2})?$/.test(s)?BigInt(s.split('.')[0])*100n+BigInt(((s.split('.')[1]||'')+'00').slice(0,2)):null;
+}
+function net(l){
+ const q=scaled(l.qty),p=norm(l.price),d=scaled(l.discount);
+ if(!q||!/^\d+$/.test(p)||d==null||d>10000n)return null;
+ return (q*BigInt(p)*(10000n-d)+500000n)/1000000n;
+}
+function totals(changed){
+ let total=0n,ok=true;
+ for(const l of doc().lines){
+  const n=net(l);if(n==null)ok=false;else total+=n;
+  if(!changed||changed===l.id)$('out'+l.id).textContent=n==null?'مقدار را کامل کنید':money(n);
+ }
+ $('total').textContent=ok?money(total):'در انتظار تکمیل ردیف‌ها';
+}
+function invoice(){
+ return '<div class="row spread"><h3>اقلام فاکتور</h3><button type="button" id="add">＋ ردیف جدید</button></div>'+doc().lines.map(l=>'<div class="line" data-row="'+l.id+'">'+['item','qty','price','discount'].map((k,i)=>'<label>'+['شرح کالا','تعداد','فی (تومان)','تخفیف ٪'][i]+'<input id="'+k+l.id+'" data-key="'+k+'" value="'+esc(l[k])+'" '+(i?'dir="ltr" inputmode="decimal"':'dir="auto"')+'></label>').join('')+'<button type="button" data-del="'+l.id+'" aria-label="حذف ردیف '+l.id+'">حذف</button><output id="out'+l.id+'"></output><button type="button" data-pick="'+l.id+'">جست‌وجوی کالا</button></div>').join('')+'<div class="row spread" id="sum"><strong>جمع قابل پرداخت</strong><strong id="total"></strong></div><small>تعداد و تخفیف تا دو رقم اعشار، گرد کردن هر ردیف به نزدیک‌ترین تومان</small>';
+}
+function parseRows(raw){
+ const seen=new Set(),errors=[],preview=[];
+ const rows=raw.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ rows.forEach((s,i)=>{
+  const cols=s.split(s.includes('\t')?'\t':',').map(x=>x.trim());
+  const id=norm(cols[0]),bad=cols.length!==3||s.includes('"')||!id||!cols[1]||!scaled(cols[2])||seen.has(id);
+  if(bad)errors.push(i+1);else seen.add(id);
+  if(i<8)preview.push({s,bad});
+ });
+ return {errors,preview,count:rows.length};
+}
+function preview(){
+ const {errors,preview,count}=parseRows(doc().v.csv||'');
+ $('preview').innerHTML='<strong>'+fa(count)+' ردیف • '+fa(errors.length)+' خطا</strong>'+preview.map((r,i)=>'<p class="'+(r.bad?'bad':'')+'">'+fa(i+1)+' · '+esc(r.s)+(r.bad?' • خطا':'')+'</p>').join('');
+ return errors;
+}
+function draw(){
+ const v=doc().v;
+ $('title').textContent=names[index];
+ [...$('nav').children].forEach((b,i)=>b.setAttribute('aria-current',i===index));
+ $('body').innerHTML=(index===0?'<label>نوع مشتری <select id="type" data-field="type"><option value="person">حقیقی</option><option value="org" '+(v.type==='org'?'selected':'')+'>حقوقی</option></select></label>':'')+
+ '<div class="grid">'+active().map(field).join('')+'</div>'+
+ (index===2?invoice():'')+
+ (index===7?'<label>فایل متنی CSV یا TSV<input type="file" id="file" accept=".csv,.tsv"></label><label>کد، نام، تعداد • بدون عنوان و نقل‌قول، با ویرگول انگلیسی یا Tab<textarea rows="5" id="csv" data-field="csv">'+esc(v.csv)+'</textarea></label><div id="preview"></div>':'')+
+ ([1,6].includes(index)?'<label>پیوست آزمایشی • فقط نمایش محلی<input id="attach" type="file" multiple></label><output id="files"></output>':'')+
+ (v.amount!=null||active().includes('amount')?'<output id="amountView"></output>':'')+
+ (index===7?'':field('note'));
+ refresh();panel();clearError();
+}
+function refresh(changed){
+ if(index===2)totals(changed);
+ if(index===7)preview();
+ if($('amountView'))$('amountView').textContent=/^\d+$/.test(norm(doc().v.amount||''))?money(BigInt(norm(doc().v.amount))):'';
+}
+const stages=['پیش‌نویس','بررسی مدیر','بررسی مالی','تأیید نهایی','نیازمند اصلاح','رد شده'];
+function canEdit(){return permits(1)&&[0,4].includes(doc().state)&&!$('role').selectedIndex&&!pending}
+function panel(){
+ const d=doc(),r=$('role').selectedIndex;
+ const item=d.lines[0];
+ $('reportDemo').hidden=!(index===2&&d.state===3&&d.v.buyer===sample.buyer&&d.v.start===sample.start&&d.lines.length===1&&item.item==='سفال لعاب‌دار'&&scaled(item.qty)===200n&&scaled(item.discount)===1000n&&norm(item.price)==='500000'&&net(item)===900000n);
+ $('phase').textContent=stages[d.state]+' • نسخهٔ '+fa(d.rev);
+ const path=[0,1,...(d.finance||index===6?[2]:[]),[4,5].includes(d.state)?d.state:3];
+ $('route').innerHTML=path.map(s=>'<span aria-current="'+(s===d.state?'step':'false')+'">'+stages[s]+'</span>').join(' ');
+ $('again').hidden=r!==0||![3,5].includes(d.state);
+ $('limit').disabled=pending||r!==0;
+ $('review').hidden=![1,2].includes(d.state)||r!==d.state;
+ $('editor').disabled=$('sample').disabled=$('submit').disabled=$('conflict').disabled=!canEdit();
+ $('conflict').hidden=index===7;
+ $('history').innerHTML=d.logs.map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>هنوز ارسالی ثبت نشده</li>';
+ $('queue').replaceChildren();
+ docs.forEach((x,i)=>{
+  if(r?x.state===r:x.state===4){
+   const b=document.createElement('button');b.textContent=names[i];b.onclick=()=>openForm(i);$('queue').append(b);
+  }
+ });
+}
+function clearError(){
+ $('err').textContent='';
+ document.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')});
+}
+function fail(id,message){
+ $('err').textContent=message;
+ if(id){$(id).setAttribute('aria-invalid','true');$(id).setAttribute('aria-describedby','err');$(id).focus()}
+ return false;
+}
+function validate(){
+ clearError();
+ const d=doc(),v=d.v;
+ for(const k of active()){
+  const a=norm(v[k]||'');
+  if(!a)return fail(k,labels[k]+' را وارد کنید.');
+  if(['start','end'].includes(k)&&!dateKey(a))return fail(k,'تاریخ معتبر شمسی بین سال‌های ۱۳۹۰ تا ۱۴۲۰ وارد کنید.');
+  if(['amount','qty'].includes(k)&&(!/^\d+$/.test(a)||!BigInt(a)))return fail(k,'عدد صحیح مثبت وارد کنید.');
+ }
+ if(index===5&&dateKey(v.end)<dateKey(v.start))return fail('end','پایان مرخصی پیش از شروع است.');
+ if(index===2)for(const l of d.lines){
+  if(!l.item.trim())return fail('item'+l.id,'کالا را تعیین کنید.');
+  if(net(l)==null)return fail((!scaled(l.qty)?'qty':!/^\d+$/.test(norm(l.price))?'price':'discount')+l.id,'تعداد مثبت، قیمت صحیح نامنفی و تخفیف بین صفر و صد لازم است.');
+ }
+ if(index===3&&!/^\d+$/.test(norm($('limit').value))){$('settings').open=true;return fail('limit','سقف نامعتبر است.')}
+ if(index===7){
+  if(!v.csv?.trim())return fail('csv','داده وارد کنید.');
+  const errors=preview();
+  if(errors.length)return fail('csv','خطا در ردیف‌های '+errors.slice(0,10).map(fa).join('، '));
+ }
+ return true;
+}
+function transition(next,reason=''){
+ if(!permits(next===1?1:2))return false;
+ const d=doc(),r=$('role').selectedIndex;
+ if($('offline').checked)return fail(null,'ارتباط قطع است. اقدامی ثبت نشد.');
+ if(!r){
+  if(next!==1||![0,4].includes(d.state))return false;
+  d.rev++;
+ }else if(r!==d.state||![4,5,r===1&&d.finance?2:3].includes(next))return false;
+ if([4,5].includes(next)&&!reason.trim())return fail('reason','علت تصمیم را وارد کنید.');
+ d.state=next;d.logs.push([new Date().toLocaleTimeString('fa-IR'),roles[r],stages[next],'نسخهٔ '+fa(d.rev),reason].filter(Boolean).join(' • '));
+ $('reason').value='';clearError();persist();panel();return true;
+}
+function invalidate(){token++;pending=false}
+function openForm(i){
+ invalidate();index=i;$('reason').value='';draw();persist();
+}
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>openForm(i);$('nav').append(b)});
+$('role').onchange=()=>{invalidate();$('reason').value='';$('status').textContent='';clearError();panel()};
+$('again').onclick=()=>{
+ if($('again').hidden)return;
+ if(!confirm('سند نمونه و تاریخچهٔ همین فرم جایگزین شود؟'))return;
+ docs[index]=fresh();openForm(index);
+};
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(!canEdit()||!validate())return;
+ const d=doc(),t=++token;
+ d.finance=index===6||(index===3&&BigInt(norm(d.v.amount))>BigInt(norm($('limit').value)));
+ pending=true;panel();$('status').textContent='در حال ارسال آزمایشی…';
+ setTimeout(()=>{if(t!==token)return;pending=false;$('status').textContent='';transition(1);panel()},$('delay').checked?900:30);
+};
+$('approve').onclick=()=>transition(doc().state===1&&doc().finance?2:3);
+$('reject').onclick=()=>transition(5,$('reason').value);
+$('revise').onclick=()=>transition(4,$('reason').value);
+$('reason').oninput=clearError;
+$('body').oninput=e=>{
+ const el=e.target;
+ if(!canEdit()||el.type==='file'||e.isComposing)return;
+ if(el.id==='csv')token++;
+ if(el.dataset.key)doc().lines.find(l=>l.id===+el.closest('.line').dataset.row)[el.dataset.key]=el.value;
+ else if(el.dataset.field)doc().v[el.dataset.field]=el.value;
+ clearError();
+ if(el.dataset.key)refresh(+el.closest('.line').dataset.row);
+ else if(index!==2)refresh();
+ persist();
+};
+$('body').onchange=async e=>{
+ const el=e.target;
+ if(el.id==='type'){doc().v.type=el.value;draw();$('type').focus();persist()}
+ if(el.id==='attach')$('files').textContent=Array.from(el.files,f=>f.name+' • '+fa(f.size)+' بایت').join('، ');
+ if(el.id==='file'&&el.files[0]){
+  const file=el.files[0],t=++token;
+  if(file.size>8000000)return fail('file','حد نمونه ۸ مگابایت است.');
+  try{
+   const text=await file.text();
+   if(t!==token||!canEdit())return;
+   $('csv').value=text;doc().v.csv=text;preview();persist();
+  }catch{if(t===token)fail('file','خواندن فایل ممکن نشد.')}
+ }
+};
+$('body').onclick=e=>{
+ if(!canEdit())return;
+ const b=e.target,d=doc();
+ if(b.id==='add'){d.lines.push(line(++d.seq));draw();$('item'+d.seq).focus();persist()}
+ if(b.dataset.del){
+  d.lines=d.lines.filter(l=>l.id!==+b.dataset.del);
+  if(!d.lines.length)d.lines.push(line(++d.seq));
+  draw();$('add').focus();persist();
+ }
+ if(b.dataset.pick)lookup(b);
+};
+$('sample').onclick=()=>{
+ if(!canEdit())return;
+ const d=doc();
+ for(const k of [...active(),index===7?'csv':'note'])if(!d.v[k])d.v[k]=sample[k];
+ if(index===2)d.lines.forEach((l,i)=>{if(!l.item)Object.assign(l,{item:i?'پارچهٔ دست‌باف':'سفال لعاب‌دار',price:'۵۰۰۰۰۰',qty:'۲',discount:'۱۰'})});
+ draw();persist();
+};
+const goods=Array.from({length:10000},(_,i)=>'P-'+String(i+1).padStart(5,'0')+' • '+['سفال','پارچه','چوب'][i%3]+' '+fa(i+1));
+function search(q){
+ const query=norm(q).toLowerCase();
+ return goods.filter(x=>norm(x).toLowerCase().includes(query)).slice(0,8);
+}
+let opener;
+function find(){
+ $('results').replaceChildren();
+ for(const name of search($('query').value)){
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{const input=$('item'+opener.dataset.pick);input.value=name;input.dispatchEvent(new Event('input',{bubbles:true}));$('lookup').close()};
+  $('results').append(b);
+ }
+ if(!$('results').children.length)$('results').textContent='نتیجه‌ای پیدا نشد.';
+}
+function lookup(b){opener=b;$('query').value='';find();$('lookup').showModal()}
+$('query').oninput=e=>{if(!e.isComposing)find()};
+$('query').onkeydown=e=>{if(e.key==='ArrowDown'&&!e.isComposing)$('results').querySelector('button')?.focus()};
+$('cancel').onclick=()=>$('lookup').close();
+$('lookup').onclose=()=>opener.focus();
+$('conflict').onclick=()=>{
+ $('diff').textContent='توضیح قبلی خالی بود. مقدار محلی «'+(doc().v.note||'خالی')+'» و مقدار پیشنهادی همکار «نیاز به بازبینی» است.';
+ $('merge').showModal();
+};
+$('mine').onclick=()=>$('merge').close();
+$('theirs').onclick=()=>{doc().v.note='نیاز به بازبینی';$('note').value=doc().v.note;persist();$('merge').close()};
+$('theme').onclick=()=>$('theme').setAttribute('aria-pressed',document.documentElement.classList.toggle('dark'));
+$('dir').onclick=()=>document.documentElement.dir=document.documentElement.dir==='rtl'?'ltr':'rtl';
+draw();
+</script></html>

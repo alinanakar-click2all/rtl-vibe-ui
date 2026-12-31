@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>گزارشگر | استودیوی چاپ فارسی</title>
+<link rel="stylesheet" href="../assets/fonts/vazirmatn.css">
+<link rel="stylesheet" href="report.css">
+<style id="paper"></style>
+<header><strong>گزارشگر</strong><span>استودیوی چاپ فارسی</span><button id="print">چاپ / ذخیره PDF</button><button id="excel">دریافت Excel</button></header>
+<main>
+<aside>
+<h2>تنظیم گزارش</h2>
+<label>قالب<select id="kind"></select></label>
+<label>شرکت<select id="org"><option>آفتاب</option><option>باران</option></select></label>
+<div class="pair"><label>شعبه<select id="branch"><option>تهران</option><option>یزد</option></select></label>
+<label>سال مالی<select id="year"><option>۱۴۰۵</option><option>۱۴۰۴</option></select></label></div>
+<label>کاغذ<select id="size"></select></label>
+<div class="pair"><label>وضعیت<select id="stamp"><option>نمونه</option><option>پیش‌نویس</option><option>محرمانه</option></select></label>
+<label>دسترسی<select id="role"><option>مدیر</option><option>مشاهده</option></select></label></div>
+<label id="fee">مالیات نمونه (%)<input type="number" min="0" max="100" step="1" value="0" id="tax"></label>
+<div id="options">
+<label>تعداد اقلام<select id="count"><option>12</option><option>100</option><option>1000</option><option>10000</option><option>100000</option></select></label>
+<label>گروه‌بندی<select id="group"><option>بدون گروه</option><option>دسته و کالا</option><option>ماتریس فروش</option></select></label>
+<label>انتخاب دسته<select id="filter"><option>همه</option><option>خانه</option><option>پوشاک</option></select></label>
+<label><input type="checkbox" checked id="code"> نمایش و صدور شناسه</label>
+<label><input type="checkbox" id="sort"> بیشترین مبلغ در ابتدا</label></div>
+<label><input type="checkbox" checked id="sign"> جای امضا</label>
+<label><input type="checkbox" id="mono"> چاپ تک‌رنگ</label>
+<a href="navigation-lab.html">بازگشت به راهبر</a>
+</aside>
+<section><nav><b id="info"></b><button id="prev">قبلی</button><output id="page"></output><button id="next">بعدی</button></nav>
+<div id="notice" role="status"></div><button hidden id="stop">لغو خروجی</button>
+<div id="view"><div id="pages"></div></div>
+</section>
+</main>
+<script src="report-xlsx.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),idx=id=>$(id).selectedIndex,val=id=>$(id).value;
+const fa=v=>typeof v==='number'?v.toLocaleString('fa-IR'):v;
+const names=['فاکتور فروش','پیش‌فاکتور','گردش حساب مشتری','تراز آزمایشی','گزارش فروش','کاردکس کالا','گزارش مدیریت ارشد','فیش حقوقی','رسید حرارتی','برچسب کالا'];
+const papers={'A4 عمودی':[210,297],'A4 افقی':[297,210],A3:[297,420],A5:[148,210],A6:[105,148],Letter:[216,279],'حرارتی ۵۸':[58,160],'حرارتی ۸۰':[80,180],'برچسب ۹۰ × ۶۰':[90,60]};
+names.forEach(n=>$('kind').add(new Option(n)));
+Object.keys(papers).forEach(n=>$('size').add(new Option(n)));
+const goods=['گلدان سفالی','پارچهٔ دست‌باف','کاسهٔ آبی','روسری نخی'];
+const group=i=>i%2?'پوشاک':'خانه';
+const sum=(list,i)=>list.reduce((a,r)=>a+r[i],0);
+const amount=i=>[325000,185000,97000,215000][i%4];
+let current,number=0,revision=0,linked=null;
+// Two fixture bits, in print and export order. No real authorization.
+const demoAccess=new URLSearchParams(location.search).get('demoAccess');
+const demoPermit=i=>demoAccess===null||(/^[01]{2}$/.test(demoAccess)&&demoAccess[i]==='1');
+const access=[true,false];
+const route=location.hash.match(/^#([1-9]\d{0,14})-([01])-([01])-([01])-([01])$/);
+if(location.hash==='#sample-invoice'){
+ linked=['سفال لعاب‌دار',900000,'sample'];
+ $('year').add(new Option('۱۴۰۳'));$('year').selectedIndex=2;
+}
+if(route){
+ linked=[['سفال','پارچه'][route[2]],+route[1]];
+ ['org','branch','year'].forEach((key,i)=>$(key).selectedIndex=+route[i+3]);
+}
+function model(k=idx('kind'),n=+val('count')){
+ const title=names[k],p=idx('org')*2+idx('branch')+idx('year')*4;
+ const short=(columns,rows,sums=[rows[0].length-1],unit='تومان',label='جمع')=>({title,columns,rows,sums,unit,label});
+ if(k===2||k===5){
+  let balance=0;
+  return short(['شرح',...(k===2?['بدهکار','بستانکار']:['ورود','خروج']),'مانده'],Array.from({length:8},(_,i)=>{
+   const a=(i+p+1)*(k===2?120000:4),b=i%2?a/2:0;
+   balance+=i%2?-b:a;
+   return [(k===2?['فروش','دریافت']:['خرید','حواله'])[i%2]+' '+fa(i+1),i%2?0:a,b,balance];
+  }),[1,2],k===2?'تومان':'عدد','گردش');
+ }
+ if(k===3){
+  const a=500000+p*10000;
+  return short(['حساب','بدهکار','بستانکار'],[['۱۱۰۱ بانک',a,0],['۱۲۰۱ موجودی',a*2,0],['۲۱۰۱ پرداختنی',0,a],['۳۱۰۱ سرمایه',0,a*2]],[1,2]);
+ }
+ if(k===7)return short(['شرح','مبلغ'],[['حقوق پایه',21000000+p*100000],['مزایا',3800000],['کسورات نمونه',-1400000]],[1],'تومان','خالص پرداخت');
+ if(k===9)return short(['کالا','قیمت'],[['گلدان سفالی',325000]]);
+ if(k===6){
+  const rows=goods.map((g,i)=>[g,amount(i)*(i+1+p),amount(i)*(i+2+p)]);
+  return short(['محصول','دورهٔ قبل','این دوره','تغییر'],rows.map(([g,a,b])=>[g,a,b,b-a]),[1,2,3]);
+ }
+ if(k===8)return short(['کالا','مبلغ'],goods.slice(0,3).map((g,i)=>[g,amount(i)]));
+ if(k===4&&idx('group')===2){
+  const cells=goods.map(g=>[g,0,0,0]);
+  for(let i=0;i<n;i++)cells[i%4][1+Math.floor(i/4)%3]+=amount(i)*(1+i%3+p);
+  return short(['کالا','فروردین','اردیبهشت','خرداد','جمع'],cells.filter((_,i)=>!idx('filter')||group(i)===val('filter')).map(r=>[...r,sum([r],1)+r[2]+r[3]]),[1,2,3,4]);
+ }
+ if(linked?.[2])return short(['شرح کالا','تعداد','فی','تخفیف','مبلغ'],[[linked[0],2,500000,100000,linked[1]]],[3,4]);
+ const invoice=k!==4;
+ if(invoice&&!linked&&(!Number.isInteger(+$('tax').valueAsNumber)||!$('tax').checkValidity()))throw Error('درصد صحیح بین صفر و صد وارد کنید.');
+ const rate=invoice&&!linked?+val('tax'):0;
+ const columns=['شرح کالا',...(invoice||$('code').checked?['شناسه']:[]),'تعداد','فی','مالیات','مبلغ'];
+ let rows=[];
+ for(let i=0;i<(linked?1:invoice?4:n);i++){
+  if(!invoice&&idx('filter')&&group(i)!==val('filter'))continue;
+  const qty=linked?1:1+i%3+p,price=linked?linked[1]:amount(i),fee=Math.round(price*qty*rate/100);
+  if(!Number.isSafeInteger(qty*price+fee)||qty*price+fee>=1e15)throw Error('مبلغ خارج از دقت مجاز خروجی است.');
+  const r=[linked?linked[0]:goods[i%4],...(invoice||$('code').checked?[String(i+125).padStart(18,'0')]:[]),qty,price,fee,qty*price+fee];
+  r.cat=group(i);rows.push(r);
+ }
+ if(!invoice&&$('sort').checked)rows.sort((a,b)=>b.at(-1)-a.at(-1));
+ if(!invoice&&idx('group')===1)rows.sort((a,b)=>a.cat.localeCompare(b.cat)||a[0].localeCompare(b[0]));
+ return {...short(columns,rows,[columns.length-2,columns.length-1]),grouped:!invoice&&idx('group')===1};
+}
+function label(){
+ const bits='111111100101101111111100000100111001000001101110101101101011101101110100101001011101101110100010101011101100000100000101000001111111101010101111111000000001101100000000111011111111011000100010010001000001101110011011111110100010001111100011110001100110101100101110101011101000000001111010110100111111101111011000010100000101001110101010101110101011011000111101110100010001011010101110101000100110101100000101000001001011111111101110101010101';
+ let path='',x=10;
+ for(const c of 'BaAbCbBaBbBbAaBbCbAaDaCaBaCbAbCaAaDaBcCaAaB'){
+  const w=c.toLowerCase().charCodeAt(0)-96;
+  if(c<'a')path+='M'+x+' 0h'+w+'v22h-'+w+'Z';
+  x+=w;
+ }
+ return '<div class="label"><svg aria-label="SKU-00125" viewBox="-4 -4 29 29"><path d="'+[...bits].map((v,i)=>v==='1'?'M'+i%21+' '+Math.floor(i/21)+'h1v1h-1Z':'').join('')+'"/></svg><div>گلدان سفالی<br>۳۲۵٬۰۰۰ تومان<svg aria-label="00125" viewBox="0 0 '+(x+10)+' 22"><path d="'+path+'"/></svg><bdi>SKU-00125</bdi></div></div>';
+}
+function plan(data){
+ const [w,h]=papers[val('size')],small=w<130;
+ const cap=Math.max(2,Math.floor((h-(small?76:99))/(small?13:10)));
+ const blocks=[],items=[],last=data.columns.length-1;
+ if(data.grouped){
+  let a=0;
+  while(a<data.rows.length){
+   const cat=data.rows[a].cat;let b=a;
+   while(b<data.rows.length&&data.rows[b].cat===cat)b++;
+   const category=cat+'   '+fa(sum(data.rows.slice(a,b),last));
+   while(a<b){
+    let c=a+1;while(c<b&&data.rows[c][0]===data.rows[a][0])c++;
+    const heading=category+' / '+data.rows[a][0]+'   '+fa(sum(data.rows.slice(a,c),last));
+    for(;a<c;a++)items.push({r:data.rows[a],heading});
+   }
+  }
+ }else for(const r of data.rows)items.push({r});
+ let page=[],room=cap,prev;
+ for(const {r,heading} of items){
+  if(room<(heading&&heading!==prev?2:1)){blocks.push(page);page=[];prev=null;room=cap}
+  if(heading&&heading!==prev){page.push(heading);room--;prev=heading}
+  page.push(r);room--;
+ }
+ blocks.push(page);
+ return blocks;
+}
+function sheet(i){
+ const d=current,[w,h]=papers[val('size')],small=w<130,k=idx('kind');
+ const el=document.createElement('article');
+ el.className=(small?'small ':'')+(w<85?'slip ':'')+(h===60?'sticker ':'');
+ const tag=val('stamp'),org=val('org')+' / '+val('branch'),id='FA-00125';
+ const date=linked?.[2]?'۱۴۰۳/۱۲/۳۰':val('year')+'/۰۳/۳۱';
+ const head='<div class="brand"><b>'+org+'</b><span>'+tag+'</span></div><h1>'+d.title+'</h1><div class="meta"><bdi>'+id+'</bdi>  '+date+'  '+d.unit+'</div>';
+ const totals=d.sums.map(j=>d.columns[j]+'  '+fa(d.totals[j])).join('  ');
+ const table='<table><thead><tr>'+d.columns.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+d.blocks[i].map(r=>typeof r==='string'?'<tr><th colspan="'+d.columns.length+'">'+r+'</th></tr>':'<tr>'+r.map((v,j)=>'<td data-label="'+d.columns[j]+'"><bdi>'+fa(v)+'</bdi></td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const bars=k===6?'<div class="bars">'+d.rows.map(r=>'<button data-item="'+goods.indexOf(r[0])+'" style="--pct:'+Math.round(r[2]/Math.max(...d.rows.map(v=>v[2]))*100)+'%">'+r[0]+'  '+fa(r[2])+'</button>').join('')+'</div>':'';
+ const foot='<footer>گزارشگر   /   '+fa(i+1)+' از '+fa(d.blocks.length)+'</footer>';
+ const who=linked?.[2]?'خریدار شرکت نقش آبی، تخفیف ۱۰٪':['خریدار   شرکت سرو','شرکت سرو   اعتبار تا پایان خرداد','شرکت سرو','آزمایشی','بهار '+val('year'),'گلدان سفالی','زمستان و بهار','نیروی نمونه ۰۰۱۲۵','فروش نقدی',''][k];
+ el.innerHTML=k===9?label():head+'<p>'+who+'</p>'+bars+table+(i===d.blocks.length-1?'<div class="total">'+d.label+'  '+totals+'</div>'+($('sign').checked&&w>=130?'<p class="sign">تهیه‌کننده                   تأییدکننده</p>':''):'')+foot;
+ if(tag!=='نمونه'&&k!==9)el.insertAdjacentHTML('beforeend','<div class="mark">'+tag+'</div>');
+ return el;
+}
+function show(){
+ $('pages').replaceChildren(sheet(number));
+ $('page').textContent=fa(number+1)+' از '+fa(current.blocks.length);
+ $('prev').disabled=!number;$('next').disabled=number===current.blocks.length-1;
+ $('view').scrollTop=0;fit();
+}
+function fit(){
+ const el=$('pages').firstChild;
+ if(el)$('pages').style.zoom=Math.min(1,($('view').clientWidth-12)/el.offsetWidth);
+}
+function cancel(){
+ revision++;$('stop').hidden=true;$('excel').disabled=!demoPermit(1)||!access[idx('role')]||!current;
+}
+function refresh(){
+ cancel();number=0;
+ const k=idx('kind'),[w,h]=papers[val('size')];
+ $('options').hidden=k!==4;$('fee').hidden=k>1||!!linked;
+ $('paper').textContent='@page{size:'+w+'mm '+h+'mm;margin:0}article{width:'+w+'mm;height:'+(h-.6)+'mm}';
+ $('pages').className=$('mono').checked?'mono':'';
+ const ok=access[idx('role')];
+ try{
+  if(k===4&&idx('group')===2){$('code').disabled=true;$('sort').disabled=true}else{$('code').disabled=$('sort').disabled=false}
+  if(!ok&&k===7)throw Error('این نقش مجوز فیش حقوقی ندارد.');
+  if((h===60&&k!==9)||(k!==9&&w<85&&k!==8)||(w<130&&[4,6].includes(k)))throw Error('برای این گزارش کاغذ بزرگ‌تری انتخاب کنید.');
+  current=model();current.blocks=plan(current);current.totals=current.columns.map((_,j)=>current.sums.includes(j)?sum(current.rows,j):null);
+  $('info').textContent=fa(current.rows.length)+' ردیف  '+current.unit;
+  $('print').disabled=!demoPermit(0)||!ok||current.blocks.length>500;
+  $('excel').disabled=!demoPermit(1)||!ok;
+  $('notice').textContent=!ok?'فقط مشاهده':linked?.[2]?'فروش نمونه از کاربرگ و دیدبان':linked?'فروش نمونه از راهبر':current.blocks.length>500?'برای چاپ، دامنه را به ۵۰۰ صفحه یا کمتر محدود کنید.':'';
+  show();
+ }catch(e){
+  current=null;$('notice').textContent=e.message;$('pages').replaceChildren();$('info').textContent=$('page').textContent='';
+  for(const key of ['prev','next','excel','print'])$(key).disabled=true;
+ }
+}
+$('prev').onclick=()=>{number--;show()};$('next').onclick=()=>{number++;show()};
+$('pages').onclick=e=>{
+ const i=e.target.dataset.item;
+ if(i==null)return;
+ $('kind').selectedIndex=4;$('filter').value=group(+i);$('group').selectedIndex=1;$('count').value='12';refresh();
+};
+$('kind').onchange=()=>{
+ const k=idx('kind');$('size').selectedIndex=k===9?8:k===8?7:0;
+};
+$('tax').oninput=refresh;
+document.querySelector('aside').onchange=e=>{
+ if(linked&&['kind','org','branch','year','role'].includes(e.target.id)){
+  if(linked[2])$('year').remove(2);linked=null;history.replaceState(null,'',location.href.split('#')[0]);
+ }
+ refresh();
+};
+function prepare(){
+ $('pages').replaceChildren();
+ if(!current||$('print').disabled)return;
+ $('pages').style.zoom=1;
+ for(let i=0;i<current.blocks.length;i++)$('pages').append(sheet(i));
+ if([...$('pages').children].some(a=>a.scrollHeight>a.clientHeight+1||a.scrollWidth>a.clientWidth+1)){
+  $('pages').replaceChildren();$('notice').textContent='محتوا جا نمی‌شود. کاغذ بزرگ‌تری انتخاب کنید.';
+ }
+}
+window.onbeforeprint=prepare;window.onafterprint=()=>current&&show();
+$('print').onclick=async()=>{await document.fonts.ready;prepare();if($('pages').childElementCount)window.print();else if(current)show()};
+$('stop').onclick=()=>{cancel();$('notice').textContent='خروجی لغو شد.'};
+$('excel').onclick=async()=>{
+ const token=++revision,d=current;
+ if(!demoPermit(1)||!d||!access[idx('role')])return;
+ $('stop').hidden=false;$('excel').disabled=true;
+ const progress=async n=>{
+  $('notice').textContent='آماده‌سازی '+fa(n)+' از '+fa(d.rows.length);
+  await new Promise(r=>setTimeout(r,10));if(token!==revision)throw Error('stale');
+ };
+ try{
+  await progress(0);
+  const blob=await workbook({...d,title:d.title+' ('+d.unit+')',scope:[val('org'),val('branch'),val('year'),val('stamp')].join(' / ')},progress);
+  if(token!==revision)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='report.xlsx';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('notice').textContent='فایل به مرورگر تحویل شد.';
+ }catch(e){if(token===revision)$('notice').textContent='تولید فایل ناموفق بود. دوباره تلاش کنید.'}
+ finally{if(token===revision)cancel()}
+};
+window.onresize=fit;refresh();
+</script></html>

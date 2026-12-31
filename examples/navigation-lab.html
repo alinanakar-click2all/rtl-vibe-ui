@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راهبر | محیط سازمانی</title>
+<link rel="stylesheet" href="../assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{--bg:#f4f6fa;--card:white;--fg:#172942;--sub:#52647a;--edge:#ccd6e2;--tone:#245ba1;--tint:#e5efff;--rail:#142a46}
+.dark{color-scheme:dark;--bg:#0e1929;--fg:#f0f5ff;--card:#1b2c43;--edge:#4d6481;--sub:#c0d0e3;--tone:#9ccaff;--tint:#294567;--rail:#101e32}
+body{margin:0;color:var(--fg);background:var(--bg);font:1rem/1.75 Vazirmatn,Tahoma,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.35rem,3vw,1.9rem)}h2{font-size:1.15rem}small,.sub{color:var(--sub)}
+button,select,input,a{font:inherit;color:inherit;max-width:100%;border:1px solid var(--edge);background:var(--card);border-radius:.6rem;min-height:44px;padding:.42rem .76rem}
+button,a,select,summary{cursor:pointer}
+a{display:inline-flex;align-items:center;text-decoration:none}
+button:hover,a:hover,summary:hover{box-shadow:inset 0 0 0 2px var(--tone)}
+:focus-visible{outline:3px solid #db7512;outline-offset:2px}
+.primary{color:var(--card);background:var(--tone)}
+.row,header,#scope,#crumb,#tabs{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.spread{justify-content:space-between}
+header,#scope{padding:.75rem 1rem;background:var(--card);border-bottom:1px solid var(--edge)}
+header strong{font-size:1.5rem;color:var(--tone)}
+#scope label{display:flex;align-items:center;gap:.35rem}
+#scope{font-size:.92rem}
+#open{flex:1;text-align:start;color:var(--sub);max-width:32rem}
+#layout{display:flex;align-items:stretch;min-height:80vh}
+aside{background:var(--card);border-inline-end:1px solid var(--edge);width:15rem;flex:none;padding:.75rem}
+nav button,nav a{border:none;text-align:start;width:100%;margin-block:.13rem}
+nav h2{padding:.6rem}
+summary{padding:.6rem}
+[aria-current=page],[aria-pressed=true]{color:var(--tone);background:var(--tint);font-weight:bold}
+#rail{background:var(--rail);width:6rem;color:white;padding:.5rem}
+#rail button{background:transparent;color:inherit;text-align:center;padding:.5rem .1rem;font-size:.86rem}
+#rail button[aria-pressed=true]{background:#b4eddb;color:#12333d}
+svg{display:block;width:1.45rem;height:1.45rem;margin:auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;padding:1rem clamp(.8rem,2.4vw,2.4rem)}
+#tabs{flex-wrap:nowrap;overflow:auto;padding:.45rem;margin-bottom:.6rem}
+.tab{display:flex;flex:none;gap:.1rem}
+#tabs button{padding-inline:.55rem}
+#crumb button{border:0;background:transparent;padding:.28rem;color:var(--tone)}
+#crumb{font-size:.92rem}
+#content{margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1rem}
+article,dialog{background:var(--card);border:1px solid var(--edge);border-radius:1rem;padding:1.1rem;color:var(--fg)}
+article h2{margin-bottom:.65rem}
+article input{display:block;width:100%;margin-block:.4rem 1rem}
+#list{max-height:22rem;overflow:auto;padding:.35rem}
+#list button{width:100%;text-align:start;margin-bottom:.3rem}
+dialog{width:min(36rem,94%);max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#0b1c3288}
+dialog input{width:100%;margin-block:.6rem}
+#pop.drawer{margin:0;margin-inline-end:auto;width:min(22rem,95%);height:100dvh;max-height:100dvh;border-radius:0}
+#pop.mega{width:min(72rem,95%)}
+#pop.context{position:fixed;margin:0;width:min(17rem,92%)}
+#msg{color:var(--tone)}
+#bottom{position:sticky;bottom:0;background:var(--card);padding:.5rem max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+#more{margin-top:1.5rem}
+@media(max-width:52rem){
+ #layout{display:block}aside{display:none}
+ header,#scope{padding:.6rem}#open{flex-basis:10rem}
+ #scope label{flex:1 1 8rem;flex-wrap:wrap}#scope select{flex:1}
+ main{padding-bottom:6rem}body{scroll-padding-bottom:6rem}
+}
+#rail.icons{width:4.7rem}
+.icons button span{display:none}
+#rail.icons button{padding:.8rem}
+#horizontal{padding:.5rem 1rem;background:var(--card)}
+#horizontal button{border:0}
+#side{max-height:85vh;overflow:auto}
+#side a[aria-current]{box-shadow:inset 0 -3px var(--tone)}
+.hero{background:#15444e;color:white;border:0;position:relative;overflow:hidden;padding:1.55rem}
+.hero h2{font-size:1.4rem}
+.hero p{margin-block:.45rem 1.15rem;color:#c3e6e2}
+.hero a{background:#d6f5e7;color:#103d44;border:none;font-weight:650}
+.hero svg{width:32%;height:auto;position:absolute;inset-inline-end:1rem;top:50%;transform:translateY(-50%);pointer-events:none}
+.hero>div{max-width:65%}
+header strong{padding-inline:.5rem;font-size:1.55rem}
+#open{background:var(--bg);border-color:transparent}
+#tabs:empty,#crumb:empty{display:none}
+#tabs .tab{border-bottom:2px solid var(--edge)}
+#tabs button{border-radius:0;border:0}
+#links details a{padding-inline-start:1.45rem;border-inline-start:2px solid var(--edge)}
+#links summary{font-weight:bold}
+#content article>a{margin:.25rem}
+#content .grid article{border-top:3px solid var(--tone)}
+#content .grid article:nth-child(2){border-top-color:#209984}
+#content .grid article h2{margin-block:.3rem}
+#pop.context{max-height:85vh;max-width:92vw}
+#scope label{color:var(--sub)}
+#scope select{color:var(--fg)}
+.tools a{flex:1 1 9rem;justify-content:center}
+@media(max-width:42rem){.hero svg{display:none}.hero>div{max-width:100%}.hero{padding:1rem}#bottom{gap:.15rem}#bottom a{padding:.3rem;font-size:.88rem}}
+</style>
+<header><strong>راهبر</strong>
+<button id="menu" aria-haspopup="dialog">همهٔ مسیرها</button>
+<button id="open" aria-haspopup="dialog">جست‌وجو و فرمان‌ها　<bdi>Ctrl K</bdi></button>
+<select id="pattern" aria-label="الگوی منو"></select>
+<button id="theme" aria-pressed="false">تیره</button><button id="dir">RTL ⇄ LTR</button>
+</header>
+<div id="scope">
+<label>شرکت<select id="org"><option>آفتاب</option><option>باران</option></select></label>
+<label>شعبه<select id="branch"><option>تهران</option><option>یزد</option></select></label>
+<label>سال<select id="year"><option>۱۴۰۵</option><option>۱۴۰۴</option></select></label>
+<label>نقش<select id="role"><option>مدیر</option><option>فروشنده</option><option>انباردار</option></select></label>
+</div>
+<div id="horizontal" class="row"></div>
+<div id="layout">
+<aside id="rail"><nav id="groups" aria-label="ماژول‌ها"></nav></aside>
+<aside id="side"><nav id="links" aria-label="منوی اصلی"></nav></aside>
+<main>
+<div id="tabs" aria-label="صفحات کاری" role="group"></div>
+<div id="crumb" role="navigation" aria-label="مسیر صفحه"></div>
+<div class="row spread"><h1 id="title" tabindex="-1"></h1>
+<div class="row"><button id="star" aria-pressed="false">☆ سنجاق</button><button id="actions" aria-haspopup="dialog">عملیات</button></div></div>
+<p role="status" id="msg"></p>
+<div id="content"></div>
+<details id="more"><summary>کنترل‌های آزمایشگاه</summary>
+<div class="row"><button id="revoke" aria-pressed="false">تعلیق دسترسی فروش</button>
+<button id="fail" aria-pressed="false">خطای منو</button><button id="undo">بازگشایی آخرین تب</button>
+<label><input id="shortcut" type="checkbox" checked> میان‌بر جست‌وجو</label></div>
+<p id="stats"></p><button id="simulate">آزمون پاسخ دیرهنگام</button><output id="reply"></output>
+<small>فقط دادهٔ ساختگی وارد کنید. اسناد و یادداشت‌ها موقت‌اند. تغییر محدوده، تب‌های باز را می‌بندد. چهار آزمایشگاه مستقل در زبانهٔ تازه باز می‌شوند.</small></details>
+</main></div>
+<div id="bottom" class="row spread"></div>
+<dialog id="pop" aria-labelledby="popTitle"><div class="row spread"><h2 id="popTitle"></h2><button id="close">بستن</button></div>
+<input id="query" aria-label="عبارت جست‌وجو" placeholder="نام، مترادف یا شناسه" type="search" dir="auto">
+<nav id="items" aria-label="گزینه‌ها"></nav></dialog>
+<script>
+const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR');
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fold=x=>String(x).toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹٠-٩]/g,d=>d.charCodeAt(0)%16).replace(/[\s\u200c\u0640]+/g,'');
+const modes=['سایدبار کلاسیک','سایدبار آیکونی','سایدبار دوگانه','افقی و مگامنو','مرکز ماژول‌ها','فضای چندسندی','درخت سازمانی','موبایل و تبلت'];
+modes.forEach((s,i)=>$('pattern').add(new Option(s,i)));
+$('pattern').value='2';
+const modules=['خانه','فروش','انبار','مالی','ابزارها'];
+const paths=['M3 11 12 3l9 8v10H3z M9 21v-7h6v7','M3 4h3l3 12h10l2-8H7 M10 20h1m6 0h1','M3 8l9-5 9 5v10l-9 4-9-4z M3 8l9 5 9-5M12 13v9','M3 20h18M5 16v-6m7 6V4m7 12V8','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+const policy=[[0,1,2,3,4],[0,1,4],[0,2,4]];
+const list=[
+ ['home',0,'خانه','داشبورد'],['inbox',0,'کارتابل','درخواست‌ها'],['saved',0,'دسترسی سریع','علاقه‌مندی‌ها اخیر'],
+ ['customers',1,'مشتریان','خریدار'],['create',1,'ثبت فاکتور فروش','صورتحساب جدید'],['pre',1,'پیش‌فاکتورها','پیش‌فاکتور'],['orders',1,'فهرست فاکتورها','سفارش'],['report',1,'گزارش فروش','درآمد'],
+ ['stock',2,'موجودی کالا','انبار'],['transfer',2,'درخواست انتقال کالا بین انبارهای شعب و مراکز توزیع','حواله'],
+ ['ledger',3,'دفتر حساب‌ها','حسابداری'],['expense',3,'گزارش هزینه‌ها','هزینه'],
+ ['labs',4,'آزمایشگاه‌ها','مدار نقش دیدبان کاربرگ']
+].map(([id,g,name,alias])=>({id,g,name,alias}));
+const records=Array.from({length:80},(_,i)=>{const code=String(125+i).padStart(5,'0');return {id:'inv'+code,g:1,name:'فاکتور '+code,code,alias:'INV-'+code,parent:'orders'}});
+const registry=[...list,...records],by=new Map(registry.map(x=>[x.id,x]));
+const keys=['org','branch','year','role'],scope=()=>keys.map(k=>$(k).selectedIndex).join('-');
+try{
+ const saved=JSON.parse(sessionStorage.getItem('rahbar-demo')||'null');
+ if(saved)keys.forEach((k,i)=>{if($(k).options[saved[i]])$(k).selectedIndex=saved[i]});
+}catch{}
+let context=scope(),revoked=false,failed=false,collapsed=false,group=0,active='home',tabs=[],closed=[],recent=[],steps=0,epoch=0;
+try{revoked=sessionStorage.getItem('rahbar-revoked')==='true'}catch{}
+$('revoke').setAttribute('aria-pressed',revoked);
+const narrow=matchMedia('(max-width:52rem)');
+const stores=new Map();
+function space(){
+ if(!stores.has(context.slice(0,-2)))stores.set(context.slice(0,-2),{amount:0,stage:0});
+ return stores.get(context.slice(0,-2));
+}
+// Snapshot of simulated sales capabilities, never an authorization source.
+const salesView=new URLSearchParams(location.search).get('demoSales');
+const permits=i=>salesView===null||(/^[01]{5}$/.test(salesView)&&salesView[i]==='1');
+function mapped(x){
+ if(salesView===null||x.g!==1)return true;
+ return permits(({create:1,customers:3,report:4})[x.id]??0);
+}
+const allowed=x=>!!x&&mapped(x)&&policy[$('role').selectedIndex].includes(x.g)&&!(revoked&&x.g===1);
+const visible=()=>list.filter(allowed);
+const groups=()=>modules.map((_,g)=>g).filter(g=>visible().some(x=>x.g===g));
+const fresh=()=>({draft:'',dirty:false,filter:'',top:0,focus:'',customer:''});
+let state=new Map();
+function view(id=active){if(!state.has(id))state.set(id,fresh());return state.get(id)}
+let favorites=[];
+function loadFav(){
+ try{favorites=JSON.parse(localStorage.getItem('rahbar:'+context)||'[]').filter(id=>allowed(by.get(id)))}catch{favorites=[]}
+}
+function saveFav(){try{localStorage.setItem('rahbar:'+context,JSON.stringify(favorites))}catch{$('msg').textContent='ذخیرهٔ دائمی ممکن نیست.'}}
+function audit(nodes){
+ const ids=new Map(),errors=[];
+ for(const n of nodes){if(ids.has(n.id))errors.push('duplicate');ids.set(n.id,n)}
+ for(const n of nodes){
+  let p=n;const seen=new Set();
+  while(p?.parent){
+   if(seen.has(p.id)){errors.push('cycle');break}
+   seen.add(p.id);p=ids.get(p.parent);
+   if(!p)errors.push('orphan');
+  }
+ }
+ return errors;
+}
+function indexTerms(nodes){
+ return nodes.map(x=>({...x,term:fold(x.name+' '+x.alias)}));
+}
+const catalogue=indexTerms(registry);
+function search(q,nodes=catalogue){
+ const s=fold(q);
+ const access=policy[$('role').selectedIndex];
+ const results=[];
+ for(const x of nodes){
+  if(!mapped(x)||!access.includes(x.g)||revoked&&x.g===1)continue;
+  if(x.code===s)results.unshift(x);
+  else if(results.length<20&&(!s||(x.term??fold(x.name+' '+x.alias)).includes(s)))results.push(x);
+ }
+ return results.slice(0,20);
+}
+function late(id,ms){
+ const version=epoch,owner=context;
+ return new Promise(resolve=>setTimeout(()=>{
+  const valid=version===epoch&&active===id&&owner===context&&allowed(by.get(id));
+  if(valid)$('reply').textContent='پاسخ معتبر برای '+by.get(id).name;
+  resolve(valid);
+ },ms));
+}
+$('simulate').onclick=()=>{$('reply').textContent='منتظر پاسخ…';late(active,900)};
+function link(x){
+ return '<a href="#'+x.id+'" data-go="'+x.id+'" '+(active===x.id?'aria-current="page"':'')+'><bdi>'+esc(x.name)+'</bdi></a>';
+}
+const links=g=>visible().filter(x=>x.g===g).map(link).join('');
+const tile=g=>'<article><h2>'+modules[g]+'</h2>'+links(g)+'</article>';
+const hub=()=>'<div class="grid">'+groups().map(tile).join('')+'</div>';
+function groupButtons(icons=false){
+ return groups().map(g=>'<button data-group="'+g+'" aria-pressed="'+(group===g)+'" title="'+modules[g]+'" aria-label="'+modules[g]+'">'+(icons?icon(g):'')+'<span>'+modules[g]+'</span></button>').join('');
+}
+function tree(){
+ return groups().map(g=>'<details '+(g===group?'open':'')+'><summary>'+modules[g]+'</summary>'+links(g)+'</details>').join('');
+}
+function drawNav(){
+ const m=+$('pattern').value,mobile=m===7||narrow.matches;
+ $('rail').hidden=mobile||![1,2].includes(m);
+ $('side').hidden=mobile||[3,4].includes(m)||m===1&&collapsed;
+ $('groups').innerHTML=groupButtons(true);
+ $('tabs').hidden=m!==5&&tabs.length<2;
+ $('rail').classList.toggle('icons',m===1);
+ $('links').innerHTML=failed?'<p>منو بارگیری نشد.</p><button id="retry">تلاش مجدد</button>':
+ m===2||m===1?'<h2>'+modules[group]+'</h2>'+links(group):m===6?tree():m===5?'<h2>اسناد باز</h2>'+tabs.map(id=>link(by.get(id))).join('')+'<button id="newTab">＋ مقصد جدید</button>':groups().map(g=>'<h2>'+modules[g]+'</h2>'+links(g)).join('');
+ $('horizontal').innerHTML=!mobile&&m===3?groupButtons():'';
+ $('horizontal').hidden=!$('horizontal').innerHTML;
+ $('menu').textContent=mobile?'منو':m===3?'مگامنو':m===1?(collapsed?'باز کردن':'جمع کردن'):'همهٔ مسیرها';
+ $('bottom').hidden=!mobile;
+ $('bottom').innerHTML=['home','inbox','saved'].map(id=>link(by.get(id))).join('');
+ $('tabs').innerHTML=tabs.map(id=>'<div class="tab"><button data-go="'+id+'" '+(active===id?'aria-current="page"':'')+'>'+by.get(id).name+(view(id).dirty?' ●':'')+'</button>'+(id==='home'?'':'<button data-close="'+id+'" aria-label="بستن '+by.get(id).name+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7L17 17M7 17L17 7"/></svg></button>')+'</div>').join('');
+ const current=$('tabs').querySelector('[aria-current]');
+ if(current&&!$('tabs').hidden){
+  const box=current.getBoundingClientRect(),strip=$('tabs').getBoundingClientRect();
+  if(box.left<strip.left||box.right>strip.right)$('tabs').scrollBy(box.left-strip.left,0);
+ }
+ $('star').setAttribute('aria-pressed',favorites.includes(active));
+ $('star').textContent=favorites.includes(active)?'★ برداشتن':'☆ سنجاق';
+ $('stats').textContent='تغییر مقصد '+fa(steps)+' • مقصدهای مجاز '+fa(registry.filter(allowed).length)+' • خطای ساختاری '+fa(audit(registry).length);
+}
+const labs=['مدار · حرکت','نقش · موبایل','دیدبان · گزارش','کاربرگ · فرم'];
+function labLinks(){
+ return ['motion','responsive','dashboard','forms'].map((k,i)=>'<a target="_blank" rel="noopener" href="'+k+'-lab.html">'+labs[i]+' ↗</a>').join('');
+}
+function rows(){
+ const items=records.filter(x=>allowed(x)&&fold(x.name).includes(fold(view().filter)));
+ $('list').innerHTML=items.map(x=>'<button data-go="'+x.id+'"><bdi>'+x.name+'</bdi>　·　<bdi>INV-'+x.code+'</bdi></button>').join('')||'بدون نتیجه';
+}
+function content(){
+ const x=by.get(active),v=view(),s=space(),sales=allowed(by.get('orders'));
+ const status=['هنوز فاکتوری ارسال نشده','در انتظار تأیید','تأیید شده'][s.stage];
+ const choices=ids=>ids.filter(id=>allowed(by.get(id))).map(id=>link(by.get(id))).join('')||'<small>هنوز موردی نیست.</small>';
+ const history='<div class="grid"><article><h2>سنجاق‌شده‌ها</h2>'+choices(favorites)+'</article><article><div class="row spread"><h2>بازدیدهای اخیر</h2><button id="forget">پاک کردن</button></div>'+choices(recent.filter(id=>id!==active).slice(0,5))+'</article></div>';
+ if(active==='home')return '<article class="hero"><svg aria-hidden="true" viewBox="0 0 270 150"><path stroke="#51888c" d="M5 108 102 49l84 47 74-44M19 140l80-49 90 44 71-45M15 68l90-50 141 85"/><g stroke="none"><path fill="#7ed7bb" d="m38 80 46-26 46 26-46 26z"/><path fill="#49a69a" d="m38 80 46 26v28L38 108z"/><path fill="#246d70" d="m84 106 46-26v28l-46 26z"/><path fill="#ffd399" d="m138 43 41-24 41 24-41 24z"/><path fill="#ed9760" d="m138 43 41 24v45l-41-24z"/><path fill="#c36b3c" d="m179 67 41-24v45l-41 24z"/></g><path stroke="#fff4d8" stroke-dasharray="4 5" d="M84 81V34l48-25 46 28"/><circle cx="84" cy="81" r="5" fill="#fff"/><circle cx="178" cy="37" r="5" fill="#fff"/></svg><div><h2>میز کار '+$('org').value+' • '+$('branch').value+'</h2><p>'+ (sales?status:'انبار و گردش کالا')+'</p><div class="row">'+(sales?choices(['customers','create','orders']):choices(['stock','transfer']))+'</div></div></article>'+history+'<article><h2>آزمایشگاه‌های مستقل</h2><div class="row tools">'+labLinks()+'</div></article>';
+ if(active==='saved')return history;
+ if(active==='labs')return '<article><h2>نمونه‌های مستقل</h2><p>این ابزارها داده و مجوز راهبر را دریافت نمی‌کنند.</p>'+labLinks()+'</article>';
+ if(active==='orders')return '<article><label>جست‌وجوی شماره<input id="filter" dir="auto" value="'+esc(v.filter)+'"></label><div id="list"></div></article>';
+ if(active==='customers')return '<article><h2>مشتری نمونه</h2>'+(permits(1)?'<button id="customer">شرکت سرو • ثبت فاکتور</button>':'شرکت سرو')+'</article>';
+ if(active==='create')return '<article><h2>'+(v.customer||'شرکت سرو')+'</h2><label>کالا<select id="product"><option>سفال</option><option>پارچه</option></select></label><label>مبلغ به تومان<input id="amount" inputmode="numeric" dir="ltr" value="'+esc(v.draft)+'"></label><button class="primary" id="send" '+(s.stage?'disabled':'')+'>ارسال به کارتابل</button><p>'+status+'</p>'+link(by.get('inbox'))+'</article>';
+ if(active==='inbox'||active==='report')return '<article><h2>'+(sales?status:'درخواستی ندارید')+'</h2>'+(sales&&s.stage?'<p>'+s.product+' • '+fa(s.amount)+' تومان</p>':'')+(active==='report'?'<p>فروش تأییدشده '+fa(s.stage===2?s.amount:0)+' تومان</p>':sales&&permits(2)&&s.stage===1&&!$('role').selectedIndex?'<button id="approve">تأیید آزمایشی</button>':'')+(sales&&active==='report'&&s.stage===2?'<a id="exportSale" href="report-lab.html#'+[s.amount,s.product==='سفال'?0:1,$('org').selectedIndex,$('branch').selectedIndex,$('year').selectedIndex].join('-')+'">گزارشگر و چاپ فروش نمونه</a>':'')+(sales&&permits(4)?link(by.get('report')):'')+'</article>';
+ return '<article><h2>'+modules[x.g]+' • '+$('branch').value+'</h2>'+(x.code?'<p><bdi dir="ltr">INV-'+x.code+'</bdi></p>'+link(by.get('orders')):'')+'<label>یادداشت موقت این تب<input dir="auto" id="note" value="'+esc(v.draft)+'"></label><button id="keep">نگهداری در حافظهٔ این تب</button></article>';
+}
+function draw(){
+ const x=by.get(active),m=+$('pattern').value;
+ $('title').textContent=x.name;
+ document.title=x.name+' | راهبر';
+ $('crumb').innerHTML=(active==='home'?'':link(by.get('home'))+' / ')+(x.g?'<button data-module="'+x.g+'">'+modules[x.g]+'</button> / ':'')+(x.parent?link(by.get(x.parent))+' / ':'')+'<span>'+x.name+'</span>';
+ if(active==='home'){$('crumb').replaceChildren();$('title').textContent='مرکز کار'}
+ $('content').innerHTML=(m===4?hub():'')+content();
+ if($('product'))$('product').selectedIndex=view().product||0;
+ if($('list')){rows();$('list').scrollTop=view().top}
+ drawNav();
+}
+function navigate(id,write=true){
+ ++epoch;
+ $('reply').textContent='';
+ if($('pop').open)$('pop').close();
+ const valid=allowed(by.get(id));
+ if(!valid)id='home';
+ if($('list')&&active==='orders')view().top=$('list').scrollTop;
+ const restore=active.startsWith('inv')&&id==='orders';
+ active=id;group=by.get(id).g;
+ if(!tabs.includes(id))tabs.push(id);
+ recent=[id,...recent.filter(x=>x!==id)].slice(0,12);
+ if(write)steps++;
+ $('msg').textContent=valid?'':'این مقصد موجود یا در دسترس نیست.';
+ if(write&&location.hash!=='#'+id)location.hash=id;
+ if(!valid)history.replaceState(null,'','#home');
+ draw();
+ const focus=restore&&view().focus?$('list').querySelector('[data-go="'+view().focus+'"]'):null;
+ if(write||focus)(focus||$('title')).focus({preventScroll:true});
+ if(write&&!focus&&!narrow.matches&&$('title').getBoundingClientRect().top<0)window.scrollTo(0,0);
+ if(focus)focus.scrollIntoView({block:'nearest'});
+}
+function closeTab(id){
+ if(!tabs.includes(id)||id==='home')return;
+ if(view(id).dirty&&!confirm('تغییر ذخیره‌نشده کنار گذاشته شود؟'))return;
+ if(view(id).dirty)state.delete(id);
+ tabs=tabs.filter(t=>t!==id);closed.push(id);
+ if(active===id)navigate(tabs.at(-1));else drawNav();
+}
+function toggleScope(){
+ if([...state.values()].some(v=>v.dirty)&&!confirm('با تغییر محدوده پیش‌نویس‌های موقت بسته می‌شوند. ادامه می‌دهید؟')){
+  context.split('-').forEach((v,i)=>$(keys[i]).selectedIndex=+v);return;
+ }
+ context=scope();tabs=['home'];recent=[];closed=[];state.clear();
+ try{sessionStorage.setItem('rahbar-demo',JSON.stringify(keys.map(k=>$(k).selectedIndex)))}catch{}
+ $('items').replaceChildren();$('query').value='';$('content').replaceChildren();
+ loadFav();history.replaceState(null,'','#home');navigate('home',false);
+}
+function palette(){
+ const q=fold($('query').value);
+ const commands=[['favorite','تغییر سنجاق صفحه'],['recover','بازگشایی آخرین تب']].filter(([,label])=>fold(label).includes(q));
+ $('items').innerHTML=commands.map(([id,label])=>'<button data-command="'+id+'">'+label+'</button>').join('')+search(q).map(link).join('')||'<p>نتیجه‌ای در این محدوده نیست.</p>';
+}
+let trigger;
+function popup(kind,g){
+ trigger=document.activeElement;
+ const d=$('pop');
+ d.className=kind;
+ $('query').hidden=kind!=='search';
+ $('popTitle').textContent=({search:'جست‌وجو و فرمان‌ها',mega:'همهٔ مسیرها',drawer:'منو',context:'عملیات صفحه'})[kind]||modules[g];
+ if(kind==='search'){$('query').value='';palette()}
+ else $('items').innerHTML=kind==='context'?'<button id="pin">تغییر سنجاق</button>'+(active==='home'?'':'<button data-close="'+active+'">بستن تب</button>'):kind==='mega'?hub():kind==='drawer'?tree():links(g);
+ d.style.cssText='';d.showModal();
+ if(kind==='context'){
+  const r=$('actions').getBoundingClientRect();
+  d.style.left=Math.max(0,Math.min(innerWidth-d.offsetWidth,r.left))+'px';
+  d.style.top=Math.max(0,Math.min(innerHeight-d.offsetHeight,r.bottom))+'px';
+ }
+ if(kind==='search')$('query').focus();
+}
+function dismiss(){$('pop').close();trigger?.focus()}
+$('pop').oncancel=e=>{e.preventDefault();dismiss()};
+$('close').onclick=dismiss;
+$('query').oninput=e=>{if(!e.isComposing)palette()};
+$('query').oncompositionend=palette;
+$('pop').onkeydown=e=>{
+ if(e.key==='Escape'&&!e.isComposing){e.preventDefault();dismiss();return}
+ if(e.isComposing||$('query').hidden)return;
+ const items=[...$('items').querySelectorAll('button,a')],i=items.indexOf(e.target);
+ if(e.key==='Enter'&&i<0&&e.target===$('query')){e.preventDefault();items[0]?.click()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)&&items.length){e.preventDefault();items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}
+};
+$('open').onclick=()=>popup('search');
+$('menu').onclick=()=>{
+ if(!narrow.matches&&$('pattern').value==='1'){collapsed=!collapsed;drawNav();return}
+ popup(narrow.matches||$('pattern').value==='7'?'drawer':'mega');
+};
+$('actions').onclick=()=>popup('context');
+$('actions').oncontextmenu=e=>{e.preventDefault();popup('context')};
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.repeat||$('pop').open||e.target.matches('input,textarea,select,[contenteditable]'))return;
+ if($('shortcut').checked&&!e.altKey&&!e.shiftKey&&(e.ctrlKey||e.metaKey)&&(e.code==='KeyK'||e.key.toLowerCase()==='k')){e.preventDefault();popup('search')}
+ if(e.shiftKey&&e.key==='F10'&&e.target===$('actions')){e.preventDefault();popup('context')}
+});
+$('pattern').onchange=()=>{collapsed=false;draw()};
+$('dir').onclick=()=>document.documentElement.dir=document.documentElement.dir==='rtl'?'ltr':'rtl';
+$('theme').onclick=()=>$('theme').setAttribute('aria-pressed',document.documentElement.classList.toggle('dark'));
+$('star').onclick=()=>{
+ favorites=favorites.includes(active)?favorites.filter(id=>id!==active):[active,...favorites];
+ saveFav();draw();
+};
+$('revoke').onclick=()=>{
+ revoked=!revoked;$('revoke').setAttribute('aria-pressed',revoked);
+ try{sessionStorage.setItem('rahbar-revoked',String(revoked))}catch{}
+ tabs=tabs.filter(id=>allowed(by.get(id)));closed=[];recent=recent.filter(id=>allowed(by.get(id)));
+ for(const id of state.keys())if(!allowed(by.get(id)))state.delete(id);
+ $('items').replaceChildren();$('query').value='';loadFav();
+ navigate(active);
+};
+$('fail').onclick=()=>{failed=!failed;$('fail').setAttribute('aria-pressed',failed);drawNav()};
+$('undo').onclick=()=>{const id=closed.pop();if(id&&allowed(by.get(id)))navigate(id)};
+keys.forEach(k=>$(k).onchange=toggleScope);
+$('content').oninput=e=>{
+ const el=e.target,v=view();
+ if(el.id==='filter'){v.filter=el.value;rows();return}
+ if(el.id==='product')v.product=el.selectedIndex;
+ else if(['amount','note'].includes(el.id))v.draft=el.value;
+ else return;
+ if(!v.dirty){v.dirty=true;drawNav()}
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;
+ const {go,close,group:g,module:mod}=b.dataset;
+ if(b.dataset.command){dismiss();$(b.dataset.command==='favorite'?'star':'undo').click();return}
+ if(go){
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();if(b.closest('#list'))view().focus=go;
+  navigate(go);return;
+ }
+ if(close){if($('pop').open)dismiss();closeTab(close);return}
+ if(mod!=null){popup('module',+mod);return}
+ if(g!=null){
+  group=+g;
+  if($('pattern').value==='3')popup('module',group);
+  else{collapsed=false;drawNav();$('links').querySelector('a')?.focus()}
+ }
+ switch(b.id){
+  case 'newTab':popup('search');break;
+  case 'retry':$('fail').click();break;
+  case 'pin':dismiss();$('star').click();break;
+  case 'forget':recent=[];draw();break;
+  case 'keep':view().dirty=false;drawNav();$('msg').textContent='در حافظهٔ موقت نگهداری شد.';break;
+  case 'customer':view('create').customer='شرکت سرو';navigate('create');break;
+  case 'send':{
+   if(!allowed(by.get('create'))||space().stage)return;
+   const amount=fold(view().draft);
+   if(!/^\d+$/.test(amount)||!Number.isSafeInteger(+amount)||!+amount){$('msg').textContent='مبلغ صحیح مثبت وارد کنید.';$('amount').focus();return}
+   Object.assign(space(),{stage:1,amount:+amount,product:$('product').value});
+   view().dirty=false;navigate('inbox');break;
+  }
+  case 'approve':if(permits(2)&&!$('role').selectedIndex&&allowed(by.get('report'))&&space().stage===1){space().stage=2;navigate('report')}break;
+ }
+});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(active!==id)navigate(id,false)});
+window.addEventListener('beforeunload',e=>{if([...state.values()].some(v=>v.dirty)){e.preventDefault();e.returnValue=''}});
+narrow.addEventListener('change',drawNav);
+loadFav();tabs=['home'];navigate(location.hash.slice(1)||'home',false);
+</script></html>
