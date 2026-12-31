@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const url=new URL('../skills/rtl-vibe-ui/examples/communication-lab.html',import.meta.url).href;
 const out=name=>fileURLToPath(new URL('../docs/communication-review/'+name,import.meta.url));
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
 const ctx=await browser.newContext({viewport:{width:1280,height:940}});
 const errors=[];

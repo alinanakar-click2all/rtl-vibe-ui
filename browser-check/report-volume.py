@@ -1,6 +1,7 @@
 from pathlib import Path
+import os
 import openpyxl
-out=Path(__file__).resolve().parents[1]/'docs/report-review'
+out=Path(os.environ.get('EVIDENCE_DIR', Path(__file__).resolve().parents[1]/'docs/report-review'))
 for n in [100000,500000]:
     w=openpyxl.load_workbook(out/f'{n}.xlsx',read_only=True,data_only=True)
     total=i=0

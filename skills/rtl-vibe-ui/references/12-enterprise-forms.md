@@ -85,3 +85,5 @@ as time and correction rate.
    Block delivery on lost data, wrong totals or unauthorized transitions.
 
 For shared worklists, routing and service clocks see [workflow and inbox](19-workflow-and-inbox.md). For Persian letters and registration see [correspondence](20-office-correspondence.md).
+
+Partition any draft by tenant, branch, actor and document identity. On role change hide stale data immediately, then reauthorize before any recovery. Respect the product retention policy. Exercise two accounts in the same tab, a cold restart and a return to the original scope.

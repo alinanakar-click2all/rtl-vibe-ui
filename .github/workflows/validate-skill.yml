@@ -48,7 +48,7 @@ jobs:
           echo "Version $VERSION found in CHANGELOG."
 
       - name: Check packaged skill contract
-        run: node --test tests/skill-contract.test.mjs tests/release-labs.test.mjs
+        run: node --test tests/skill-contract.test.mjs tests/release-labs.test.mjs tests/capability-ledger.test.mjs
 
       - name: Run RTL audit tests
         run: node --test tests/audit-rtl.test.mjs
@@ -58,6 +58,56 @@ jobs:
 
       - name: Run RTL audit
         run: node scripts/audit-rtl.mjs skills/rtl-vibe-ui/assets --check
+
+  extended-labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: browser-check
+      - name: Exercise all six enterprise labs in the disposable checkout
+        run: |
+          set -e
+          for lab in identity communication archive calendar office report; do
+            node "browser-check/review-$lab.mjs"
+          done
+
+  packaged-workflows:
+    name: Extracted ZIP and enterprise regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SKILL_ROOT: browser-check/artifacts/release/extracted/rtl-vibe-ui
+      EVIDENCE_DIR: browser-check/artifacts/critical
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python scripts/package-skill.py
+      - run: python scripts/package-skill.py --verify "$SKILL_ROOT"
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: browser-check
+      - run: node browser-check/release-critical.mjs
+      - run: python browser-check/release-files.py
+      - run: node browser-check/enterprise-journey.mjs
+      - run: node browser-check/report-volume.mjs
+      - run: python browser-check/report-volume.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skill-package-evidence
+          path: |
+            browser-check/artifacts/critical/*.json
+            browser-check/artifacts/release/SHA256SUMS.txt
 
   demo-browser:
     name: Official demo browser tests

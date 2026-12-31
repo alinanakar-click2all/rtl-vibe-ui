@@ -1,7 +1,7 @@
 ---
 name: "بازخورد آزمایش | Preview feedback"
 about: "گزارش اجرای دمو یا اسکیل با دادهٔ ساختگی | Report a demo or skill run with fictional data"
-title: "[1.3.0] "
+title: "[1.3.1] "
 ---
 
 فقط از دادهٔ ساختگی استفاده کنید. برای موارد امنیتی راهنمای SECURITY.md را بخوانید.

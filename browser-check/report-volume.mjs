@@ -1,10 +1,11 @@
 import {chromium} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
-const root=new URL('../skills/rtl-vibe-ui/examples/',import.meta.url);
-const out=new URL('../docs/report-review/',import.meta.url);
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+const root=process.env.SKILL_ROOT?pathToFileURL(resolve(process.env.SKILL_ROOT,'examples')+'/'):new URL('../skills/rtl-vibe-ui/examples/',import.meta.url);
+const out=process.env.EVIDENCE_DIR?pathToFileURL(resolve(process.env.EVIDENCE_DIR)+'/'):new URL('../docs/report-review/',import.meta.url);
 mkdirSync(out,{recursive:true});
-const b=await chromium.launch({channel:'chrome'});
+const b=await chromium.launch({channel:process.env.CI?undefined:'chrome'});
 try{
  const p=await b.newPage();
  await p.goto(new URL('navigation-lab.html',root).href);
@@ -12,6 +13,7 @@ try{
  const runs=[];
  for(const n of [100000,500000]){
  const dl=p.waitForEvent('download',{timeout:240000});
+ dl.catch(()=>{}); // Preserve the original workbook error if the page closes before download.
  const stats=await p.evaluate(async n=>{
  const t=performance.now(),rows=Array.from({length:n},(_,i)=>[String(i+1).padStart(18,'0'),'کالای آزمایشی',i%1000]);
  let heap=0;

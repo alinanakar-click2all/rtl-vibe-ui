@@ -4,15 +4,15 @@
 
 [![Validate Skill](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/workflows/validate-skill.yml/badge.svg?branch=main)](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/workflows/validate-skill.yml) [![Release](https://img.shields.io/github/v/release/alinanakar-click2all/rtl-vibe-ui)](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) [![License](https://img.shields.io/badge/license-MIT-146454)](LICENSE)
 
-[دریافت نسخهٔ ۱٫۳٫۰](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.0/rtl-vibe-ui-1.3.0.zip) · [نصب](#نصب) · [اجرای سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html) · [همهٔ آزمایشگاه‌ها](https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs) · [English guide](docs/english.md)
+[دریافت نسخهٔ ۱٫۳٫۱](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.1/rtl-vibe-ui-1.3.1.zip) · [نصب](#نصب) · [اجرای سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html) · [همهٔ آزمایشگاه‌ها](https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs) · [English guide](docs/english.md)
 
 با یک درخواست شروع کنید. اسکیل ساختار پروژه را بررسی می‌کند و متناسب با کار، از میان ۲۰ راهنمای تخصصی الگوهای مناسب را انتخاب می‌کند. می‌توانید چیدمان، متن چندجهته، فرم‌ها و فرایندهای سازمانی را در چارچوب طراحی فعلی محصول بررسی کنید.
 
 > با `$rtl-vibe-ui` کارتابل خرید را برای فارسی و انگلیسی بازبینی کن. شناسهٔ INV-27، مبلغ، ترتیب حرکت با صفحه‌کلید و حفظ انتخاب بعد از تغییر زبان را بررسی کن. فعلاً فقط ایرادها و روش بازتولید را گزارش بده.
 
-[![کارتابل سه‌ستونهٔ روند در نسخهٔ ۱٫۳٫۰](docs/office-review/after.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/office-lab.html)
+[![کارتابل سه‌ستونهٔ روند در نسخهٔ ۱٫۳٫۱](docs/verification-1.3.1/office-after-1366.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/office-lab.html)
 
-## تازه‌های نسخهٔ ۱٫۳٫۰
+## تازه‌های نسخهٔ ۱٫۳٫۱
 
 **[گردش خرید سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html)** را باز کنید. از داخل آن پیام، گاهیار، بایگان و دیدبان را در برگه‌های جدا باز نگه دارید. با نقش پیش‌فرض گام‌ها را جلو ببرید تا اصلاح مبلغ، رأی موازی، ثبت نامه و نتیجهٔ خرید را ببینید.
 
@@ -32,7 +32,7 @@
 | [عملیات](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/operational-lab.html) | انتخاب و مقایسهٔ طرح‌های بصری |
 | [بازیابی](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/recovery-lab.html) | قطع ارتباط و تلاش مجدد |
 
-نمونه‌ها با دادهٔ ساختگی اجرا می‌شوند. از اطلاعات واقعی استفاده نکنید. احراز هویت، امضا و پرداخت شبیه‌سازی شده‌اند. آزمایشگاه‌ها ابزار آموزش و ارزیابی رابط‌اند. [شواهد و محدودیت‌ها](docs/release-1.3.0.md) · [تغییرات](CHANGELOG.md) · [راهنمای گزارش مشکل](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new/choose)
+نمونه‌ها با دادهٔ ساختگی اجرا می‌شوند. از اطلاعات واقعی استفاده نکنید. احراز هویت، امضا و پرداخت شبیه‌سازی شده‌اند. آزمایشگاه‌ها ابزار آموزش و ارزیابی رابط‌اند. [شواهد و محدودیت‌ها](docs/release-1.3.1.md) · [تغییرات](CHANGELOG.md) · [راهنمای گزارش مشکل](https://github.com/alinanakar-click2all/rtl-vibe-ui/issues/new/choose)
 
 ## ابزارهای همراه
 
@@ -70,7 +70,7 @@
 
 ## نصب
 
-برای نصب نسخهٔ مشخص، [بستهٔ اسکیل 1.3.0](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.0/rtl-vibe-ui-1.3.0.zip) را استخراج کنید. پوشهٔ `rtl-vibe-ui` را همراه تمام محتویات در مسیر اسکیل‌های میزبان قرار دهید. در Codex مسیر پیش‌فرض `~/.codex/skills/rtl-vibe-ui/SKILL.md` است. پیش از ارتقا از نسخهٔ قبلی و تغییرات محلی خود نسخهٔ پشتیبان بگیرید. پس از نصب، Codex را دوباره راه‌اندازی کنید.
+برای نصب نسخهٔ مشخص، [بستهٔ اسکیل 1.3.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.1/rtl-vibe-ui-1.3.1.zip) را استخراج کنید. پوشهٔ `rtl-vibe-ui` را همراه تمام محتویات در مسیر اسکیل‌های میزبان قرار دهید. در Codex مسیر پیش‌فرض `~/.codex/skills/rtl-vibe-ui/SKILL.md` است. پیش از ارتقا از نسخهٔ قبلی و تغییرات محلی خود نسخهٔ پشتیبان بگیرید. پس از نصب، Codex را دوباره راه‌اندازی کنید.
 
 ```bash
 # با GitHub CLI (≥ 2.90.0)
@@ -84,7 +84,7 @@ npx skills add alinanakar-click2all/rtl-vibe-ui --skill rtl-vibe-ui
 
 - [راهنمای اصلی اسکیل](skills/rtl-vibe-ui/SKILL.md)
 - [دموی رسمی](demo.html) را با فایل‌های همراه آفلاین باز کنید. نیازی به نصب فونت یا اتصال به سرویس بیرونی نیست.
-- [شواهد و راهنمای انتشار 1.3.0](docs/release-1.3.0.md)
+- [شواهد و راهنمای انتشار 1.3.1](docs/release-1.3.1.md)
 - [راهنمای آزمون‌های مرورگری](browser-check/README-BROWSER-TESTS.md)
 
 ## استفاده و ارزیابی

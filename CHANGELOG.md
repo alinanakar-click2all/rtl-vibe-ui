@@ -9,6 +9,14 @@ Fixed، Security.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-31
+
+### Fixed
+
+- Reconcile purchase lines, resolved letter approvals, working-time deadlines and conditional meetings across local demonstrations.
+- Restore large spreadsheet exports, isolate personal marks and make report previews keyboard-scrollable.
+- [Evidence and scope](docs/release-1.3.1.md) include release gates, skill routing, sample limitations and the 275-row ledger.
+
 ## [1.3.0] - 2026-12-31
 
 ### Added
@@ -223,7 +231,8 @@ Fixed، Security.
 - `assets/tailwind-tokens.css` — توکن‌های معنایی Tailwind v4
 - نمونه دموی `demo.html` با حالت تاریک و جابه‌جایی RTL/LTR
 
-[Unreleased]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/alinanakar-click2all/rtl-vibe-ui/compare/v1.0.1...v1.1.0

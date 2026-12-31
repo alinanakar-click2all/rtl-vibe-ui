@@ -6,7 +6,7 @@ const root=new URL('../skills/rtl-vibe-ui/examples/',import.meta.url);
 const dir=new URL('../docs/report-review/',import.meta.url);
 mkdirSync(dir,{recursive:true});
 const path=name=>fileURLToPath(new URL(name,dir));
-const b=await chromium.launch({channel:'chrome'});
+const b=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
  const p=await b.newPage({viewport:{width:1280,height:940}});
  p.setDefaultTimeout(12000);

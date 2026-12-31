@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const out=n=>fileURLToPath(new URL('../docs/archive-review/'+n,import.meta.url));
 const lab=n=>new URL('../skills/rtl-vibe-ui/examples/'+n+'-lab.html',import.meta.url).href;
 await mkdir(out(''),{recursive:true});
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
  const p=await browser.newPage({viewport:{width:1280,height:940},locale:'fa-IR',hasTouch:true});
  const errors=[];

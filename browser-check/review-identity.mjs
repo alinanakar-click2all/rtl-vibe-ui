@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const url=new URL('../skills/rtl-vibe-ui/examples/identity-lab.html',import.meta.url).href;
 const out=new URL('../docs/identity-review/',import.meta.url);
 mkdirSync(out,{recursive:true});
-const b=await chromium.launch({channel:'chrome'});
+const b=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
  const ctx=await b.newContext({viewport:{width:1280,height:890},reducedMotion:'reduce'});
  const p=await ctx.newPage(),errors=[];

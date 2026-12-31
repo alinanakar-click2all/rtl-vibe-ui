@@ -22,8 +22,8 @@ const say=t=>$('status').textContent=t;
 const officeStamp=t=>fa(jal(Math.floor(t/1440))+' • '+pad(Math.floor(t%1440/60))+':'+pad(t%60));
 function list(k=folder){
  const d=db(),u=user(),needle=fold(q);
- const a=visible().filter(x=>fold(x.name+x.id+x.unit).includes(needle)&&
- [true,eligible(d,x,u),!x.read.includes(u),pending(x)&&x.state!==7&&x.due<=d.clock,x.star,x.owner==null&&pending(x),x.state===1,!pending(x)][k]);
+ const a=visible().filter(x=>(scene!==21||pending(x))&&fold(x.name+x.id+x.unit).includes(needle)&&
+ [true,eligible(d,x,u),!x.read.includes(u),pending(x)&&x.state!==7&&x.due<=d.clock,x.stars.includes(u),x.owner==null&&pending(x),x.state===1,!pending(x)][k]);
  if(view===10)a.sort((x,y)=>rank(d,y)-rank(d,x));
  if(view===9||view===8)a.sort((x,y)=>x.due-y.due);
  if(view===11)a.sort((x,y)=>x.unit.localeCompare(y.unit,'fa'));
@@ -43,7 +43,7 @@ function detail(x){
  const candidates=policy.assignable.filter(i=>i!==u&&i!==x.creator&&access(d,x,i)).map(i=>({i,n:visible().filter(t=>pending(t)&&t.owner===i).length})).sort((a,b)=>a.n-b.n);
  const best=candidates[0];
  const trail=x.log.map(e=>'<p>'+fa(e.version)+' • '+roles[e.actor]+' • '+esc(kind[e.action]||e.action)+' • '+officeStamp(e.time)+'</p>').join('');
- return '<div class="line"><small>درخواست '+fa(x.id)+' / ویرایش '+fa(x.form)+'</small>'+button('star',x.star?'حذف نشان':'☆ نشان')+'</div><h2>'+esc(x.name)+'</h2><p>'+esc(x.unit)+' • '+staff[x.creator]+'</p><div class="amount">'+money(x.value)+'</div>'+
+ return '<div class="line"><small>درخواست '+fa(x.id)+' / ویرایش '+fa(x.form)+'</small>'+button('star',x.stars.includes(u)?'حذف نشان شخصی':'☆ نشان شخصی')+'</div><h2>'+esc(x.name)+'</h2><p>'+esc(x.unit)+' • '+staff[x.creator]+'</p><div class="amount">'+money(x.value)+'</div>'+
  (x.before!=null?'<p>مبلغ قبلی <del>'+money(x.before)+'</del></p>':'')+
  '<dl><dt>مسئول</dt><dd>'+(roles[x.owner]||'—')+'</dd><dt>آخرین مهلت</dt><dd>'+officeStamp(x.due)+'</dd><dt>مدارک</dt><dd>'+fa(x.files)+' پیوست نمونه</dd><dt>وضعیت</dt><dd>'+labels[x.state]+'</dd></dl>'+
  '<p class="hint">'+advice(x)+'</p>'+(x.reason?'<p>دلیل • '+esc(x.reason)+'</p>':'')+
@@ -82,9 +82,10 @@ function correspondence(){
  row(pick('type','نوع نامه',types,l.type),field('to','گیرنده',l.to),field('subject','موضوع',l.title))+
  row(pick('category','دسته',phrases.map(a=>a[0]),cat),pick('phrase','عبارت',phrases[cat].slice(1)),button('insert','افزودن'))+
  '<label>متن فارسی<textarea id="body" maxlength="1600">'+esc(l.body)+'</textarea></label>'+
+ '<details><summary>ریز مبلغ همین نسخه</summary>'+(l.lines||d.lines).map(v=>'<p>'+esc(v.name)+' • '+money(v.count*v.price)+'</p>').join('')+'</details>'+
  row(button('edit','ذخیرهٔ متن','key'),button('sign','تأیید نمایشی'),button('register','شماره‌گذاری'),button('new','نامهٔ بعدی'))+
  row(pick('paraph','پاراف',phrases[10].slice(1)),pick('target','ارجاع به',roles),button('refer','ثبت ارجاع'))+
- '<details><summary>پیش‌نمایش گروهی متن ذخیره‌شده</summary>'+['واحد برنامه‌ریزی','واحد پشتیبانی','واحد مالی'].map(to=>'<p>'+to+' • '+esc(renderText({...d,letter:{...l,to}},l.body))+'</p>').join('')+'</details>'+
+ '<details id="merge-preview"><summary>پیش‌نمایش گروهی متن ذخیره‌شده</summary>'+['واحد برنامه‌ریزی','واحد پشتیبانی','واحد مالی'].map(to=>'<p>'+to+' • '+esc(renderText({...d,letter:{...l,to}},l.body))+'</p>').join('')+'</details>'+
  d.letters.map(x=>'<p>'+esc(x.number)+' • '+esc(x.title)+' • '+esc(x.parent||'مستقل')+'</p>').join('')+
  (l.refs||[]).map(t=>'<p>'+esc(t)+'</p>').join(''))+
  '<div>'+letter(d)+row(button('print','چاپ یا PDF'),button('word','Word'),button('excel','Excel'),button('json','تعریف فرایند'))+'</div></div>';
@@ -100,7 +101,7 @@ function connect(){
   channel.onmessage=e=>{if(e.data==='ready')sync()};
  }
 }
-function sync(){if(scope()==='0-0'&&user()===0)channel?.postMessage({stage:db().stage})}
+function sync(){if(scope()==='0-0'&&user()===0)channel?.postMessage({stage:db().stage,committee:db().committee===true})}
 connect();
 function organization(){
  const d=db(),x=d.items[0];
@@ -120,6 +121,10 @@ function runStage(){
   if(i===1&&x.version!==1)throw Error('برای اجرای مجدد از نمونهٔ تازه استفاده کنید');
   if(i===2)d.scope=scope();
   if(i===3)x.plan=structuredClone(d.published);
+  if(i===4){
+   if(d.letter.number)throw Error('برای تمرین از پروندهٔ تازه استفاده کنید');
+   d.lines[1].price=8000000;x.value=total(d);revokeDraft(d);
+  }
   if(i===5)x.files=3;
   if(i===6&&!x.files)throw Error('مدرک لازم است');
   if(i===7)x.value=total(d);
@@ -138,8 +143,8 @@ function runStage(){
   if(i===21&&d.committee)d.notices.push('جلسه '+fa(jal(addWork(d.p,base,2))));
   if(i===22&&d.committee)run(4,'approve');
   if(i===23&&x.state===4)run(5,'approve');
-  if(i===24){if(x.state!==5)throw Error('تأییدها کامل نیست');if(d.letter.number)throw Error('نامهٔ بعدی را انتخاب کنید');replaceLetter(d,{title:'سفارش تجهیزات اداری'})}
-  if(i===25)d.letter.sign=2;
+  if(i===24){if(x.state!==5)throw Error('تأییدها کامل نیست');if(d.letter.number)throw Error('نامهٔ بعدی را انتخاب کنید');replaceLetter(d,{title:'سفارش تجهیزات اداری',body:sample().letter.body.replace('لطفاً',d.committee?'پیرو مصوبهٔ کمیتهٔ خرید، لطفاً':'لطفاً')})}
+  if(i===25){endorse(d);endorse(d)}
   if(i===26&&!number(d,d.letter))throw Error('ثبت شماره انجام نشد');
   if(i===27)d.payment=x.value;
   if(i===28)d.ready=true;
@@ -205,7 +210,10 @@ document.onkeydown=e=>{
  }
 };
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-function excel(d){return workbook({title:'گردش خرید',columns:['کالا','تعداد','فی','مبلغ'],rows:d.lines.map(x=>[x.name,x.count,x.price,x.count*x.price]),sums:[3]})}
+function excel(d){
+ const lines=d.letter.number?d.letter.lines:d.lines;
+ if(!d.letter.number&&total(d)!==d.items[0].value)throw Error('مبلغ و ریز اقلام همخوان نیستند');
+ return workbook({title:'گردش خرید',columns:['کالا','تعداد','فی','مبلغ'],rows:lines.map(x=>[x.name,x.count,x.price,x.count*x.price]),sums:[3]})}
 document.onclick=async({target})=>{
  const t=target.closest('button');if(!t)return;
  if(t.dataset.page!=null)return nav(+t.dataset.page);
@@ -230,7 +238,7 @@ document.onclick=async({target})=>{
  case 'next':{const a=list();id=a[(a.indexOf(x)+1)%a.length].id;break}
  case 'net':online=!online;say(online?'ارتباط برقرار شد':'تصمیم‌گیری موقتاً غیرفعال است');break;
  case 'batch':{let n=0;for(const x of list())if(marked.has(x.id)){if(!x.read.includes(u))x.read.push(u);n++}say(fa(n)+' مورد • خارج از نتایج '+fa(marked.size-n));marked.clear();break}
- case 'star':x.star=!x.star;break;
+ case 'star':x.stars=x.stars.includes(u)?x.stars.filter(i=>i!==u):[...x.stars,u];break;
  case 'grant':if(!u)d.delegate=d.clock+120;break;
  case 'revoke':if(!u)d.delegate=null;break;
  case 'hour':case 'day':if(!u)advance(d,t.id==='hour'?60:1440);break;
@@ -250,14 +258,14 @@ document.onclick=async({target})=>{
   if(!v.to||!v.title||!v.body||/[{}]/.test(renderText(d,v.body)))return say('گیرنده، عنوان و متغیرها را بررسی کنید');
   if(!replaceLetter(d,v))return say('نامه ثبت شده است. نامهٔ بعدی را انتخاب کنید.');say('ذخیره شد و تأییدهای قبلی لغو شد');break}
  case 'refer':(d.letter.refs??=[]).push($('target').value+' • '+renderText(d,$('paraph').value));break;
- case 'sign':if(d.letter.sign<2)d.letter.sign++;break;
+ case 'sign':if(!endorse(d))say('نسخهٔ ثبت‌شده یا مبلغ نامعتبر است');break;
  case 'register':say(number(d,d.letter)?'شماره ثبت شد':'دو تأیید لازم است یا نامه قبلاً ثبت شده');break;
  case 'new':if(!d.letter.number)return say('ابتدا نامهٔ جاری را ثبت کنید');d.letter={...sample().letter,parent:d.letter.number};break;
  case 'step':return runStage();
  case 'reset':if(!confirm('داده‌های تمرینی این شعبه بازنشانی شود؟'))return;stores.set(scope(),sample());epoch++;connect();id=125;break;
  case 'print':return window.print();
  case 'json':return download(new Blob([JSON.stringify(d.published,null,2)],{type:'application/json'}),'purchase.json');
- case 'word':case 'excel':{const f=await(t.id==='word'?word(d):excel(d));if(guard===epoch)download(f,t.id==='word'?'letter.docx':'purchase.xlsx');return}
+ case 'word':case 'excel':{const revision=revisionKey(d,d.letter);let f;try{f=await(t.id==='word'?word(d):excel(d))}catch(e){if(guard===epoch)say(e.message);return}if(guard===epoch&&revision===revisionKey(d,d.letter))download(f,t.id==='word'?'letter.docx':'purchase.xlsx');return}
  }
  draw();
  if(op==='open')document.querySelector('[data-op=open][data-id="'+id+'"]')?.focus();else if(t.id)$(t.id)?.focus();

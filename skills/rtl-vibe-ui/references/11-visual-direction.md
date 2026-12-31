@@ -118,3 +118,5 @@ mixed codes, art crops and consistency with approved brand assets. Compare
 action visibility, readable rows, clipping, contrast and focus. Record
 regressions alongside gains. Geometry alone cannot score beauty. Without
 a baseline label the review single-state and avoid improvement claims.
+
+For multiple concepts, vary structure, density and interaction model before varying palette. Record the mobile reading order and implementation cost of each option. Inspect a representative long label, mixed identifier, empty state and recovery in each. Test whether removing a repeated decoration harms grouping before calling it a cliché.

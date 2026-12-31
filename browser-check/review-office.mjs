@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const path=n=>fileURLToPath(new URL('../docs/office-review/'+n,import.meta.url));
 const lab=n=>new URL('../skills/rtl-vibe-ui/examples/'+n+'.html',import.meta.url).href;
 await mkdir(path(''),{recursive:true});
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
  const ctx=await browser.newContext({locale:'fa-IR',hasTouch:true,viewport:{width:1360,height:940}});
  const errors=[];
@@ -52,7 +52,7 @@ try{
  nav(13);$('r0').value='۵۰۰۰۰۰۰';click('rules');click('publish');ok(47,d.published.version===2&&x.plan.version===1);
  $('amount').value='6000000';click('simulate');ok(48,$('route').textContent.includes('تدارکات'));
  nav(16);ok(49,phrases.length===12&&new Set(phrases.flatMap(x=>x.slice(1))).size===120);
- if(document.querySelectorAll('details p').length!==3)throw Error('preview');
+ if(document.querySelectorAll('#merge-preview p').length!==3)throw Error('preview');
  id=133;nav(1);if(!$('detail').textContent.includes('پیشنهاد'))throw Error('capacity');nav(13);if(!$('view').innerText.includes('اثر تغییر'))throw Error('impact');nav(16);
  change('category',10);click('insert');ok(50,$('body').value.includes('جهت اطلاع'));
  $('body').value='{ناشناخته}';click('edit');ok(51,d.letter.revision===1);
@@ -63,8 +63,8 @@ try{
  click('refer');ok(58,d.letter.refs.length===1);
  const h=sample();ok(59,dueAt(base,8,h.p)===base*1440+960);ok(60,dueAt(base,9,h.p)===(base+2)*1440+540);
  ok(61,dueAt(base,13,h.p)===(base+4)*1440+540);
- const before=h.items[0].due;cmd(h,0,0,'pause');advance(h,100);cmd(h,0,0,'resume');ok(62,h.items[0].due===before+100);
- advance(h,1440);ok(63,h.items[0].escalated);const count=h.notices.length;advance(h,0);ok(64,h.notices.length===count);
+ cmd(h,0,0,'pause');advance(h,100);cmd(h,0,0,'resume');ok(62,h.items[0].due===(base+2)*1440+580);
+ advance(h,2880);ok(63,h.items[0].escalated);const count=h.notices.length;advance(h,0);ok(64,h.notices.length===count);
  const z=sample();ok(65,!access(z,z.items[9],0)&&access(z,z.items[9],5));ok(66,cmd(z,0,0,'approve')&&command(z,125,0,1,'approve')==='تکراری');
  ok(67,command(z,125,2,1,'approve')==='نسخه تغییر کرده است');ok(68,command(z,125,0,1,'reject','x','125/0/1/approve')==='شناسهٔ ناسازگار');
  z.disabled=[2];ok(69,!cmd(z,0,2,'approve'));change('org',1);ok(70,!db().letters.length&&db()!==d);change('branch',1);ok(71,scope()==='1-1');

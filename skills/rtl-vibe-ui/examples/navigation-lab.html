@@ -146,12 +146,21 @@ const list=[
 const records=Array.from({length:80},(_,i)=>{const code=String(125+i).padStart(5,'0');return {id:'inv'+code,g:1,name:'فاکتور '+code,code,alias:'INV-'+code,parent:'orders'}});
 const registry=[...list,...records],by=new Map(registry.map(x=>[x.id,x]));
 const keys=['org','branch','year','role'],scope=()=>keys.map(k=>$(k).selectedIndex).join('-');
+const snapshot=new URLSearchParams(location.search);
+const salesView=snapshot.get('demoSales');
+const identityScope=snapshot.get('demoScope');
+const storageName=name=>salesView===null?name:name+':identity:'+JSON.stringify([identityScope,salesView]);
 try{
- const saved=JSON.parse(sessionStorage.getItem('rahbar-demo')||'null');
+ const saved=JSON.parse(sessionStorage.getItem(storageName('rahbar-demo'))||'null');
  if(saved)keys.forEach((k,i)=>{if($(k).options[saved[i]])$(k).selectedIndex=saved[i]});
 }catch{}
+if(salesView!==null&&/^[01]-[01]-\d+$/.test(identityScope)){
+ const [company,branch]=identityScope.split('-').map(Number);
+ $('org').selectedIndex=company;$('branch').selectedIndex=branch;
+ $('org').disabled=$('branch').disabled=true;
+}
 let context=scope(),revoked=false,failed=false,collapsed=false,group=0,active='home',tabs=[],closed=[],recent=[],steps=0,epoch=0;
-try{revoked=sessionStorage.getItem('rahbar-revoked')==='true'}catch{}
+try{revoked=sessionStorage.getItem(storageName('rahbar-revoked'))==='true'}catch{}
 $('revoke').setAttribute('aria-pressed',revoked);
 const narrow=matchMedia('(max-width:52rem)');
 const stores=new Map();
@@ -160,7 +169,6 @@ function space(){
  return stores.get(context.slice(0,-2));
 }
 // Snapshot of simulated sales capabilities, never an authorization source.
-const salesView=new URLSearchParams(location.search).get('demoSales');
 const permits=i=>salesView===null||(/^[01]{5}$/.test(salesView)&&salesView[i]==='1');
 function mapped(x){
  if(salesView===null||x.g!==1)return true;
@@ -174,9 +182,9 @@ let state=new Map();
 function view(id=active){if(!state.has(id))state.set(id,fresh());return state.get(id)}
 let favorites=[];
 function loadFav(){
- try{favorites=JSON.parse(localStorage.getItem('rahbar:'+context)||'[]').filter(id=>allowed(by.get(id)))}catch{favorites=[]}
+ try{favorites=JSON.parse(localStorage.getItem(storageName('rahbar:'+context))||'[]').filter(id=>allowed(by.get(id)))}catch{favorites=[]}
 }
-function saveFav(){try{localStorage.setItem('rahbar:'+context,JSON.stringify(favorites))}catch{$('msg').textContent='ذخیرهٔ دائمی ممکن نیست.'}}
+function saveFav(){try{localStorage.setItem(storageName('rahbar:'+context),JSON.stringify(favorites))}catch{$('msg').textContent='ذخیرهٔ دائمی ممکن نیست.'}}
 function audit(nodes){
  const ids=new Map(),errors=[];
  for(const n of nodes){if(ids.has(n.id))errors.push('duplicate');ids.set(n.id,n)}
@@ -316,7 +324,7 @@ function toggleScope(){
   context.split('-').forEach((v,i)=>$(keys[i]).selectedIndex=+v);return;
  }
  context=scope();tabs=['home'];recent=[];closed=[];state.clear();
- try{sessionStorage.setItem('rahbar-demo',JSON.stringify(keys.map(k=>$(k).selectedIndex)))}catch{}
+ try{sessionStorage.setItem(storageName('rahbar-demo'),JSON.stringify(keys.map(k=>$(k).selectedIndex)))}catch{}
  $('items').replaceChildren();$('query').value='';$('content').replaceChildren();
  loadFav();history.replaceState(null,'','#home');navigate('home',false);
 }
@@ -375,7 +383,7 @@ $('star').onclick=()=>{
 };
 $('revoke').onclick=()=>{
  revoked=!revoked;$('revoke').setAttribute('aria-pressed',revoked);
- try{sessionStorage.setItem('rahbar-revoked',String(revoked))}catch{}
+ try{sessionStorage.setItem(storageName('rahbar-revoked'),String(revoked))}catch{}
  tabs=tabs.filter(id=>allowed(by.get(id)));closed=[];recent=recent.filter(id=>allowed(by.get(id)));
  for(const id of state.keys())if(!allowed(by.get(id)))state.delete(id);
  $('items').replaceChildren();$('query').value='';loadFav();

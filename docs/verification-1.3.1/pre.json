@@ -1,0 +1,116 @@
+[
+  {
+    "id": "X1-1999",
+    "ok": true,
+    "detail": true
+  },
+  {
+    "id": "X1-2000",
+    "ok": false,
+    "detail": "enc is not defined"
+  },
+  {
+    "id": "X1-2001",
+    "ok": false,
+    "detail": "enc is not defined"
+  },
+  {
+    "id": "X1-4000",
+    "ok": false,
+    "detail": "enc is not defined"
+  },
+  {
+    "id": "W2-initial",
+    "ok": false
+  },
+  {
+    "id": "W1-invalidated",
+    "ok": false
+  },
+  {
+    "id": "W2-revised",
+    "ok": false,
+    "detail": [
+      42000000,
+      200000000
+    ]
+  },
+  {
+    "id": "W1-renewed",
+    "ok": true
+  },
+  {
+    "id": "W3-working-time",
+    "ok": false,
+    "detail": [
+      1,
+      960,
+      0
+    ]
+  },
+  {
+    "id": "W4-active",
+    "ok": false
+  },
+  {
+    "id": "W5-private",
+    "ok": false
+  },
+  {
+    "id": "W5-restored",
+    "ok": true
+  },
+  {
+    "id": "W6-policy-150000000",
+    "ok": true,
+    "detail": [
+      30,
+      true,
+      true,
+      185000000,
+      150000000
+    ]
+  },
+  {
+    "id": "W6-calendar-150000000",
+    "ok": true,
+    "detail": 1
+  },
+  {
+    "id": "W6-policy-250000000",
+    "ok": false,
+    "detail": [
+      30,
+      false,
+      true,
+      185000000,
+      250000000
+    ]
+  },
+  {
+    "id": "W6-calendar-250000000",
+    "ok": false,
+    "detail": 1
+  },
+  {
+    "id": "C1",
+    "ok": false,
+    "detail": [
+      "purchase-29632860@example.invalid",
+      "purchase-29632860@example.invalid",
+      "purchase-29632861@example.invalid"
+    ]
+  },
+  {
+    "id": "A1",
+    "ok": false,
+    "detail": [
+      "scrollable-region-focusable"
+    ]
+  },
+  {
+    "id": "runtime",
+    "ok": true,
+    "detail": []
+  }
+]

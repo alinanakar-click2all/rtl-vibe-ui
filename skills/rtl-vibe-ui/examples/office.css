@@ -58,3 +58,66 @@ progress{width:100%;accent-color:var(--key)}#paper{display:none}
 @media(prefers-reduced-motion:no-preference){button,.ticket{transition:background .15s}}
 @page{size:A4;margin:20mm}
 @media print{body{background:white;color:black}header,.shell{display:none}#paper{display:block}.letter{border:0;border-top:5px solid #15565a;border-radius:0;padding:0;line-height:2.6}.letter h2{padding:16px;background:#eef5f3}.letter p:nth-child(2){text-align:left}.letter p:nth-last-child(3),.letter p:nth-last-child(4){text-align:left}.letter p:last-child{border-top:1px solid #555;font-size:12px;margin-top:55px}}
+/* Queue: distinguish the selected case, put the decision above supporting metadata. */
+@media screen{
+ body{font-variant-numeric:tabular-nums;accent-color:var(--key)}
+ header{border-block-start:3px solid var(--key)}
+ header strong{font-weight:850}
+ nav small{display:flex;align-items:center;gap:8px}
+ nav small::after{content:"";flex:1;height:1px;background:#ffffff40}
+ nav [aria-current]{font-weight:750}
+ .ticket{border-inline-start:4px solid transparent;padding:2px 6px}
+ .ticket input{margin:0;inline-size:20px;block-size:20px;min-height:0;cursor:pointer}
+ .ticket button{gap:1px;line-height:1.65;padding:8px}
+ .ticket b{font-size:16px}
+ .ticket span{color:var(--ink)}
+ .tickets{scroll-padding-block:6px;scrollbar-color:#879ba7 var(--paper)}
+ .ticket button:focus-visible,nav button:focus-visible{outline-offset:-3px}
+ .ticket:focus-within{background:var(--soft)}
+ .ticket:last-child{border-bottom:0}
+ .desk aside button{display:flex;align-items:center;gap:9px;padding-inline:7px}
+ .desk aside button::before{content:"";flex:none;width:13px;height:9px;border:1.5px solid currentColor;border-radius:2px;box-shadow:-3px -4px 0 -3px currentColor}
+ .desk aside button+button{border-block-start:1px solid var(--line);border-radius:0}
+ #detail{border-top:4px solid var(--key);box-shadow:0 6px 18px #1531470a}
+ #detail h2{margin-block:5px 0}
+ .amount{font-size:clamp(21px,1.8vw,26px);margin-block:5px 10px}
+ dl{margin-block:8px 12px}
+ dt,dd{padding-block:5px}
+ dd{font-weight:600}
+ .hint{border-radius:6px;color:var(--key);font-weight:650}
+ #detail label:has(#reason),#detail label:has(#revised){display:grid;gap:4px}
+ #detail :is(#reason,#revised){margin:0;width:100%}
+ #detail .row:has(#approve)>button{flex:auto}
+ #reject{color:#922e26}
+ #reject:hover{background:#ffefeb}
+ #detail details{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+}
+@media screen and (min-width:821px){
+ nav{position:sticky;top:0;max-height:100vh;overflow-y:auto;scrollbar-width:thin}
+ main{padding-block:14px}
+}
+@media screen and (max-width:820px){
+ nav small{display:none}
+ header strong{width:auto}
+ header label{display:grid;gap:2px}
+ header label select{margin:0}
+ input:not([type=checkbox]),textarea,select{font-size:16px}
+}
+@media screen and (max-width:660px){
+ header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;padding:8px 12px}
+ header strong{font-size:21px}
+ header strong::before{width:24px;height:24px}
+ header .key{grid-column:2;grid-row:1;font-size:13px;padding:4px}
+ header label{display:flex;align-items:center;gap:4px}
+ header label select{flex:1}
+ .row:has(#search){display:grid;grid-template-columns:1fr 1fr}
+ #search{grid-column:1/-1;width:100%;margin:0}
+ .row:has(#search) label{display:flex;align-items:center}
+ .row:has(#search) select{flex:1}
+ .ticket button{padding-block:7px}
+ .tickets,.phone .tickets{max-height:204px}
+}
+@media screen and (max-width:360px){
+ header label,.row:has(#search) label{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+ header select,.row:has(#search) select{width:100%;margin:0}
+}

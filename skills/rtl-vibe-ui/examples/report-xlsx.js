@@ -4,6 +4,7 @@ async function workbook({title,columns,rows,sums,scope=""},progress=()=>{}){
  const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
  const xml=v=>String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const {file,finish}=officePackage();
+ const enc=new TextEncoder();
  const col=i=>String.fromCharCode(i+66);
  function cell(addr,value,style=0,formula=''){
   const attr='<c r="'+addr+'" s="'+style+'"';

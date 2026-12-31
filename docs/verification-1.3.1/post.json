@@ -1,0 +1,114 @@
+[
+  {
+    "id": "X1-1999",
+    "ok": true,
+    "detail": true
+  },
+  {
+    "id": "X1-2000",
+    "ok": true,
+    "detail": true
+  },
+  {
+    "id": "X1-2001",
+    "ok": true,
+    "detail": true
+  },
+  {
+    "id": "X1-4000",
+    "ok": true,
+    "detail": true
+  },
+  {
+    "id": "W2-initial",
+    "ok": true
+  },
+  {
+    "id": "W1-invalidated",
+    "ok": true
+  },
+  {
+    "id": "W2-revised",
+    "ok": true,
+    "detail": [
+      42000000,
+      42000000
+    ]
+  },
+  {
+    "id": "W1-renewed",
+    "ok": true
+  },
+  {
+    "id": "W3-working-time",
+    "ok": true,
+    "detail": [
+      4,
+      600,
+      8
+    ]
+  },
+  {
+    "id": "W4-active",
+    "ok": true
+  },
+  {
+    "id": "W5-private",
+    "ok": true
+  },
+  {
+    "id": "W5-restored",
+    "ok": true
+  },
+  {
+    "id": "W6-policy-150000000",
+    "ok": true,
+    "detail": [
+      30,
+      true,
+      true,
+      185000000,
+      150000000
+    ]
+  },
+  {
+    "id": "W6-calendar-150000000",
+    "ok": true,
+    "detail": 1
+  },
+  {
+    "id": "W6-policy-250000000",
+    "ok": true,
+    "detail": [
+      30,
+      false,
+      false,
+      185000000,
+      250000000
+    ]
+  },
+  {
+    "id": "W6-calendar-250000000",
+    "ok": true,
+    "detail": 0
+  },
+  {
+    "id": "C1",
+    "ok": true,
+    "detail": [
+      "event-a@example.invalid",
+      "event-b@example.invalid",
+      "event-a@example.invalid"
+    ]
+  },
+  {
+    "id": "A1",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "id": "runtime",
+    "ok": true,
+    "detail": []
+  }
+]

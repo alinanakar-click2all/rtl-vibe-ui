@@ -485,3 +485,34 @@ node --test tests/recovery-ui.test.mjs
 ```
 
 The date-only adapter uses UTC as an internal conversion coordinate, not as the stored business date. The time-zone day helper is separately tested with explicit instants. The simulated connection switch is not browser/OS offline mode; queue state is not durable. The fake receiver demonstrates one idempotency contract, not production deduplication. Images are generated SVG fixtures, not uploaded files. Export is a fixed synthetic CSV, not a general spreadsheet-injection-safe exporter or verified print/PDF feature. The review role and write counter are mock-only, not authorization. Actual execution results belong to the relevant CI run; manual screen reader, real API, storage and cross-browser integration remain separate gates.
+
+## Cross-surface release review
+
+Build the actual package first. Record its version and digest. Run each critical
+scenario on the extracted copy, including rejected and interrupted paths. A
+source test, an example, a generated answer and an installation check prove
+different things. Track missing evidence separately from failure.
+
+- For persisted or role-sensitive state, cover account and branch switches in
+  the same tab, a cold restart, revoked access, an old response arriving last,
+  and a return to the original account. Recheck focus and unsent edits.
+- For bulk selection and finance, preserve stable row IDs and explicit exclusions.
+  Reconcile source, screen, printable record and spreadsheet after correction.
+  Check cached as well as formula totals. Reopen the result independently.
+- For timing or visual claims, keep scope, viewport, font, dataset and user
+  preference fixed. Record sample count, median, slow tail, device and limits.
+  Recheck focus and reading order after cancel, reverse, reload and resize.
+- Separate a test that was never discovered from a skipped one. Count first-run
+  failures separately from retries. For a meaningful regression, preserve the
+  failing input and show the same check passing after repair.
+
+## Transition safeguards
+
+Check the matching transition and its reverse. Include these checks in the answer when relevant.
+
+- Pause/resume consumes remaining scheduled minutes across short shifts and holidays. Keep earlier SLA breaches in history. For personal flags switch A → B → A within and across company/branch and verify isolation and restoration.
+- A handoff needs a traceable receipt tied to the submitted revision. If delivery is unknown, show who reconciles it before retry.
+- During IME composition preserve focus and raw text. Suppress intermediate searches and shortcuts, deduplicate the final input, reset composing state and stale selection on reopen.
+- Cancel returns focus to the enabled opener. After commit choose a stable next target if the opener becomes disabled. Announce once.
+- Reverse interrupted motion from current progress. Test open/close/reopen separately in RTL and LTR, including focus and backdrop cleanup. Check real-device keyboard and safe-area behavior separately from emulation.
+- Across a counter digit boundary, track intermediate button geometry and focus with font and data delayed separately. Preserve the full count at zoom.

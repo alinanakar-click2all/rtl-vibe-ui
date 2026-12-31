@@ -73,3 +73,5 @@ invalid inputs, stale responses and duplicate keys. Rasterize representative and
 boundary pages at fixed scale and compare under the same engine, font and paper.
 Record time to first page, full generation, memory, file size and any unverified
 reader, printer or screen-reader behavior separately.
+
+Compare both lines and totals to the approved revision. Keep quantities and signed adjustments visible. Check an empty result, one row and a full block plus its two neighbors. Reopen files with an independent reader. Validate long print previews with keyboard scrolling and a named region.

@@ -18,7 +18,7 @@
    }
    if(lab==='calendar-lab.html'){
     if(!can())return;
-    if(last<21&&x.stage>=21){
+    if(last<21&&x.stage>=21&&x.committee===true){
      const n=addWork(db().p,base,2),slot=slots(db().p,db().events,n,[0,1],60)[0];
      if(slot&&reserve(db(),slot)){db().events.at(-1).title='کمیتهٔ خرید • روند';if(scene===1||scene===4)draw()}
     }

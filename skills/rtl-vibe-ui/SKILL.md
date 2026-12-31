@@ -5,12 +5,13 @@ description: >-
   interfaces for Persian (fa), Arabic (ar), and mixed RTL/LTR applications.
   Use for RTL layouts, bilingual UI, typography, forms, navigation, Tailwind CSS,
   component libraries, accessibility, design tokens, visual hierarchy,
-  task flows, UX review, and RTL code review.
+  task flows, UX review, and RTL code review. Covers Persian dashboards, reports,
+  Solar Hijri dates, document management, identity, messaging and approval queues.
   Apply direction-aware patterns without overwriting an existing brand identity.
 license: MIT
 metadata:
   author: "علی نعناکار"
-  version: "1.3.0"
+  version: "1.3.1"
   repository: "https://github.com/alinanakar-click2all/rtl-vibe-ui"
 ---
 
@@ -234,10 +235,37 @@ or safe areas, use [mobile checks](references/07-checklist.md#42-mobile-browser-
 For Playwright screenshot comparisons or baseline review, use
 [visual regression checks](references/07-checklist.md#51-playwright-visual-regression).
 
-### Step 8 — For stateful operational interfaces (optional)
+### Step 8 — Route by task before designing or reviewing
 
-For operational work, read the matching sections of [reference 08](references/08-operational-workflows.md)
+Read the **matching** guides from the map below, including secondary surfaces the user
+actually needs. Choose by behavior, even when the prompt contains no English keywords.
+
+- داشبورد / گزارش / خروجی: 08 §11 for source, scope, units, alternative table and
+  independent totals. Add 14 for print, files and large exports.
+- ورود اطلاعات / کارتابل / مکاتبات: 12 for editable rows and drafts, 19 for
+  decisions and queues, 20 for registered correspondence. Add 15 for permission,
+  acting role or company changes. Navigation and multi-tab history use 13.
+- اعلان / پیوست / تقویم: 16 for feedback, delivery and deduplication, 17 for
+  documents and upload lifecycle, 18 for dates, resources and meetings.
+- For multi-module work identify the single authoritative revision, the actor,
+  the policy and the business event at each handoff. Test a branch where an action
+  must **not** occur as well as the normal route. Never infer a decision from
+  step number, a toast or a UI permission bit.
+- On a fresh screen use 10 and 11 to distinguish the task visually. For a ledger
+  prioritize aligned amounts and subtotals, for a queue emphasize ownership and
+  next action, for a planner put time and availability first. Preserve existing
+  product identity. Compare at narrow and wide widths before claiming visual quality.
+- Before a concise answer check for omitted requirements, including focus after
+  changes, revoked access, draft policy, stable IDs, late responses and recovery
+  after restart where relevant. Report measured results separately from proposals.
+  A short answer should preserve material caveats and the acceptance check.
+
+### Step 9 — For stateful operational interfaces
+
+For stateful work, read the matching sections of [reference 08](references/08-operational-workflows.md)
 (data §§2–5, forms §6, request lifetime §7, offline and draft recovery §8, reports §11).
+For input, motion, focus, layout stability, deadlines, handoffs or personal state, check the relevant [transition safeguards](references/09-operational-acceptance.md#transition-safeguards) even in a short review.
+For mobile keyboard issues, explicitly test open and closed states and distinguish emulation from physical hardware. For shifts during refresh require uninterrupted focus on the same action and an untruncated value.
 For acceptance testing select the corresponding [reference 09 scenarios](references/09-operational-acceptance.md).
 When evaluating existing RTL tests or closing a reported gap, use
 [test design notes](references/09-operational-acceptance.md#test-design-notes).

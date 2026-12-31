@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const path=n=>fileURLToPath(new URL('../docs/calendar-review/'+n,import.meta.url));
 const lab=n=>new URL('../skills/rtl-vibe-ui/examples/'+n,import.meta.url);
 const years=JSON.parse((await readFile(path('dotnet.json'),'utf8')).replace(/^\uFEFF/,''));
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
  const ctx=await browser.newContext({locale:'fa-IR',hasTouch:true,viewport:{width:1360,height:960}});
  const errors=[];
