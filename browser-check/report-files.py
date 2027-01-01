@@ -67,15 +67,20 @@ for name,n in [('invoice',4),('sales',100)]:
     total=sum(source.values())
     assert s[f'G{n+6}'].value==book.worksheets[0]['E6'].value==total
     read=[]
+    digits=str.maketrans('۰۱۲۳۴۵۶۷۸۹٬','0123456789,')
     for page in doc:
-        lines=page.get_textpage().get_text_range().translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٬','0123456789,')).splitlines()
-        for line in lines:
-            m=re.search(r'0{10,}\d{3,}',line)
-            if m:
-                code=m[0]
-                assert int(line.split()[-1].replace(',',''))==source[code],line
-                read.append(code)
-    assert read==[r[2] for r in rows] and format(total,',') in ' '.join(lines)
+        page_text=page.get_textpage()
+        content=page_text.get_text_range().translate(digits)
+        for code in re.findall(r'0{10,}\d{3,}',content):
+            # PDFium can emit the description last. Read the leftmost
+            # amount column at the identifier's height on these A4 forms.
+            index=page_text.search(code).get_next()[0]
+            _,bottom,_,top=page_text.get_charbox(index)
+            amount=page_text.get_text_bounded(0,bottom-3,page.get_width()*.21,top+3)
+            amount=amount.translate(digits).strip()
+            assert amount==format(source[code],','),(code,amount,source[code])
+            read.append(code)
+    assert read==[r[2] for r in rows] and format(total,',') in content
     print(name,len(read),total,'cases 16-25')
 s=load_workbook(root/'literal.xlsx').worksheets[1]
 assert s['B6'].data_type=='s' and s['B6'].value=='=1+1'
