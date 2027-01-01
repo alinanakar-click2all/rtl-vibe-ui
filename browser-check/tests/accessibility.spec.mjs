@@ -266,6 +266,8 @@ for (const [name, triggers] of Object.entries(surfaces)) {
       await expect(page.getByRole('dialog',{name:'منوی اصلی'})).toBeVisible();
       await inspect(page, 'menu-dark', info);
       await page.setViewportSize({width:1100,height:720});
+      await expect(page.locator('#mobile-nav-toggle')).toHaveAttribute('aria-expanded','false');
+      await expect(page.locator('.sidebar')).not.toHaveAttribute('inert','');
       await expect(page.locator('.nav-item.active')).toBeFocused();
       await page.setViewportSize({width:320,height:760});
       await expect(menu).toBeFocused();

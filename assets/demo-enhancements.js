@@ -125,20 +125,34 @@
   let lastFocus = document.activeElement;
   document.addEventListener('focusin', e => { lastFocus = e.target; });
   let wasCompact = narrow.matches;
+  const focusNavigation = (target, compact) => {
+    if (!target) return;
+    target.focus();
+    // WebKit can clear focus when the old breakpoint hides a focused control.
+    // Retry after layout only when focus was lost, never over a user's new target.
+    requestAnimationFrame(() => {
+      if (narrow.matches === compact && !activeOverlay && document.hasFocus() &&
+          document.activeElement === document.body && target.getClientRects().length) {
+        target.focus();
+      }
+    });
+  };
   const onViewportChange = () => {
     const compact = narrow.matches;
     const focused = document.activeElement === document.body ? lastFocus : document.activeElement;
     sidebar.inert = compact && activeOverlay !== 'mobile';
     if (!compact && activeOverlay === 'mobile') {
-      returnFocus = $('.nav-item.active', sidebar) || $('.nav-item', sidebar);
+      returnFocus = null;
       close();
+      focusNavigation($('.nav-item.active', sidebar) || $('.nav-item', sidebar), false);
     } else if (wasCompact !== compact && !activeOverlay) {
-      if (compact && sidebar.contains(focused)) navToggle.focus();
-      if (!compact && focused === navToggle) $('.nav-item.active', sidebar)?.focus();
+      if (compact && sidebar.contains(focused)) focusNavigation(navToggle, true);
+      if (!compact && focused === navToggle) focusNavigation($('.nav-item.active', sidebar), false);
     }
     wasCompact = compact;
   };
   narrow.addEventListener('change', onViewportChange);
+  window.addEventListener('resize', onViewportChange);
   onViewportChange();
   drawer.inert = true;
   drawer.setAttribute('aria-hidden', 'true');
