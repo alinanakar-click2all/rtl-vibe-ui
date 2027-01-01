@@ -1,18 +1,36 @@
 # RTL Vibe UI
 
-[نقشهٔ راه](ROADMAP.md) · [فهرست کارها](docs/backlog.md) · [گزارش اسپرینت اول](docs/sprint-01/README.md)
+[English guide](docs/english.md) · [Live demos](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#labs) · [Request an RTL audit](docs/rtl-audit.en.md)
 
-**اسکیل طراحی، پیاده‌سازی و بازبینی رابط‌های فارسی، عربی و دوزبانه برای ایجنت‌های کدنویسی**
+**رابط فارسی و عربی را در پروژهٔ خودتان طراحی، پیاده‌سازی و بازبینی کنید.** این اسکیل متن دوجهته، فرم‌ها، تقویم شمسی و مسیرهای چندمرحله‌ای را با توجه به کد و سیستم طراحی محصول شما بررسی می‌کند.
 
 [![Validate Skill](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/workflows/validate-skill.yml/badge.svg?branch=main)](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/workflows/validate-skill.yml) [![Release](https://img.shields.io/github/v/release/alinanakar-click2all/rtl-vibe-ui)](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) [![License](https://img.shields.io/badge/license-MIT-146454)](LICENSE)
 
-[دریافت نسخهٔ پایدار](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) · [نصب](#نصب) · [اجرای سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html) · [همهٔ آزمایشگاه‌ها](https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs) · [English guide](docs/english.md)
+[دانلود رایگان](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) · [راهنمای نصب](#نصب) · [۱۳ دموی تعاملی](https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs) · [نمونه‌گزارش PDF](docs/product/1.3.0/rtl-audit-sample.pdf) · **[درخواست ممیزی تخصصی](docs/rtl-audit.fa.md)**
 
-با یک درخواست شروع کنید. اسکیل ساختار پروژه را بررسی می‌کند و متناسب با کار، از میان ۲۰ راهنمای تخصصی الگوهای مناسب را انتخاب می‌کند. می‌توانید چیدمان، متن چندجهته، فرم‌ها و فرایندهای سازمانی را در چارچوب طراحی فعلی محصول بررسی کنید.
+وقتی دو شناسهٔ `INV-27/A` و `INV-27/B` در موبایل یکسان دیده می‌شوند، کاربر ممکن است سفارش اشتباه را باز کند. از ایجنت بخواهید علت را در کد پیدا کند و آزمونی پیشنهاد دهد که نشان دهد هر دو شناسه بعد از اصلاح خوانا و قابل کپی‌اند.
 
-> با `$rtl-vibe-ui` کارتابل خرید را برای فارسی و انگلیسی بازبینی کن. شناسهٔ INV-27، مبلغ، ترتیب حرکت با صفحه‌کلید و حفظ انتخاب بعد از تغییر زبان را بررسی کن. فعلاً فقط ایرادها و روش بازتولید را گزارش بده.
+> با `$rtl-vibe-ui` فهرست سفارش‌ها را در عرض ۳۲۰ پیکسل برای فارسی و انگلیسی بازبینی کن. خوانایی و کپی شناسه، ترتیب حرکت با Tab و حفظ انتخاب بعد از تغییر زبان را بررسی کن. برای هر ایراد، محل کد، روش بازتولید و معیار قبولی بده. موارد آزمایش‌نشده را مشخص کن و فایل‌ها را تغییر نده.
 
 [![کارتابل سه‌ستونهٔ روند در نسخهٔ ۱٫۳٫۱](docs/verification-1.3.1/office-after-1366.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/office-lab.html)
+
+## از کجا شروع کنم؟
+
+| نیاز شما | مسیر پیشنهادی | خروجی |
+|---|---|---|
+| بررسی یک رابط در مخزن خودتان | [نصب اسکیل رایگان](#نصب) و [۲۰ راهنمای تخصصی](skills/rtl-vibe-ui/references) | پیشنهاد متناسب با کد و آزمون پذیرش |
+| دیدن رفتار رابط بدون نصب | [تمرین خرید موبایلی](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/responsive-lab.html) یا [گردش خرید سازمانی](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html) | آزمایش با دادهٔ ساختگی در مرورگر |
+| بررسی اولیهٔ یک صفحه | [ابزار رایگان RTL Audit](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/) | سرنخ‌هایی برای بازبینی دستی |
+| مقایسهٔ قبل و بعد | [پیش‌نمایش آزمایشی Pro](https://alinanakar-click2all.github.io/rtl-vibe-ui/pro/pricing.html) | مقایسه در سه عرض و آشنایی با طرح آزمایشی |
+| تصمیم تیم برای انتشار | [ممیزی کارشناسی با برآورد پروژه‌ای](docs/rtl-audit.fa.md) | یافته‌های اولویت‌دار، تصویر، آزمون پذیرش و یک بازآزمایی |
+
+### برای تیم‌های محصول
+
+سه گام مهم را انتخاب کنید. مثلاً انتخاب کالا، بازبینی سبد و ثبت نشانی. برای یک نقش در سه عرض ۳۲۰، ۷۶۸ و ۱۴۴۰ پیکسل، موانع انجام کار را بررسی می‌کنیم. [گزارش نمونهٔ فروشگاه فرضی نارون](docs/product/1.3.0/rtl-audit-sample.pdf) نشان می‌دهد یک ایراد چگونه به کاری قابل تحویل به تیم فنی تبدیل می‌شود.
+
+**[مشاهدهٔ دامنه و درخواست برآورد خصوصی](https://alinanakar-click2all.github.io/rtl-vibe-ui/sales.html#start)** · [جزئیات خدمت و محدودیت‌ها](docs/rtl-audit.fa.md)
+
+اسکیل با [مجوز MIT](LICENSE) رایگان است. سفارش خدمات اختیاری است. اطلاعات مشتری، کد خصوصی یا رمز را در Issue عمومی قرار ندهید.
 
 ## نامزد انتشار ۱٫۴٫۰
 
@@ -91,6 +109,8 @@ npx skills add alinanakar-click2all/rtl-vibe-ui --skill rtl-vibe-ui
 ```
 
 ## مستندات و پیش‌نمایش
+
+[نقشهٔ راه](ROADMAP.md) · [فهرست کارها](docs/backlog.md) · [گزارش اسپرینت اول](docs/sprint-01/README.md)
 
 - [راهنمای اصلی اسکیل](skills/rtl-vibe-ui/SKILL.md)
 - [دموی رسمی](demo.html) را با فایل‌های همراه آفلاین باز کنید. نیازی به نصب فونت یا اتصال به سرویس بیرونی نیست.
