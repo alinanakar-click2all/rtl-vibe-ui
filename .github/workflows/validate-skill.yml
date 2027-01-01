@@ -192,6 +192,11 @@ jobs:
         working-directory: browser-check
         run: npx playwright install --with-deps chromium firefox webkit
 
+      - name: Verify bilingual service pages and quote drafts
+        run: |
+          node scripts/build-site.mjs "$RUNNER_TEMP/commercial-site"
+          node browser-check/check-commercial.mjs "$RUNNER_TEMP/commercial-site"
+
       - name: Test demo and labs with cross-browser accessibility checks
         working-directory: browser-check
         run: npm test

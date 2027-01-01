@@ -14,6 +14,8 @@ At 320px, two order IDs can look identical when the final letter disappears. Ask
 - **Designers** can try the [mobile shopping lab](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/responsive-lab.html) with fictional data.
 - **Product teams** can use the [free audit tool](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/), explore the [Pro pilot](https://alinanakar-click2all.github.io/rtl-vibe-ui/pro/pricing.html) or [request a scoped expert review](rtl-audit.en.md). No purchase is required to use the skill.
 
+[Compare services](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit-en.html#plans) · For multiple roles, languages or journeys, [request a custom Enterprise review](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit-en.html#enterprise). Scope, timing and fees are assessed separately.
+
 ## Install in Codex
 
 1. Open the [latest published release](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest). Download the skill ZIP and SHA256SUMS.txt from the same release. For 1.4.0, verify the SHA-256 of `rtl-vibe-ui-1.4.0.zip` before extracting it.

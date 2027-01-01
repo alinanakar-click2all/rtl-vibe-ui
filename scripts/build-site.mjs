@@ -13,8 +13,8 @@ const pairs=[
  ['identity.html','identity-en.html']
 ];
 const descriptions={
- 'audit.html':'ممیزی سه مسیر کاربر در محصول فارسی یا عربی با گزارش اولویت‌دار، شواهد تصویری و بازآزمایی اصلاحات.',
- 'audit-en.html':'Review three Persian or Arabic user journeys. Get prioritized findings, screenshots, acceptance criteria and one retest.',
+ 'audit.html':'ممیزی سه گام از یک مسیر کاربر در محصول فارسی یا عربی با گزارش اولویت‌دار، شواهد تصویری و بازآزمایی اصلاحات.',
+ 'audit-en.html':'Review three steps in one Persian or Arabic user journey. Get prioritized findings, screenshots, acceptance criteria and one retest.',
  'identity.html':'دانلود نشان RTL Vibe UI و آشنایی با رنگ‌های برند، جهت نشان و تایپوگرافی وزیرمتن.',
  'identity-en.html':'Download RTL Vibe UI marks and explore the color palette, clear space and Vazirmatn typography.'
 };
@@ -41,7 +41,7 @@ execFileSync(process.execPath,[fileURLToPath(new URL('build-audit.mjs',import.me
 for(const pair of pairs)for(const page of pair){
  const content=await readFile(new URL('site/'+page,repo),'utf8');
  const html=content.replaceAll('../skills/rtl-vibe-ui/assets/fonts/','fonts/')
-  .replace('../audit/index.html','audit/index.html')
+  .replaceAll('../audit/index.html','audit/index.html')
   .replace('../docs/services/rtl-audit/offer.pdf','offer.pdf')
   .replace('../docs/product/1.3.0/rtl-audit-sample.pdf','rtl-audit-sample.pdf')
   .replace('../extension/store/privacy.html','extension-privacy.html')

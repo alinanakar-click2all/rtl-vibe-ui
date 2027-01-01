@@ -32,6 +32,8 @@
 
 اسکیل با [مجوز MIT](LICENSE) رایگان است. سفارش خدمات اختیاری است. اطلاعات مشتری، کد خصوصی یا رمز را در Issue عمومی قرار ندهید.
 
+[مقایسهٔ خدمات](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html#plans) · برای چند نقش، زبان یا مسیر، [درخواست سازمانی](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html#enterprise) بدهید. دامنه، زمان و مبلغ جداگانه بررسی می‌شوند.
+
 ## تغییرات ۱٫۴٫۰
 
 نسخهٔ ۱٫۴٫۰ برای درخواست‌های فارسی و عربی از میان ۲۰ مرجع تخصصی انتخاب می‌کند. در پیش‌نمایش، پیمایش با صفحه‌کلید و بازگشت تمرکز پس از تغییر زبان بهبود یافته است. [دریافت نسخهٔ ۱٫۴٫۰](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.4.0) · [راهنمای بررسی بسته](docs/release-1.4.0.md)
