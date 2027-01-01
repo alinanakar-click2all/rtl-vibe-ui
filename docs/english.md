@@ -16,7 +16,7 @@ At 320px, two order IDs can look identical when the final letter disappears. Ask
 
 ## Install in Codex
 
-1. Open the [latest published release](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest). Download the skill ZIP and SHA256SUMS.txt from the same release. For 1.3.2, verify the SHA-256 of `rtl-vibe-ui-1.3.2.zip` before extracting it.
+1. Open the [latest published release](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest). Download the skill ZIP and SHA256SUMS.txt from the same release. For 1.4.0, verify the SHA-256 of `rtl-vibe-ui-1.4.0.zip` before extracting it.
 2. Back up any local customizations. Extract the complete folder so the entry point is `~/.codex/skills/rtl-vibe-ui/SKILL.md`.
 3. Start a fresh session. Try this read-only request.
 
