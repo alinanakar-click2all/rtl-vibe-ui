@@ -1,5 +1,8 @@
 # Enterprise entry and decisions
 
+<!-- cue:rotation -->
+Exercise rotation, navigating away and back, then completing the order once. Check the same item ID, exact amount, filters, address draft, focus and caret at every step.
+
 Use [the eight local examples](../examples/forms-lab.html) with invented
 data only. They simulate one tab and one revision stream, with no identity
 provider, backend, legal checks or real approvals. Use the host contract

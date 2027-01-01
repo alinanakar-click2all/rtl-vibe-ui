@@ -1,5 +1,8 @@
 # Operational workflows — reliable, stateful RTL interfaces
 
+<!-- cue:selection -->
+Test select and deselect across pages versus all matching results. Bind selection to a filter snapshot with stable IDs and exclusions. Invalidate stale selection on filter change. Immediately before the operation revalidate scope on the server and ask the user to reconfirm scope and count.
+
 > Optional RTL Vibe UI reference 08. Read after the core references when building an administrative, commerce, distribution, service, finance, or other workflow-heavy interface. This is a framework-neutral UI contract, not an ERP specification or proof that a sample product is deployed. Pair with [09 — acceptance scenarios](09-operational-acceptance.md).
 
 ## 0. First separate three kinds of rules

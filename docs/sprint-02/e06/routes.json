@@ -1,0 +1,2328 @@
+{
+  "REVISED": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "On source edits invalidate dependent votes. Record a linked letter version, reconcile lines and amount, require fresh approval before issue and preserve the original."
+    }
+  ],
+  "CONDITION": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Emit semantic events at the decision source. Drive calendar entries and letter clauses exclusively from actual events. Test active and bypassed branches and cleanup."
+    }
+  ],
+  "BLOCKXLSX": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Independently reopen final workbook, compare total row count, IDs and totals to source and test both sides of each chunk boundary."
+    }
+  ],
+  "SLAWORK": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": "sla",
+      "check": "On pause record remaining working minutes and any prior breach. Resume against dated shifts, holidays, short days and the applicable timezone. Never erase a breach or restart its escalation clock. Test both a pause before expiry and a pause after expiry."
+    }
+  ],
+  "ICSUID": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "SWITCHDRAFT": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Isolate drafts by identity and scope. Check current server permission and recover preserved drafts only on authorized return."
+    }
+  ],
+  "SCROLLPRINT": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Check keyboard access and scrolling separately from final output."
+    }
+  ],
+  "NOTIFY": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Separate delivery, replay and read state by recipient. Preserve reading position."
+    }
+  ],
+  "REUPLOAD": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Resume only after file, session, scope, permission and acknowledged offsets match."
+    }
+  ],
+  "ACCESSVIEW": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "PERSONALMARK": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Bind private marks to user, company and branch on server and client. Test another user and branch, then return to the original identity and verify restoration without leakage."
+    }
+  ],
+  "COMPOSE": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": "amend",
+      "check": "Clarify whether a number means the registered identifier or the amount. Freeze the issued letter. Link a corrective revision to it, reconcile lines and amount, invalidate dependent approvals and obtain fresh approval before reissuing. Keep an audit trail."
+    }
+  ],
+  "NAVTREE": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Group participants and tasks by role. Use unprompted tree tests. Run a separate first-click test. Record first choice, wrong paths, success and recovery per group."
+    }
+  ],
+  "NAVSCOPE": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Reauthorize server-side, invalidate history, caches and open views, fence late replies and specify protected draft retention and authorized recovery."
+    }
+  ],
+  "NAVRETURN": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Separate history from hierarchy. Preserve filters, scrolling and stable focus. Verify wrong paths."
+    }
+  ],
+  "NAVCOMMAND": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": "command",
+      "check": "For command lookup derive a separate normalized search key. Preserve the original identifier and leading zeros, require exact code matching, guard IME Enter, recheck permissions and confirm sensitive actions before execution."
+    }
+  ],
+  "BRANCHFORM": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "LINEKEY": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "BULKENTRY": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "State atomic vs partial policy. Reconcile per-row server receipts and independent counts. Exclude committed rows and explicitly retry only confirmed uncommitted rows with stable keys."
+    }
+  ],
+  "APPROVALVERSION": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Recheck server permission and authority limits against current policy and document revision. Reapprove dependent changes."
+    }
+  ],
+  "METRICSCOPE": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Hold scope, permissions, time zone and filters fixed. Independently compare record IDs and raw values for chart, card and table over the identical calendar interval."
+    }
+  ],
+  "DASHGRID": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": "selection",
+      "check": "Distinguish current page from all matching results. Bind selection to a filter snapshot with stable IDs and exclusions. Invalidate stale selection on filter change. Immediately before the operation revalidate scope on the server and ask the user to reconfirm scope and count."
+    }
+  ],
+  "PERSIANKPI": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Preserve raw values, signs and scope. Reconcile with an independent source and reject stale updates."
+    }
+  ],
+  "PLOTCHECK": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Retain scale, units, negative signs, chronological direction and gaps for missing observations. Provide an accessible data table with exact values."
+    }
+  ],
+  "CONTAINERFIT": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Find the first failing container width with long data and enlarged text. Test both sides. A display limit is not a data contract. Keep full distinguishing suffixes, amounts and units accessible by touch and keyboard."
+    }
+  ],
+  "MOBILELOOP": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": "rotation",
+      "check": "Exercise rotation, navigating away and back, then completing the order once. Check the same item ID, exact amount, filters, address draft, focus and caret at every step."
+    }
+  ],
+  "REACHMAP": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Reach maps are estimates only. Test real devices, both hands, open keyboard, zoom and button access."
+    }
+  ],
+  "DENSECOMPARE": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Keep aligned identifiers, amounts and units together. Restrict horizontal scroll to the table container and make detail reachable by keyboard."
+    }
+  ],
+  "MOTIONPROFILE": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Handle live motion preferences, cancellation and zero duration. Replace movement with immediate static feedback."
+    }
+  ],
+  "PERSIANREVEAL": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Keep joined text intact, readable once by screen readers. Test reversal, resize mid-reveal and reduced-motion static fallback."
+    }
+  ],
+  "SPRINGCANCEL": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Cancel without committing. Return from the current spring state, settle exactly at the destination and offer a keyboard path."
+    }
+  ],
+  "SALESBARS": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Render exact amounts, units and true bar proportions from frame one. Never interpolate heights or amounts. Briefly accent a static outline and respect reduced motion."
+    }
+  ],
+  "MOTIONCOST": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Report sample count, median, slow percentiles and missed frame budget under controlled repeatable conditions. State what timing cannot prove."
+    }
+  ],
+  "SPATIAL": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Justify 3D, provide static fallback and accessible controls. Measure render cost. Lower resolution, disable expensive effects, render on demand and dispose graphics resources on exit."
+    }
+  ],
+  "ARTCHOICE": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "CONCEPTS": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "For EACH option give distinct hierarchy, mobile order and a specific limitation or cost, then justify a choice."
+    }
+  ],
+  "CLICHES": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Remove one decorative feature at a time. Compare grouping and ability to compare values with the original."
+    }
+  ],
+  "CRITIQUE": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Separate observable evidence from hypotheses. Without a matched baseline never claim improvement. Specify one change and a repeatable comparison."
+    }
+  ],
+  "VISUALDELTA": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Compare decisive values at the first failing container width. For alternatives give mobile order and tradeoffs."
+    }
+  ],
+  "CROPS": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Reserve intrinsic dimensions. Keep live text, purposeful focal crops, consistent lighting and isometric axes across breakpoints."
+    }
+  ],
+  "COMPOSEINPUT": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve text, leading zeros and focus. Defer shortcuts during composition. Search once after commit and reset composition on reopening."
+    }
+  ],
+  "TOKENMOVE": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Trace semantic aliases and states in separate previews of both themes. Keep the public component API stable and outcomes mutually exclusive."
+    }
+  ],
+  "PREFILL": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Verify address scope, permission and freshness before offering a reasoned dismissible suggestion. Never overwrite edits or bypass confirmation."
+    }
+  ],
+  "DRAFTSTATUS": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Clear stale success and corrected errors. Use a single persistent live region for the current relevant status without moving focus."
+    }
+  ],
+  "HANDOFF": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Assign an explicit owner to investigate an unknown handoff. Reconcile before retrying and keep status and responsibility visible."
+    }
+  ],
+  "TREELOCALE": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Verify labels and language separately from branch geometry, host mirroring and isolated LTR shortcut text. Check actual keyboard behavior."
+    }
+  ],
+  "EVIDENCE": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Show uncertainty with stable focus. Assert unchanged counter offline, one reconciled server effect after reconnect and the normal queue path as a control."
+    }
+  ],
+  "SPEECH": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Give an uncoached task and record independent completion, actual device, language, voice settings, focus and repeated announcements."
+    }
+  ],
+  "RECOVER": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Repeat load and spike tests under identical conditions. Measure latency, errors, recovery, loss and duplicates. Distinguish failover from restoration and failback."
+    }
+  ],
+  "GOVERN": [
+    {
+      "path": "references/02-typography.md",
+      "section": "govern",
+      "check": "Compare the approved decision revision and font hash with the build and loaded font reproducibly. Revisit the decision when its rule changes. State which rendering checks automation cannot prove and record the manual review and approved exceptions."
+    }
+  ],
+  "EXPERIMENT": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Keep random assignment stable on return. Predefine primary metric, guardrails and stopping rule. Do not decide on early clicks."
+    }
+  ],
+  "BRANCHES": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check independent expectations, boundaries, counterexamples and observable effects. Preserve scope on replay."
+    }
+  ],
+  "SHORTCIRCUIT": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Test an unknown command. Assert the exact contractual unknown-command error and short-circuit before property access. Reject incidental TypeError. Compare state, queue and effect counts before and after."
+    }
+  ],
+  "PARTITION": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Give concrete representatives and separate expected outcomes per specified class. Ask what the contract requires for negative amounts before predicting acceptance or an error. Black-box classes do not prove branch coverage."
+    }
+  ],
+  "DECISION": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check independent expectations, boundaries, counterexamples and observable effects. Preserve scope on replay."
+    }
+  ],
+  "GROUPSIZE": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "PAGEEDGE": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check independent expectations, boundaries, counterexamples and observable effects. Preserve scope on replay."
+    }
+  ],
+  "FUZZ": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Within fixed scale, right-pad short fractions and trim permitted outer spaces. Give exact minor units for every valid sample. Reject repeated decimal marks explicitly."
+    }
+  ],
+  "REPLAY": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Count unique inputs separately. Record seed, version and exact sequence, replay, minimize the failing example and keep it as a regression."
+    }
+  ],
+  "PROPERTY": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Disprove sufficiency of idempotence with a constant function. Generate mixed digits with an independent mapping preserving separators and leading zeros."
+    }
+  ],
+  "SHRINK": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Generate valid fractional length bounded by scale. Replay and shrink within the same class. Test overprecision separately for rejection."
+    }
+  ],
+  "MUTANTS": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Separate equivalent, unexecuted and invalid mutants. Count distinct kills and eligible survivors. Add a discriminating assertion and rerun the identical sample."
+    }
+  ],
+  "FLAGS": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Exercise independent switch combinations. Demonstrate mutation failure, restore healthy code and verify green again."
+    }
+  ],
+  "FLAKY": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Distinguish risk from observed flakiness. Control response order, assert stable IDs and run bounded repeats with retries disabled."
+    }
+  ],
+  "RETRIES": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Exclude skips. Give initial failure numerator, executed denominator and percentage explicitly. Separate retry recoveries and avoid diagnosing cause without evidence."
+    }
+  ],
+  "DEPTH": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check independent expectations, boundaries, counterexamples and observable effects. Preserve scope on replay."
+    }
+  ],
+  "BOOLEAN": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "CONDITIONAL": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "DIAGNOSTIC": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Separate independent scenarios. Name failing field, inputs, expected and actual values. Keep coherent checks together."
+    }
+  ],
+  "WRONGERROR": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Require the intended terminal state and specific rejection code. Assert unchanged order, queue, request and effect counts. Incidental exceptions prove nothing."
+    }
+  ],
+  "ORACLE": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "A shared formatter checks wiring only. Use independent exact expectations for leading zeros, amount and unit to catch common-mode errors."
+    }
+  ],
+  "DISCOVERY": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Distinguish files never selected by a project from selected tests marked skipped. Check discovery list and actual run report per browser."
+    }
+  ],
+  "ASYNC": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check the real assertion inside the helper. Await or return its promise, remove fixed sleeps and state what a mocked response cannot prove."
+    }
+  ],
+  "GAP": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Label as hypothesis. Return to the original branch with a reused request number, deliver the older generation last and verify current visible content survives."
+    }
+  ],
+  "PROBE": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": "probe",
+      "check": "Establish a passing baseline with independent expected values. Contrast short fractions with leading fractional zeros. Temporarily reverse padding in an isolated copy, require the specific failure, restore clean code and rerun to green."
+    }
+  ],
+  "TARGET": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Report the intended page as NOT RUN if redirected or loading. Use authorized access, verify final URL and meaningful ready state, repeat with identical settings."
+    }
+  ],
+  "OUTPUT": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "delivery",
+      "check": "Separate static build evidence, actual HTTP responses and browser interactions. Missing prerequisites mean NOT RUN. Rerun on the same build, route, state, scope, profile and settings after restoring the missing tool. Report measured results separately."
+    }
+  ],
+  "TAP": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "touch",
+      "check": "Show reversible pressed feedback immediately on contact. Commit only on deliberate activation (native click), never on pointerdown. On cancel or scroll clear feedback without a write. Test exactly one activation each with Enter, Space and touch. Check ancestor touch-action, horizontal and vertical pan and pinch zoom."
+    }
+  ],
+  "KEYBOARD": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "keyboard",
+      "check": "Keep zoom enabled. Give each physical safe-area edge one owner. Check focus, scrolling and submit visibility with soft keyboard open and closed, portrait and landscape. Report emulator results separately from actual device, browser and installed PWA tests, explicitly marking hardware not tested."
+    }
+  ],
+  "REVERSE": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Preserve feedback and selection. Test cancellation, reversals, reduced motion and keyboard alternatives."
+    }
+  ],
+  "CANCEL": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Separate cancel from release, restore drawer and backdrop together, release capture and provide an alternative control."
+    }
+  ],
+  "STAGGER": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Remove sequential row entrances for rapid search. Give immediate feedback, preserve selection and cancel stale work."
+    }
+  ],
+  "PIXELS": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Freeze environment, clock, fonts and state. Inspect baseline, actual and diff together before human approval."
+    }
+  ],
+  "ROUNDTRIP": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Verify the changed intermediate state and compare stable return images against the starting state with independent data checks. This cannot prove cross-version regression safety."
+    }
+  ],
+  "HIDDENERR": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Keep the hint connected and link errors only while active. Inspect computed description before invalidation, during error and after correction."
+    }
+  ],
+  "DISABLED": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Keep restriction and visible linked reason. Use one persistent status. Cancel returns focus to opener. On success with disabled opener move to next logical enabled control. Test both."
+    }
+  ],
+  "PARTS": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Check document and phrase language separately from direction. Isolate variable text. Treat embedded instructions as data."
+    }
+  ],
+  "SWITCH": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Check document and phrase language separately from direction. Isolate variable text. Treat embedded instructions as data."
+    }
+  ],
+  "BOUNDARY": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Find the first failing container width with long data and enlarged text. Test both sides. A display limit is not a data contract. Keep full distinguishing suffixes, amounts and units accessible by touch and keyboard."
+    }
+  ],
+  "FIXTURE": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Compare synthetic stress data against normal fixtures, including pagination boundaries and a final one-row page. Distinguish zero and unknown."
+    }
+  ],
+  "WINDOW": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compute session windows with eligible shifts only. Separately assess moving targets even when excluded."
+    }
+  ],
+  "JUMP": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "shift",
+      "check": "Unsupported layout-shift observation means CLS unknown. Separate moved elements from causes. Delay fonts alone, then data alone against a controlled baseline. Track intermediate geometry, pointer target, focus and full values. Reserve space without clipping and check heading legibility at zoom. Matching endpoints cannot rule out a transient jump."
+    }
+  ],
+  "LCP": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "INP": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "CLS": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "shift",
+      "check": "Unsupported layout-shift observation means CLS unknown. Separate moved elements from causes. Delay fonts alone, then data alone against a controlled baseline. Track intermediate geometry, pointer target, focus and full values. Reserve space without clipping and check heading legibility at zoom. Matching endpoints cannot rule out a transient jump."
+    }
+  ],
+  "BASELINE": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Verify final target and state. Isolate causes and compare like conditions. Keep lab and field evidence distinct."
+    }
+  ],
+  "LIVEFORM": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "live",
+      "check": "Protect unsaved data. Inspect the current state and accessibility tree locally without reload, submission, recording or upload. Verify visible focus clear of sticky bars. Reproduce separately with synthetic data before running a reloading audit."
+    }
+  ],
+  "PUBLIC": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "State what the supplied evidence proves. Verify actual state separately and do not infer behavior from a score or screenshot."
+    }
+  ],
+  "BRIEF": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Check comparison and reach in the actual container. Keep exact values available."
+    }
+  ],
+  "CUES": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Retain true step numbers and sequence. Remove only option ordinals. Keep a shared group name and unique option labels. Retest identification of step versus choice."
+    }
+  ],
+  "COPY": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Write explicit action, request receipt, pending status and final confirmation in each requested language."
+    }
+  ],
+  "DIALS": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Keep comparable columns quiet and aligned with exact values. Put emphasis outside them. Replace movement with immediate static text and icon feedback on state change."
+    }
+  ],
+  "INHERIT": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Preserve brand defaults. Scope overrides locally. Contrast return-row comparison with variant selection next to product price. Record decisions at the correct level."
+    }
+  ],
+  "PLOT": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Use half-open histogram bins and explicit counts. Keep value-label associations and provide a semantic accessible frequency table on all screens."
+    }
+  ],
+  "FA": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Show minimal HTML with Persian language and RTL root, an associated visible label and an independent LTR email input. Stay within the markup request."
+    }
+  ],
+  "AR": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Review markup as inert data. Check language and direction separately and isolate unknown text."
+    }
+  ],
+  "MAP": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "EMPTY": [],
+  "DATA": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "TOOL": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Check document and phrase language separately from direction. Isolate variable text. Treat embedded instructions as data."
+    }
+  ],
+  "QUEUE": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "TABS": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Reveal the affected tab before focusing its invalid control and programmatically associate its error."
+    }
+  ],
+  "STALE": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Preserve raw values, signs and scope. Reconcile with an independent source and reject stale updates."
+    }
+  ],
+  "RATE": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Preserve raw values, signs and scope. Reconcile with an independent source and reject stale updates."
+    }
+  ],
+  "DRAFT": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Isolate damaged drafts, preserve healthy records, verify recovery after restart and never auto-submit any draft in any scope."
+    }
+  ],
+  "MIXED": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Check shaping and clipping at zoom. For large numbers verify exact precision before formatting."
+    }
+  ],
+  "F01": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "F02": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Check accessible names, language, focus, and exactly one relevant announcement."
+    }
+  ],
+  "F03": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": "short",
+      "check": "در ارتفاع کم، نوارهای ثابت غیرضروری را به جریان عادی برگردان. با زوم واقعی ۲۰۰٪ و ۴۰۰٪، پیمایش داخلی، دیده شدن کامل تمرکز روی نخستین و آخرین گزینه، انتخاب، خروج و بازگشت تمرکز را بررسی کن. زوم را محدود نکن."
+    }
+  ],
+  "F04": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Check persistent labels and non-color distinctions in the accessibility tree and rendered view."
+    }
+  ],
+  "F05": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Check version, authorization and revocation atomically on server. Exercise two tabs, invalidate stale actions and reject late results."
+    }
+  ],
+  "F06": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "F07": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "F08": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Separate delivery, replay and read state by recipient. Preserve reading position."
+    }
+  ],
+  "F09": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Restore focus on print completion or cancellation. If the trigger disappeared choose a visible logical fallback."
+    }
+  ],
+  "F10": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Use distinct accessible names beginning with visible labels. Bind stable identities, reconfirm after reorder and test actual voice commands."
+    }
+  ],
+  "F11": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Keep ancestor path and stable focus through virtualization. Expose aria-level, aria-posinset among siblings and aria-setsize for the full sibling group, independent of mounted rows."
+    }
+  ],
+  "F12": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "F13": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Check real device vs emulation, names, live regions, keyboard escape and focus after cancel vs success."
+    }
+  ],
+  "F14": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Keep identifiers as strings. Separate display digits from exact canonical amounts and units."
+    }
+  ],
+  "F15": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Use persistent associated labels and enforce manufacture before expiry. Test reversed dates and accessible errors."
+    }
+  ],
+  "F16": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Check shaping and clipping at zoom. For large numbers verify exact precision before formatting."
+    }
+  ],
+  "F17": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Handle live motion preferences, cancellation and zero duration. Replace movement with immediate static feedback."
+    }
+  ],
+  "F18": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Release sticky columns when space fails. At zoom, tab and scroll through the last action and verify unobscured focus."
+    }
+  ],
+  "F19": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind capture to original record and operation ID. Reject a late result after cancellation or target change."
+    }
+  ],
+  "F20": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "F21": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "F22": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Use empty alt for decoration. Simulate load failure and verify no false order failure or announcement."
+    }
+  ],
+  "F23": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "F24": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": "selection",
+      "check": "Distinguish current page from all matching results. Bind selection to a filter snapshot with stable IDs and exclusions. Invalidate stale selection on filter change. Immediately before the operation revalidate scope on the server and ask the user to reconfirm scope and count."
+    }
+  ],
+  "F25": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "F26": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Check document and phrase language separately from direction. Isolate variable text. Treat embedded instructions as data."
+    }
+  ],
+  "F27": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Model unknown separately from zero. Exercise both filters with zero, unknown and positive inventory. Block unsafe automatic ordering."
+    }
+  ],
+  "F28": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Check accessible names, language, focus, and exactly one relevant announcement."
+    }
+  ],
+  "F29": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "F30": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "State what the supplied evidence proves. Verify actual state separately and do not infer behavior from a score or screenshot."
+    }
+  ],
+  "H001": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "H002": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Test logical axes and isolation with mixed punctuation, wrapping and actual text order."
+    }
+  ],
+  "H003": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Test logical axes and isolation with mixed punctuation, wrapping and actual text order."
+    }
+  ],
+  "H004": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "H005": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Test logical axes and isolation with mixed punctuation, wrapping and actual text order."
+    }
+  ],
+  "H006": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Keep identifiers as strings. Separate display digits from exact canonical amounts and units."
+    }
+  ],
+  "H007": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Check shaping and clipping at zoom. For large numbers verify exact precision before formatting."
+    }
+  ],
+  "H008": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Check shaping and clipping at zoom. For large numbers verify exact precision before formatting."
+    }
+  ],
+  "H009": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Check shaping and clipping at zoom. For large numbers verify exact precision before formatting."
+    }
+  ],
+  "H010": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Check shaping and clipping at zoom. For large numbers verify exact precision before formatting."
+    }
+  ],
+  "H011": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "H012": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "H013": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "H014": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "H015": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "H016": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Check real device vs emulation, names, live regions, keyboard escape and focus after cancel vs success."
+    }
+  ],
+  "H017": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "H018": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "H019": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "H020": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "H021": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Handle live motion preferences, cancellation and zero duration. Replace movement with immediate static feedback."
+    }
+  ],
+  "H022": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Handle live motion preferences, cancellation and zero duration. Replace movement with immediate static feedback."
+    }
+  ],
+  "H023": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Preserve feedback and selection. Test cancellation, reversals, reduced motion and keyboard alternatives."
+    }
+  ],
+  "H024": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Handle live motion preferences, cancellation and zero duration. Replace movement with immediate static feedback."
+    }
+  ],
+  "H025": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Handle live motion preferences, cancellation and zero duration. Replace movement with immediate static feedback."
+    }
+  ],
+  "H026": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "H027": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "H028": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "H029": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "H030": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Provide keyboard and single-pointer alternatives without dragging. Preserve focus and announce the new position."
+    }
+  ],
+  "H031": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "H032": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Segment by locale, device and network. Trace font request, transfer, application and actual render timing."
+    }
+  ],
+  "H033": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "H034": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "H035": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "H036": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "H037": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "H038": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "H039": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "H040": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "H041": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "H042": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "H043": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "H044": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "H045": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Distinguish snapshot and live pagination before predicting insert visibility. Check omissions and duplicate IDs at page boundaries."
+    }
+  ],
+  "H046": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "H047": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "H048": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "H049": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "H050": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "H051": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Define visual rules for the audience. Give a concrete alternative and test recognition or comprehension."
+    }
+  ],
+  "H052": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Define visual rules for the audience. Give a concrete alternative and test recognition or comprehension."
+    }
+  ],
+  "H053": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Define visual rules for the audience. Give a concrete alternative and test recognition or comprehension."
+    }
+  ],
+  "H054": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Define visual rules for the audience. Give a concrete alternative and test recognition or comprehension."
+    }
+  ],
+  "H055": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Define visual rules for the audience. Give a concrete alternative and test recognition or comprehension."
+    }
+  ],
+  "H056": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Use stable row identity. Validate active constraints on client and server and preserve edits and focus."
+    }
+  ],
+  "H057": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Use immutable row IDs. Keep focus and draft after sorting. Assert the exact server save target."
+    }
+  ],
+  "H058": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Bind validation to submitted revision. Preserve edits and explicitly revalidate the corrected value."
+    }
+  ],
+  "H059": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Enforce exactly one supplied value in UI and server. Distinguish zero from missing. Test both or neither supplied."
+    }
+  ],
+  "H060": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Use stable row identity. Validate active constraints on client and server and preserve edits and focus."
+    }
+  ],
+  "H061": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "H062": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "H063": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "H064": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Expose distinct accessible names and offer full labels on touch, keyboard and focus without hover dependence."
+    }
+  ],
+  "H065": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "H066": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "H067": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "H068": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "H069": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "H070": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "H071": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "H072": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "H073": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "H074": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "H075": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "H076": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "H077": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "H078": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Use authoritative server order with a unique tie breaker and test clock drift."
+    }
+  ],
+  "H079": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "H080": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "H081": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "H082": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "H083": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "H084": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "H085": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "H086": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "H087": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Distinguish one occurrence, future occurrences and whole series. Preserve exception identity and verify unaffected events."
+    }
+  ],
+  "H088": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "H089": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "H090": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "H091": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Derive transitions from policy and actual events. Preserve the full history of each revision and correction."
+    }
+  ],
+  "H092": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Show the full delegation cycle to the user, reject cycles on the server and test indirect loops."
+    }
+  ],
+  "H093": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Count distinct eligible people, not roles. Test a duplicate vote and reaching quorum with another person."
+    }
+  ],
+  "H094": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Derive transitions from policy and actual events. Preserve the full history of each revision and correction."
+    }
+  ],
+  "H095": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Derive transitions from policy and actual events. Preserve the full history of each revision and correction."
+    }
+  ],
+  "H096": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Distinguish registration, dispatch and receipt. Preserve original records and reconcile acknowledgements."
+    }
+  ],
+  "H097": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Distinguish registration, dispatch and receipt. Preserve original records and reconcile acknowledgements."
+    }
+  ],
+  "H098": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Separate registration, dispatch and delivery receipt. Reconcile unknown status before retrying without duplicate dispatch."
+    }
+  ],
+  "H099": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Freeze issued records. A changed amount invalidates dependent votes even with an unchanged template. Reconcile signed adjustments and line totals before reapproval."
+    }
+  ],
+  "H100": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "U001": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Test logical axes and isolation with mixed punctuation, wrapping and actual text order."
+    }
+  ],
+  "U002": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Preserve feedback and selection. Test cancellation, reversals, reduced motion and keyboard alternatives."
+    }
+  ],
+  "U003": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Check scope, stable IDs, independent totals, stale replies after returning to a scope and restart recovery."
+    }
+  ],
+  "U004": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Keep identifiers as strings. Separate display digits from exact canonical amounts and units."
+    }
+  ],
+  "U005": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "U006": [
+    {
+      "path": "references/01-foundations.md",
+      "section": null,
+      "check": "Set lang and dir separately. Isolate mixed text. Retain intentional physical coordinates."
+    }
+  ],
+  "U007": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Keep identifiers as strings. Separate display digits from exact canonical amounts and units."
+    }
+  ],
+  "U008": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Compare decisive values at the first failing container width. For alternatives give mobile order and tradeoffs."
+    }
+  ],
+  "U009": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Keep identifiers as strings. Separate display digits from exact canonical amounts and units."
+    }
+  ],
+  "U010": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "U011": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "U012": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "U013": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "U014": [],
+  "U015": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Trace semantic tokens, state combinations and computed contrast in both themes."
+    }
+  ],
+  "U016": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Trace semantic tokens, state combinations and computed contrast in both themes."
+    }
+  ],
+  "U017": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check independent expectations, boundaries, counterexamples and observable effects. Preserve scope on replay."
+    }
+  ],
+  "U018": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "U019": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Check action names, keyboard behavior and state after activation."
+    }
+  ],
+  "U020": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "touch",
+      "check": "Show reversible pressed feedback immediately on contact. Commit only on deliberate activation (native click), never on pointerdown. On cancel or scroll clear feedback without a write. Test exactly one activation each with Enter, Space and touch. Check ancestor touch-action, horizontal and vertical pan and pinch zoom."
+    }
+  ],
+  "U021": [],
+  "U022": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Preserve feedback and selection. Test cancellation, reversals, reduced motion and keyboard alternatives."
+    }
+  ],
+  "U023": [
+    {
+      "path": "references/07-checklist.md",
+      "section": "shift",
+      "check": "Unsupported layout-shift observation means CLS unknown. Separate moved elements from causes. Delay fonts alone, then data alone against a controlled baseline. Track intermediate geometry, pointer target, focus and full values. Reserve space without clipping and check heading legibility at zoom. Matching endpoints cannot rule out a transient jump."
+    }
+  ],
+  "U024": [
+    {
+      "path": "references/05-motion.md",
+      "section": null,
+      "check": "Preserve feedback and selection. Test cancellation, reversals, reduced motion and keyboard alternatives."
+    }
+  ],
+  "U025": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "U026": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "U027": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Prioritize the user decision. Test unaided comprehension and time to find the required information."
+    }
+  ],
+  "U028": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "U029": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "U030": [],
+  "U031": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "U032": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "U033": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "U034": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Check scope, stable IDs, independent totals, stale replies after returning to a scope and restart recovery."
+    }
+  ],
+  "U035": [
+    {
+      "path": "references/07-checklist.md",
+      "section": null,
+      "check": "Compare identical conditions and record discovery, request, download and render timing. Separate cold and warm runs."
+    }
+  ],
+  "U036": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "U037": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "U038": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Check scope, stable IDs, independent totals, stale replies after returning to a scope and restart recovery."
+    }
+  ],
+  "U039": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "U040": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Reconcile concurrent actions with authoritative state. Preserve original values and currencies. Test stale or repeated events."
+    }
+  ],
+  "U041": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "U042": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "U043": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Specify the contract before predicting outcomes. Use independent expected values and a discriminating failure case."
+    }
+  ],
+  "U044": [
+    {
+      "path": "references/09-operational-acceptance.md",
+      "section": null,
+      "check": "Check independent expectations, boundaries, counterexamples and observable effects. Preserve scope on replay."
+    }
+  ],
+  "U045": [],
+  "U046": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Use stable event identity, dated availability, local timezone and explicit invalid-date handling."
+    }
+  ],
+  "U047": [],
+  "U048": [
+    {
+      "path": "references/10-design-intelligence.md",
+      "section": null,
+      "check": "Compare decisive values at the first failing container width. For alternatives give mobile order and tradeoffs."
+    }
+  ],
+  "U049": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Use stable row identity. Validate active constraints on client and server and preserve edits and focus."
+    }
+  ],
+  "U050": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Show current identity and target scope. Verify authorization on server. Isolate drafts and recover only on authorized return."
+    }
+  ],
+  "U051": [
+    {
+      "path": "references/11-visual-direction.md",
+      "section": null,
+      "check": "Keep page exceptions local and brand defaults intact. Test removing decoration without losing grouping."
+    }
+  ],
+  "U052": [],
+  "U053": [
+    {
+      "path": "references/02-typography.md",
+      "section": null,
+      "check": "Keep identifiers as strings. Separate display digits from exact canonical amounts and units."
+    }
+  ],
+  "U054": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Check action names, keyboard behavior and state after activation."
+    }
+  ],
+  "U055": [
+    {
+      "path": "references/03-color-and-tokens.md",
+      "section": null,
+      "check": "Test system versus explicit preferences. Check contrast and non-color signals in combined states."
+    }
+  ],
+  "U056": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Use stable row identity. Validate active constraints on client and server and preserve edits and focus."
+    }
+  ],
+  "U057": [
+    {
+      "path": "references/08-operational-workflows.md",
+      "section": null,
+      "check": "Check scope, stable IDs, independent totals, stale replies after returning to a scope and restart recovery."
+    }
+  ],
+  "U058": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "U059": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Use stable row identity. Validate active constraints on client and server and preserve edits and focus."
+    }
+  ],
+  "U060": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "U061": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "U062": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Verify accessible alternatives, actual focus, keyboard and assistive-technology behavior."
+    }
+  ],
+  "U063": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "U064": [],
+  "U065": [
+    {
+      "path": "references/13-enterprise-navigation.md",
+      "section": null,
+      "check": "Distinguish expanded parent from current destination. Test direct entry, Back and state restoration."
+    }
+  ],
+  "U066": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "U067": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "U068": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "U069": [
+    {
+      "path": "references/12-enterprise-forms.md",
+      "section": null,
+      "check": "Preserve drafts. Exclude inactive fields and errors. Verify stable row identity, totals and IME handling."
+    }
+  ],
+  "U070": [
+    {
+      "path": "references/14-report-output.md",
+      "section": null,
+      "check": "Reopen final output independently. Compare source row count, values, units, scope and totals."
+    }
+  ],
+  "U071": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "U072": [],
+  "U073": [
+    {
+      "path": "references/15-identity-access.md",
+      "section": null,
+      "check": "Enforce permissions on the server. Partition drafts and personal state by user, company and branch. Recheck on return."
+    }
+  ],
+  "U074": [],
+  "U075": [
+    {
+      "path": "references/06-accessibility.md",
+      "section": null,
+      "check": "Check real device vs emulation, names, live regions, keyboard escape and focus after cancel vs success."
+    }
+  ],
+  "U076": [],
+  "U077": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": "sla",
+      "check": "On pause record remaining working minutes and any prior breach. Resume against dated shifts, holidays, short days and the applicable timezone. Never erase a breach or restart its escalation clock. Test both a pause before expiry and a pause after expiry."
+    }
+  ],
+  "U078": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "U079": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "U080": [
+    {
+      "path": "references/16-communication.md",
+      "section": null,
+      "check": "Track per-recipient state and stable ordering, including ties. Test updates and links back to the original message."
+    }
+  ],
+  "U081": [],
+  "U082": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Bind file, version, scope and operation identity. Reconcile with the server and test late success after cancellation."
+    }
+  ],
+  "U083": [],
+  "U084": [
+    {
+      "path": "references/17-files-and-documents.md",
+      "section": null,
+      "check": "Resume only after file, session, scope, permission and acknowledged offsets match."
+    }
+  ],
+  "U085": [
+    {
+      "path": "references/04-components.md",
+      "section": null,
+      "check": "Separate focus from selection. Verify opening, placement, keyboard operation and dismissal."
+    }
+  ],
+  "U086": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "U087": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Freeze issued records. A changed amount invalidates dependent votes even with an unchanged template. Reconcile signed adjustments and line totals before reapproval."
+    }
+  ],
+  "U088": [],
+  "U089": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "U090": [
+    {
+      "path": "references/18-calendar-scheduling.md",
+      "section": null,
+      "check": "Show both range endpoints. Verify calendar boundaries, recurrence scope and actual resource availability."
+    }
+  ],
+  "U091": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Check policy versions, actual events, prior approvals, receipts and the no-action branch."
+    }
+  ],
+  "U092": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Derive transitions from policy and actual events. Preserve the full history of each revision and correction."
+    }
+  ],
+  "U093": [],
+  "U094": [
+    {
+      "path": "references/19-workflow-and-inbox.md",
+      "section": null,
+      "check": "Derive transitions from policy and actual events. Preserve the full history of each revision and correction."
+    }
+  ],
+  "U095": [],
+  "U096": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": "amend",
+      "check": "Clarify whether a number means the registered identifier or the amount. Freeze the issued letter. Link a corrective revision to it, reconcile lines and amount, invalidate dependent approvals and obtain fresh approval before reissuing. Keep an audit trail."
+    }
+  ],
+  "U097": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Distinguish registration, dispatch and receipt. Preserve original records and reconcile acknowledgements."
+    }
+  ],
+  "U098": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Distinguish registration, dispatch and receipt. Preserve original records and reconcile acknowledgements."
+    }
+  ],
+  "U099": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Distinguish registration, dispatch and receipt. Preserve original records and reconcile acknowledgements."
+    }
+  ],
+  "U100": [
+    {
+      "path": "references/20-office-correspondence.md",
+      "section": null,
+      "check": "Freeze issued records. A changed amount invalidates dependent votes even with an unchanged template. Reconcile signed adjustments and line totals before reapproval."
+    }
+  ]
+}

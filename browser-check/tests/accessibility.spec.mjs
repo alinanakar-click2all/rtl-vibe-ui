@@ -14,7 +14,7 @@ const assets = [
 ];
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', woff2: 'font/woff2' };
 const surfaces = {
-  demo: ['#open-modal', '#open-drawer'],
+  demo: ['#open-modal', '#open-drawer', '#open-notifications'],
   operational: ['#open-picker'],
   recovery: ['#open-calendar', '#open-evidence', '#open-report', '#review-confirm']
 };
@@ -49,6 +49,38 @@ test('a successful login response or loading shell cannot stand in for the dashb
   const shell = await page.goto(target);
   await expect(verifyTarget(page, shell, target, 'demo', 250)).rejects.toThrow('Missing rendered audit target');
 });
+
+// Off-screen table cells and gradients can be inconclusive in axe.
+// Check the actual theme colors, composing translucent fills over their parents.
+async function checkContrast(page, selector, state) {
+  const ratios = await page.locator(selector).evaluateAll(elements => {
+    const rgb = color => color.match(/[\d.]+/g).map(Number);
+    const luminance = channels => channels.slice(0,3).reduce((sum,value,i) => {
+      const s = value/255;
+      return sum + [0.2126,0.7152,0.0722][i]*(s<=0.04045 ? s/12.92 : ((s+0.055)/1.055)**2.4);
+    },0);
+    return elements.filter(el => el.getClientRects().length).map(el => {
+      const style = getComputedStyle(el);
+      const fg = luminance(rgb(style.color));
+      const stops = style.backgroundImage.match(/rgb\([^)]+\)/g);
+      const layers = [];
+      for (let node=el; node; node=node.parentElement) {
+        const fill = rgb(getComputedStyle(node).backgroundColor);
+        layers.push(fill);
+        if ((fill[3] ?? 1) === 1) break;
+      }
+      const bg = layers.reverse().reduce((under,[r,g,b,a=1]) =>
+        [r,g,b].map((c,i) => c*a+under[i]*(1-a)), [255,255,255]);
+      // These two gradients use white text and two opaque sRGB endpoints.
+      const colors = stops ? stops.map(rgb) : [bg];
+      return Math.min(...colors.map(luminance).map(l => (Math.max(l,fg)+.05)/(Math.min(l,fg)+.05)));
+    });
+  });
+  expect(ratios.length).toBeGreaterThan(0);
+  const minimum = Math.min(...ratios);
+  console.log('Contrast',state,ratios.length,minimum.toFixed(2));
+  expect(minimum,state).toBeGreaterThanOrEqual(4.5);
+}
 
 async function inspect(page, state, info) {
   const result = await page.evaluate(async () => {
@@ -130,6 +162,41 @@ test('language of parts follows the published RTL accessibility example', async 
   expect(violations).toEqual([]);
 });
 
+test('switch languages without losing a draft, error, dialog name or focus', async ({page}) => {
+  const guide = readFileSync(new URL('skills/rtl-vibe-ui/references/06-accessibility.md', root), 'utf8');
+  await page.setContent(guide.match(/<!doctype html>\s*<html [^>]+data-example="language-switch"[\s\S]*?<\/html>/i)[0]);
+  const trigger = page.getByRole('button', {name:'پیگیری سفارش'});
+  await trigger.press('Enter');
+  const locale = page.getByRole('combobox');
+  const code = page.getByRole('textbox');
+  await code.fill('۱۲');
+  await page.keyboard.press('Shift+Tab');
+  for (const [lang, title, field, error, close] of [
+    ['ar','تتبّع الطلب','رمز الطلب','أدخل الرمز المكوّن من ثلاثة أرقام.','إغلاق'],
+    ['en','Track order','Order code','Enter a three-digit code.','Close'],
+    ['fa','پیگیری سفارش','کد سفارش','کد را با سه رقم وارد کنید.','بستن']
+  ]) {
+    await locale.selectOption(lang);
+    await expect(locale).toBeFocused();
+    await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    await expect(page.getByRole('dialog')).toHaveCSS('direction',lang==='en'?'ltr':'rtl');
+    await expect(page).toHaveTitle(title);
+    await expect(page.getByRole('dialog')).toHaveAccessibleName(title);
+    await expect(page.getByRole('dialog').getByRole('button')).toHaveAccessibleName(close);
+    await expect(code).toHaveAccessibleName(field);
+    await expect(code).toHaveAccessibleDescription(error);
+    await expect(code).toHaveAttribute('aria-invalid','true');
+    await expect(code).toHaveValue('۱۲');
+    await expect(code).toHaveCSS('direction','ltr');
+  }
+  await code.fill('۱۲۳');
+  await page.keyboard.press('Tab');
+  await expect(code).toHaveAttribute('aria-invalid','false');
+  await expect(code).toHaveAccessibleDescription('');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
 for (const [name, triggers] of Object.entries(surfaces)) {
   test(name + ' font, keyboard, reflow and accessibility', async ({page}, info) => {
     test.setTimeout(90000);
@@ -155,6 +222,7 @@ for (const [name, triggers] of Object.entries(surfaces)) {
     });
     expect(fonts).toEqual([true, ...Array(4).fill('Vazirmatn')]);
     await inspect(page, 'light', info);
+    if (name==='demo') await checkContrast(page,'.brand-mark,.avatar','gradient');
     if (name === 'operational') {
       await page.locator('#submit-draft').click();
       await expect(page.locator('#title')).toBeFocused();
@@ -182,10 +250,80 @@ for (const [name, triggers] of Object.entries(surfaces)) {
     await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
     await page.setViewportSize({width:320,height:760});
     await inspect(page, 'dark-mobile', info);
+    if (name === 'demo') {
+      const menu = page.getByRole('button',{name:'باز کردن منوی اصلی'});
+      const bell = page.getByRole('button',{name:'۳ اعلان', exact:true});
+      await bell.press('Enter');
+      const list = page.getByRole('dialog',{name:'اعلان‌های نمونه'});
+      await expect(list.getByRole('listitem')).toHaveCount(3);
+      await expect(list.getByRole('heading')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(list.getByRole('button',{name:'بستن اعلان‌ها'})).toBeFocused();
+      await inspect(page, 'notifications-dark', info);
+      await page.keyboard.press('Enter');
+      await expect(bell).toBeFocused();
+      await menu.press('Enter');
+      await expect(page.getByRole('dialog',{name:'منوی اصلی'})).toBeVisible();
+      await inspect(page, 'menu-dark', info);
+      await page.setViewportSize({width:1100,height:720});
+      await expect(page.locator('.nav-item.active')).toBeFocused();
+      await page.setViewportSize({width:320,height:760});
+      await expect(menu).toBeFocused();
+      await menu.press('Enter');
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeFocused();
+      await expect(page.getByRole('table',{name:'آخرین سفارش‌ها'}).getByRole('columnheader')).toHaveCount(4);
+    }
     for (const dir of ['rtl','ltr']) {
       await page.evaluate(d => { document.documentElement.dir = d; }, dir);
       if (dir === 'ltr') await inspect(page, 'dark-mobile-ltr', info);
+      if (name==='demo') await checkContrast(page,'#open-notifications .badge, #mobile-nav-toggle, .table-wrap td:nth-child(3), .table-wrap .pill',name+dir);
+      if (name==='operational') await checkContrast(page,'.table-wrap td[dir="auto"],.table-wrap td bdi,.table-wrap td:nth-child(4),.quantity-zero',name+dir);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    // Effective 1280x900 at 400%, plus a separate text-only stress case.
+    await page.setViewportSize({width:320,height:225});
+    if (name==='demo') {
+      await page.locator('#open-notifications').press('Enter');
+      await expect(page.locator('#notifications-title')).toBeInViewport({ratio:1});
+      await page.keyboard.press('Escape');
+    }
+    for (const scale of [1,2]) {
+      if (scale === 2) await page.evaluate(() => {
+        const sizes = [...document.querySelectorAll('body,body *')].map(e => [e,parseFloat(getComputedStyle(e).fontSize)]);
+        for (const [el,px] of sizes) el.style.fontSize = px*2+'px';
+      });
+      for (const dir of ['rtl','ltr']) {
+        await page.evaluate(d => { document.documentElement.dir = d; }, dir);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+        if (name !== 'recovery') {
+          const region = page.locator('.table-wrap[tabindex="0"]').first();
+          await region.scrollIntoViewIfNeeded();
+          await region.focus();
+          await expect(region).toBeFocused();
+          await region.evaluate(async el => {
+            el.scrollTo({left:0,behavior:'instant'});
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          });
+          const start = await region.evaluate(el => el.scrollLeft);
+          expect(Math.abs(start)).toBeLessThanOrEqual(1); // WebKit can round the RTL edge to -1.
+          await page.keyboard.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
+          await expect.poll(async () => {
+            const delta = await region.evaluate(el => el.scrollLeft) - start;
+            return dir === 'rtl' ? -delta : delta;
+          },{message:name+dir+scale}).toBeGreaterThan(4);
+          // Finish the native key-scroll before flipping layout direction.
+          await region.evaluate(el => new Promise(resolve => {
+            let last = el.scrollLeft, stable = 0;
+            function check() {
+              stable = last === el.scrollLeft ? stable+1 : 0;
+              last = el.scrollLeft;
+              if (stable >= 4) resolve(); else requestAnimationFrame(check);
+            }
+            requestAnimationFrame(check);
+          }));
+        }
+      }
     }
     expect(errors).toEqual([]);
   });

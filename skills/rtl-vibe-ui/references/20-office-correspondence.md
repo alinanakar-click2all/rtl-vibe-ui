@@ -1,5 +1,8 @@
 # Persian correspondence and registry
 
+<!-- cue:amend -->
+Clarify whether a number means the registered identifier or the amount. Freeze the issued letter. Link a corrective revision to it, reconcile lines and amount, invalidate dependent approvals and obtain fresh approval before reissuing. Keep an audit trail.
+
 Use the optional [phrase bank](../examples/office-bank.js) as editable examples only. Keep the organization's terminology, level of formality, numbering and approval rules.
 
 - Distinguish incoming source number/date from local receipt, draft, outgoing register, delivery, acknowledgement and archival reference. Separate dispatch authority from authorship. Never infer actual dispatch or legal signature from an image, UI mark or file export.

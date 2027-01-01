@@ -41,6 +41,9 @@
       drawer.classList.add('open');
       drawerBackdrop.classList.add('open');
     } else if (type === 'mobile') {
+      sidebar.setAttribute('role', 'dialog');
+      sidebar.setAttribute('aria-modal', 'true');
+      sidebar.setAttribute('aria-label', 'منوی اصلی');
       app.classList.add('mobile-nav-open');
       navBackdrop.classList.add('open');
       navToggle.setAttribute('aria-expanded', 'true');
@@ -62,6 +65,7 @@
       drawer.setAttribute('aria-hidden', 'true');
     }
     if (previousType === 'mobile') {
+      for (const attr of ['role', 'aria-modal', 'aria-label']) sidebar.removeAttribute(attr);
       app.classList.remove('mobile-nav-open');
       navBackdrop.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
@@ -90,6 +94,11 @@
     close();
     if (typeof showToast === 'function') showToast('فیلترهای نمایشی اعمال شدند.', 'accent');
   });
+  const notifications = $('#notifications');
+  $('#open-notifications')?.addEventListener('click', event => {
+    event.currentTarget.focus();
+    notifications.showModal();
+  });
   navToggle?.addEventListener('click', e => show('mobile', e.currentTarget));
   navClose?.addEventListener('click', close);
   navBackdrop?.addEventListener('click', close);
@@ -111,11 +120,25 @@
       event.preventDefault(); first.focus();
     }
   });
+  // A media query can hide the focused control before resize is delivered.
+  const narrow = matchMedia('(max-width: 900px)');
+  let lastFocus = document.activeElement;
+  document.addEventListener('focusin', e => { lastFocus = e.target; });
+  let wasCompact = narrow.matches;
   const onViewportChange = () => {
-    if (!matchMedia('(max-width: 900px)').matches && activeOverlay === 'mobile') close();
-    sidebar.inert = matchMedia('(max-width: 900px)').matches && activeOverlay !== 'mobile';
+    const compact = narrow.matches;
+    const focused = document.activeElement === document.body ? lastFocus : document.activeElement;
+    sidebar.inert = compact && activeOverlay !== 'mobile';
+    if (!compact && activeOverlay === 'mobile') {
+      returnFocus = $('.nav-item.active', sidebar) || $('.nav-item', sidebar);
+      close();
+    } else if (wasCompact !== compact && !activeOverlay) {
+      if (compact && sidebar.contains(focused)) navToggle.focus();
+      if (!compact && focused === navToggle) $('.nav-item.active', sidebar)?.focus();
+    }
+    wasCompact = compact;
   };
-  window.addEventListener('resize', onViewportChange, { passive: true });
+  narrow.addEventListener('change', onViewportChange);
   onViewportChange();
   drawer.inert = true;
   drawer.setAttribute('aria-hidden', 'true');

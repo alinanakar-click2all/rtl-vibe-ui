@@ -44,7 +44,7 @@
 .v57-svg .v57-line { fill: none; stroke: var(--primary); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .v57-svg .v57-dot { fill: var(--surface-2); stroke: var(--primary); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .v57-axis { display: grid; grid-template-columns: repeat(var(--v57-n, 7), minmax(0, 1fr)); margin-block-start: 0; }
-.v57-axis span { text-align: center; font-size: 10px; color: var(--on-surface-muted); min-inline-size: 0; white-space: nowrap; }
+.v57-axis span { text-align: center; font-size: 10px; color: var(--on-surface-muted); min-inline-size: 0; overflow-wrap: anywhere; }
 .v57-metric-label { color: var(--on-surface-muted); font-size: 12px; }
 .v57-total { display: block; margin-block: 4px 0; color: var(--on-surface); font-size: clamp(20px, 2vw, 28px); line-height: 1.5; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .v57-total-unit { color: var(--on-surface-muted); font-size: 11px; }

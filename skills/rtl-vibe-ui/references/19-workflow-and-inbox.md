@@ -1,5 +1,8 @@
 # Operational inboxes and workflow
 
+<!-- cue:sla -->
+On pause record remaining working minutes and any prior breach. Resume against dated shifts, holidays, short days and the applicable timezone. Never erase a breach or restart its escalation clock. Test both a pause before expiry and a pause after expiry.
+
 Open [Ravand](../examples/office-lab.html) or the [organization exercise](../examples/organization.html) with synthetic data only. They are browser demonstrations. The integration projects milestones across tabs, not trusted identities or durable writes.
 
 - Choose a queue, not a notification feed, for work requiring a decision. Show source role, company, subject, amount/unit, owner, due time and next permitted action. Give the user a reason. Keep folder, list and detail selection aligned; preserve filters, scroll and next logical focus. On phones keep identity and distinguishing data visible, with an explicit way back. Do not select or approve the next case automatically.

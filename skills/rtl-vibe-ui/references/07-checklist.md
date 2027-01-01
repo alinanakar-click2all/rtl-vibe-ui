@@ -1,5 +1,8 @@
 # Checklist — RTL Vibe UI release and review quality gates
 
+<!-- cue:live -->
+Protect unsaved data. Inspect the current state and accessibility tree locally without reload, submission, recording or upload. Verify visible focus clear of sticky bars. Reproduce separately with synthetic data before running a reloading audit.
+
 > RTL Vibe UI · Reference 07 · Review and release checks
 >
 > Scope: PR review, CI validation, RTL/LTR verification, premium visual quality, accessibility, performance, and evidence-based release decisions.
@@ -26,6 +29,9 @@ Use three result states: **PASS**, **FAIL**, and **NOT RUN / N/A**. Never hide `
 Automated checks cover only part of usability and accessibility. Review static diagnostics against the task and actual rendered behavior.
 
 ### 1.1 Web quality audits
+
+<!-- cue:delivery -->
+Separate static build evidence, actual HTTP responses and browser interactions. Classify missing prerequisites as NOT RUN separately from product failures. Rerun on the same build, route, state, scope, profile and settings after restoring the missing tool.
 
 Match the audit target to the claim before interpreting a clean report.
 
@@ -247,6 +253,12 @@ width, state and observed effect alongside the retest.
 
 ### 4.2 Mobile browser and installed PWA
 
+<!-- cue:touch -->
+Show reversible pressed feedback immediately on contact. Commit only on deliberate activation (native click), never on pointerdown. On cancel or scroll clear feedback without a write. Test exactly one activation each with Enter, Space and touch. Check ancestor touch-action, horizontal and vertical pan and pinch zoom.
+
+<!-- cue:keyboard -->
+Keep zoom enabled. Give each physical safe-area edge one owner. Check focus, scrolling and submit visibility with soft keyboard open and closed, portrait and landscape. Report emulator results separately from actual device, browser and installed PWA tests, explicitly marking hardware not tested.
+
 Try the [offline responsive lab](../examples/responsive-lab.html) for a
 Persian purchase loop. For a real review use the product's own content.
 
@@ -413,6 +425,9 @@ Performance checks must use a repeatable environment and distinguish field measu
 Useful **field performance targets** from Core Web Vitals are LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, typically evaluated at the 75th percentile. These are targets, **not results claimed for this project**. A single Lighthouse run is a lab measurement and cannot prove those field thresholds.
 
 ### 7.1 Diagnose Core Web Vitals
+
+<!-- cue:shift -->
+Unsupported layout-shift observation means CLS unknown. Separate moved elements from causes. Test fallback font, delay fonts alone, then data alone against a controlled baseline. Track intermediate geometry, pointer target, focus and full values. Reserve space without clipping and check heading legibility at zoom. Matching endpoints cannot rule out a transient jump.
 
 Use §1.1 for measurement conditions. Start with the affected route, locale
 and device. Use field data when available to prioritize the problem, then

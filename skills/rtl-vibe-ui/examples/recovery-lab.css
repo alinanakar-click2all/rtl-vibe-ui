@@ -4,6 +4,7 @@
 .calendar-grid button[aria-pressed="true"] { border-color:var(--accent); background:var(--soft);font-weight:bold; }
 .calendar-nav { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.35rem; }
 .calendar-nav strong { text-align:center; font-variant-numeric:tabular-nums; }
+#calendar { scroll-padding-block:.6rem; }
 #calendar .section-head { margin-block-end:.5rem; }
 .inline {display:inline-flex;align-items:center;gap:.45rem;font-weight:400;}
 .inline input {inline-size:1.2rem;min-block-size:1.2rem;}

@@ -1,5 +1,8 @@
 # Operational acceptance scenarios — fictional RTL fixtures
 
+<!-- cue:probe -->
+Establish a passing baseline with independent expected values. Contrast short fractions with leading fractional zeros. Temporarily reverse padding in an isolated copy, require the specific failure, restore clean code and rerun to green.
+
 > Optional RTL Vibe UI reference 09. These are **test specifications**, not claims that browser, integration, or production tests were run. Use [08 — operational workflows](08-operational-workflows.md) for design rules and [07 — checklist](07-checklist.md) for evidence reporting. Implement scenarios with the consumer's framework and a standalone mock; never connect the public demo to a real ERP API.
 
 ## Fixture contract (applies to all seven scenarios)

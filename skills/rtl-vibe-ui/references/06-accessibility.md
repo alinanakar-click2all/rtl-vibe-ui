@@ -75,6 +75,67 @@
 - `aria-label` را با زبان فعلی رابط هماهنگ نگه‌دار؛ متن قابل مشاهده و Accessible Name باید سازگار باشند.
 - در تعویض زبان/جهت، خوانایی و ترتیب فوکوس را دوباره بررسی کن.
 
+### نمونهٔ تغییر زبان در پنجرهٔ باز
+
+در این نمونهٔ مستقل، مقدار فیلد و تمرکز هنگام تغییر زبان حفظ می‌شوند. پیام خطای جاری به زبان جدید درمی‌آید. شناسهٔ سفارش در هر سه زبان چپ‌به‌راست می‌ماند. برای محصول واقعی از منبع ترجمهٔ میزبان استفاده کن.
+
+```html
+<!doctype html>
+<html lang="fa" dir="rtl" data-example="language-switch">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پیگیری سفارش</title></head>
+<body>
+<main>
+  <h1 id="page-title">پیگیری سفارش</h1>
+  <button id="track" aria-haspopup="dialog">پیگیری سفارش</button>
+  <dialog aria-labelledby="tracking-title">
+    <h2 id="tracking-title"></h2>
+    <label for="locale"></label>
+    <select id="locale">
+      <option lang="fa" dir="rtl" value="fa">فارسی</option>
+      <option lang="ar" dir="rtl" value="ar">العربية</option>
+      <option lang="en" dir="ltr" value="en">English</option>
+    </select>
+    <p><label for="order"></label> <input id="order" dir="ltr" size="12" aria-describedby="hint"></p>
+    <p id="hint" role="status"></p>
+    <form method="dialog"><button id="close"></button></form>
+  </dialog>
+</main>
+<script>
+const text = {
+  fa: ['پیگیری سفارش', 'زبان', 'کد سفارش', 'کد را با سه رقم وارد کنید.', 'بستن'],
+  ar: ['تتبّع الطلب', 'اللغة', 'رمز الطلب', 'أدخل الرمز المكوّن من ثلاثة أرقام.', 'إغلاق'],
+  en: ['Track order', 'Language', 'Order code', 'Enter a three-digit code.', 'Close']
+};
+const locale = document.querySelector('#locale');
+const order = document.querySelector('#order');
+const track = document.querySelector('#track');
+function validate() {
+  const invalid = order.value !== '' && !/^\p{Nd}{3}$/u.test(order.value);
+  order.setAttribute('aria-invalid', String(invalid));
+  document.querySelector('#hint').textContent = invalid ? text[locale.value][3] : '';
+}
+function translate() {
+  const lang = locale.value;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  const [title, language, code, , closeLabel] = text[lang];
+  document.title = title;
+  for (const id of ['page-title', 'tracking-title', 'track']) document.getElementById(id).textContent = title;
+  locale.labels[0].textContent = language;
+  order.labels[0].textContent = code;
+  document.querySelector('#close').textContent = closeLabel;
+  validate();
+}
+locale.addEventListener('change', translate);
+order.addEventListener('change', validate);
+track.addEventListener('click', () => document.querySelector('dialog').showModal());
+translate();
+</script>
+</body>
+</html>
+```
+
 ## 3. Semantics و ناوبری با کیبورد
 
 از عناصر بومی HTML شروع کن: `<header>`, `<nav>`, `<main>`, `<section>`, `<button>`, `<a>`, `<form>`, `<label>`, `<table>`. ARIA را فقط وقتی اضافه کن که HTML بومی کافی نیست.
@@ -334,6 +395,9 @@ function announceResult(message) {
 - در متون فارسی و عربی، وزن، فاصله سطر، شکست خطوط، اعراب و بزرگ‌نمایی 200% را واقعی بررسی کن.
 
 ## 10. Responsive، Zoom، Motion و Input Modality
+
+<!-- cue:short -->
+در ارتفاع کم، نوارهای ثابت غیرضروری را به جریان عادی برگردان. با زوم واقعی ۲۰۰٪ و ۴۰۰٪، پیمایش داخلی، دیده شدن کامل تمرکز روی نخستین و آخرین گزینه، انتخاب، خروج و بازگشت تمرکز را بررسی کن. زوم را محدود نکن.
 
 - عرض‌های مرجع: 320 / 375 / 768 / 1280 CSS px همراه با 200% و 400% Zoom. برای 400%، عرض مؤثر viewport را نیز در نظر بگیر.
 - در Reflow، جدول‌های داده‌ای ممکن است نیازمند اسکرول افقی با Label و دسترسی کیبورد باشند؛ اسکرول افقی کل صفحه برای محتوای معمولی را نپذیر.

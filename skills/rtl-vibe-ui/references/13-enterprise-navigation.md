@@ -1,5 +1,8 @@
 # Enterprise information architecture and navigation
 
+<!-- cue:command -->
+For command lookup derive a separate normalized search key. Preserve the original identifier and leading zeros, require exact code matching, guard IME Enter, recheck permissions and confirm sensitive actions before execution.
+
 Try the [offline Rahbar shell](../examples/navigation-lab.html). The same
 fictional catalogue drives eight presentations. Its client-side role switch
 simulates policy. Real services must authorize every request and resource.

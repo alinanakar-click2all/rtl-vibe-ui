@@ -1,5 +1,8 @@
 # Typography — Persian & Arabic UI typography
 
+<!-- cue:govern -->
+Compare the approved decision revision and font hash with the build and loaded font reproducibly. Revisit the decision when its rule changes. State which rendering checks automation cannot prove and record the manual review and approved exceptions.
+
 > RTL Vibe UI · Reference 02 · 1.0.1 repair draft
 > Scope: text hierarchy, Arabic-script shaping, multilingual font stacks, variable fonts, numerals, microcopy, font performance, and typography QA.
 
