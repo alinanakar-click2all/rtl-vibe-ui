@@ -1,8 +1,18 @@
-# RTL Vibe UI · 1.3.2
+# RTL Vibe UI
 
 Build and review Persian, Arabic and mixed-direction interfaces in an existing codebase. This MIT-licensed agent skill combines 20 on-demand guides, local Vazirmatn fonts and 13 interactive labs. The enterprise examples use Persian fixtures.
 
-[Live demos](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#labs) · [Release notes](release-1.3.2.md) · [فارسی](../README.md)
+[Download the free skill](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) · [Live demos](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#labs) · [Sample audit PDF in Persian](product/1.3.0/rtl-audit-sample.pdf) · [Request a paid review](rtl-audit.en.md) · [فارسی](../README.md)
+
+At 320px, two order IDs can look identical when the final letter disappears. Ask your coding agent to investigate truncation, bidirectional text and copy order in your actual component. A useful review tells you where the issue occurs, how to reproduce it and how to verify the fix.
+
+[![Persian approval inbox with a work queue, case details and actions](verification-1.3.1/office-after-1366.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/office-lab.html)
+
+## Choose a starting point
+
+- **Developers** can install the skill below or browse [20 reference guides](../skills/rtl-vibe-ui/references).
+- **Designers** can try the [mobile shopping lab](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/responsive-lab.html) with fictional data.
+- **Product teams** can use the [free audit tool](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit/), explore the [Pro pilot](https://alinanakar-click2all.github.io/rtl-vibe-ui/pro/pricing.html) or [request a scoped expert review](rtl-audit.en.md). No purchase is required to use the skill.
 
 ## Install in Codex
 

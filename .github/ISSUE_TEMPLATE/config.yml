@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "ممیزی تخصصی و برآورد هزینه | Request a private RTL review"
+    url: https://alinanakar-click2all.github.io/rtl-vibe-ui/sales.html#start
+    about: "برای برآورد خصوصی از ایمیل استفاده کنید. Keep customer data and private project details out of public issues."
+  - name: "دموها و آزمایشگاه‌ها | Interactive examples"
+    url: https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs
+    about: "پیش از گزارش مشکل، رفتار رابط را با دادهٔ آزمایشی بررسی کنید. Try the examples with synthetic data."
