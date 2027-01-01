@@ -21,15 +21,39 @@ for name,n in [('invoice',4),('sales',100)]:
     doc=pdf.PdfDocument(root/(name+'.pdf'))
     reader=PdfReader(root/(name+'.pdf'))
     assert reader.trailer['/Root'].get('/StructTreeRoot')
-    text=normalize('NFKC',reader.pages[0].extract_text())
-    assert ('فاکتور فروش' if n==4 else 'گزارش فروش') in text,text[:70]
     first=doc[0].get_textpage()
     query='فاکتور فروش' if n==4 else 'گزارش فروش'
-    assert first.search(query).get_next() is not None,query
-    assert text.index(query)<text.index('شرح')<text.index('گلدان' if n==4 else 'پارچه')
+    # pypdf may split Persian words at font-run boundaries on Linux.
+    # Require searchable headings and check the actual RTL glyph positions.
+    title=first.search(query).get_next()
+    header=first.search('شرح').get_next()
+    code=first.search(str(125 if n==4 else 126).zfill(18)).get_next()
+    assert title and header and code and title[0]<header[0]<code[0],name
+    assert first.get_charbox(title[0])[1]>first.get_charbox(header[0])[1]>first.get_charbox(code[0])[1],name
+    def rtl_letters(start,end):
+        glyphs=[]
+        for j in range(start,end):
+            char=normalize('NFKC',first.get_text_range(j,1))
+            if char.isalpha():
+                left,_,right,_=first.get_charbox(j)
+                glyphs.append(((left+right)/2,char))
+        return ''.join(char for _,char in sorted(glyphs,reverse=True))
+    assert rtl_letters(title[0],title[0]+title[1])==query.replace(' ',''),name
+    start=code[0]
+    while start>header[0] and first.get_text_range(start-1,1) not in ('\r','\n'):
+        start-=1
+    product=rtl_letters(start,code[0])
+    assert product.startswith('گلدان' if n==4 else 'پارچه'),product
     assert first.get_text_range().count('FA-00125')==1
     fonts=reader.pages[0]['/Resources']['/Font']
-    assert any('/FontFile2' in font['/FontDescriptor'] for f in fonts.values() for font in f.get_object().get('/DescendantFonts',[]))
+    # Chromium can embed a variable font as Type 3 glyph streams.
+    def embedded(font):
+        if font.get('/Subtype')=='/Type3':
+            glyphs=font.get('/CharProcs')
+            return bool(glyphs and '/ToUnicode' in font and
+                        all(stream.get_object().get_data() for stream in glyphs.values()))
+        return any('/FontFile2' in face['/FontDescriptor'] for face in font.get('/DescendantFonts',[]))
+    assert any(embedded(f.get_object()) for f in fonts.values())
     book=load_workbook(root/(name+'.xlsx'),data_only=True)
     formulas=load_workbook(root/(name+'.xlsx'))
     assert all(s.sheet_view.rightToLeft for s in book)
