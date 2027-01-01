@@ -1,12 +1,12 @@
-# RTL Vibe UI · 1.3.1
+# RTL Vibe UI · 1.3.2
 
 Build and review Persian, Arabic and mixed-direction interfaces in an existing codebase. This MIT-licensed agent skill combines 20 on-demand guides, local Vazirmatn fonts and 13 interactive labs. The enterprise examples use Persian fixtures.
 
-[Live demos](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#labs) · [Release notes](release-1.3.1.md) · [فارسی](../README.md)
+[Live demos](https://alinanakar-click2all.github.io/rtl-vibe-ui/en.html#labs) · [Release notes](release-1.3.2.md) · [فارسی](../README.md)
 
 ## Install in Codex
 
-1. Download [the skill ZIP](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.1/rtl-vibe-ui-1.3.1.zip) and check its SHA-256 against the [release checksums](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.3.1).
+1. Open the [latest published release](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest). Download the skill ZIP and SHA256SUMS.txt from the same release. For 1.3.2, verify the SHA-256 of `rtl-vibe-ui-1.3.2.zip` before extracting it.
 2. Back up any local customizations. Extract the complete folder so the entry point is `~/.codex/skills/rtl-vibe-ui/SKILL.md`.
 3. Start a fresh session. Try this read-only request.
 

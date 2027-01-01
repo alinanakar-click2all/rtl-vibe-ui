@@ -65,7 +65,11 @@ test('manual simulation and enlarged text',async({page})=>{
  await check(page);
  await page.click('#add');
  await check(page);
+ await page.fill('#address','نشانی آزمایشی ۱۲');
  await page.click('#rotate');
  await expect(page.locator('#device')).toHaveCSS('width','844px');
+ await expect(page.locator('#address')).toHaveValue('نشانی آزمایشی ۱۲');
  await check(page);
+ await page.click('#submit');
+ await expect(page.locator('#receipt')).toBeVisible();
 });

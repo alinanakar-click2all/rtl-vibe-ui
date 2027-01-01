@@ -48,6 +48,8 @@ dd{text-align:end}
 .v6,.v13,.phone .desk{grid-template-columns:1fr;max-width:700px;margin:auto}
 .v6 #detail{padding:32px}.v5 .ticket span{font-weight:bold}.v1 .ticket button{gap:0;padding:4px}
 .graph{padding:20px 0;gap:10px}
+#forecast ol{list-style-type:persian;padding-inline-start:24px;margin-block:8px 0}
+#forecast li+li{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 .graph b{padding:12px;background:var(--soft);border-radius:8px}
 .modules a{display:block;text-decoration:none;padding:14px;background:var(--soft)}
 .letter{border-top:7px solid var(--key);line-height:2.3;padding:28px}.letter p:nth-child(4){font-weight:700}

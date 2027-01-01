@@ -22,6 +22,9 @@ main{padding:24px 4%}
 h1,h2,h3,p{margin:0 0 8px}h1{font-size:28px}h2{font-size:19px}
 #status:not(:empty),.hint{background:var(--tint);padding:10px;border-inline-start:4px solid var(--key);margin-bottom:12px}
 .row{margin-block:12px}
+#path{display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;padding:8px 12px;background:var(--tint);border-radius:8px}
+#path li+li{border-inline-start:1px solid var(--muted);padding-inline-start:12px}
+#path [aria-current]{font-weight:bold}
 .panel,dialog,.sheet{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:18px;margin-block:12px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,30%);gap:16px;align-items:start}
 .grid,.gallery .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}

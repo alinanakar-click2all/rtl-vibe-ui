@@ -38,15 +38,34 @@ function advice(x){
  if(x.files<1)return 'تکمیل مدارک';
  return x.due<=db().clock?'مهلت گذشته است • بررسی فوری':x.before!=null?'مقایسهٔ اصلاحات':'بررسی و تصمیم';
 }
+function historyRows(x){
+ return x.log.map(e=>'<p>'+fa(e.version)+' • '+roles[e.actor]+' • '+esc(kind[e.action]||e.action)+' • '+officeStamp(e.time)+'</p>').join('');
+}
+function tracking(x){
+ if(!x)return box('پرونده‌ای در دسترس نیست.');
+ const path=pathFor(x.plan,x.value);
+ const owners=[roles[x.creator],roles[0],policy.parallel.map(i=>roles[i]).join(' و '),roles[4],roles[5]];
+ const steps=path.map((i,k)=>{
+  const title=esc(x.plan.nodes[i]),next=path[k+1];
+  if(i===5)return '<li>'+title+' • بسته شدن پرونده</li>';
+  const handoff=next===5?'پایان فرایند':'تحویل به '+owners[next];
+  const owner=x.plan.nodes[i]===owners[i]?'':' • مسئول '+owners[i];
+  return '<li><b>'+title+'</b>'+owner+(i===2?' • پس از '+fa(policy.quorum)+' رأی':'')+' • '+handoff+'</li>';
+ }).join('');
+ return '<h2>'+esc(x.name)+' • '+fa(x.id)+'</h2>'+
+ box('<section id="forecast"><h3>مسیر پیش‌بینی‌شده بر پایهٔ مبلغ</h3><ol>'+steps+'</ol></section>')+
+ box('<section id="history"><h3>سابقهٔ ثبت‌شدهٔ همین پرونده</h3>'+(historyRows(x)||'هنوز تصمیمی ثبت نشده است.')+'</section>')+
+ advice(x)+row(go(1),go(22));
+}
 function detail(x){
  const d=db(),u=user(),can=eligible(d,x,u);
  const candidates=policy.assignable.filter(i=>i!==u&&i!==x.creator&&access(d,x,i)).map(i=>({i,n:visible().filter(t=>pending(t)&&t.owner===i).length})).sort((a,b)=>a.n-b.n);
  const best=candidates[0];
- const trail=x.log.map(e=>'<p>'+fa(e.version)+' • '+roles[e.actor]+' • '+esc(kind[e.action]||e.action)+' • '+officeStamp(e.time)+'</p>').join('');
- return '<div class="line"><small>درخواست '+fa(x.id)+' / ویرایش '+fa(x.form)+'</small>'+button('star',x.stars.includes(u)?'حذف نشان شخصی':'☆ نشان شخصی')+'</div><h2>'+esc(x.name)+'</h2><p>'+esc(x.unit)+' • '+staff[x.creator]+'</p><div class="amount">'+money(x.value)+'</div>'+
+ const trail=historyRows(x);
+ return '<div class="line"><small>درخواست '+fa(x.id)+' / ویرایش '+fa(x.form)+'</small>'+button('star',x.stars.includes(u)?'حذف نشان شخصی':'☆ نشان شخصی')+'</div><h2>'+esc(x.name)+'</h2><p>'+esc(x.unit)+' • فرستنده '+staff[x.creator]+'</p><p>علت درخواست • '+esc(x.purpose||'ثبت نشده')+'</p><div class="amount">'+money(x.value)+'</div>'+
  (x.before!=null?'<p>مبلغ قبلی <del>'+money(x.before)+'</del></p>':'')+
  '<dl><dt>مسئول</dt><dd>'+(roles[x.owner]||'—')+'</dd><dt>آخرین مهلت</dt><dd>'+officeStamp(x.due)+'</dd><dt>مدارک</dt><dd>'+fa(x.files)+' پیوست نمونه</dd><dt>وضعیت</dt><dd>'+labels[x.state]+'</dd></dl>'+
- '<p class="hint">'+advice(x)+'</p>'+(x.reason?'<p>دلیل • '+esc(x.reason)+'</p>':'')+
+ '<p class="hint">'+advice(x)+'</p>'+(x.reason?'<p>دلیل تصمیم • '+esc(x.reason)+'</p>':'')+
  (x.state===2?'<p>آرای ثبت‌شده '+fa(x.votes.length)+' از '+fa(policy.quorum)+'</p>':'')+
  (can?field('reason','دلیل رد یا اصلاح')+row(button('approve','تأیید','key'),button('return','اصلاح'),button('reject','رد'),button('pause','توقف'))+
  (x.state===0?(best?'<small>پیشنهاد بر پایهٔ صف قابل مشاهده • '+roles[best.i]+' با '+fa(best.n)+' مورد باز</small>':'')+row(pick('dest','مقصد',policy.assignable.map(i=>roles[i])),button('assign','ارجاع')):''):'')+
@@ -55,6 +74,9 @@ function detail(x){
  (x.creator===u&&x.state===1?row(field('revised','مبلغ اصلاحی',x.value),button('fix','ارسال مجدد')):'')+
  (x.creator===u&&x.state===0?button('withdraw','بازپس‌گیری'):'')+
  row(button('next','پروندهٔ بعدی'),go(6),go(22))+'<details><summary>سوابق تصمیم</summary>'+ (trail||'هنوز تصمیمی ثبت نشده است.')+'</details>';
+}
+function viewScope(index){
+ return '<p id="viewScope">'+choices[index]+' • '+esc($('org').value)+' / '+esc($('branch').value)+' • '+roles[user()]+'</p>';
 }
 function inbox(){
  const d=db(),a=list(),x=a.find(t=>t.id===id)||a[0];id=x?.id;
@@ -174,12 +196,12 @@ function draw(){
  else if(scene===11)h=box((user()===0?row(button('grant','تفویض ۱۲۰ دقیقه'),button('revoke','لغو جانشینی')):'')+(delegated(d,6)?'پایان اختیار '+officeStamp(d.delegate):'بدون جانشین فعال')+row(go(20)));
  else if([10,12,13,14].includes(scene))h=routing();
  else if(scene>=15&&scene<=19)h=correspondence();
- else if(scene===6)h=box('<h2>'+esc(x.name)+' • '+fa(x.id)+'</h2><div class="graph">'+pathFor(x.plan,x.value).map(i=>'<b>'+esc(x.plan.nodes[i])+'</b>').join(' ← ')+'</div>'+advice(x)+row(go(1),go(22)));
+ else if(scene===6)h=tracking(x);
  else if(scene===20)h=box('ساعت نمونه '+officeStamp(d.clock)+row(button('hour','یک ساعت جلو'),button('day','یک روز جلو'))+visible().filter(pending).map(x=>'<p>'+esc(x.name)+' • '+(x.state===7?'متوقف':officeStamp(x.due))+(x.escalated?' • ارجاع به مدیر':'')+'</p>').join(''));
  else if(scene===22)h=box(d.log.filter(e=>visible().some(x=>x.id===e.id)).map(e=>'<p>'+fa(e.id)+' • '+roles[e.actor]+' • '+esc(kind[e.action]||e.action)+' • ویرایش '+fa(e.rev)+' • '+officeStamp(e.time)+'</p>').join('')||'هنوز تصمیم ثبت نشده است.');
  else if(scene===23)h=box('<h2>زمان انتظار باز به دقیقه</h2>'+labels.map((s,i)=>{const a=visible().filter(t=>t.state===i&&pending(t)),sum=a.reduce((n,x)=>n+d.clock-(x.log.at(-1)?.time??x.created),0);return '<p>'+s+' • '+fa(sum)+'</p><progress aria-label="'+s+'" max="'+Math.max(1,(d.clock-base*1440)*d.items.length)+'" value="'+sum+'"></progress>'}).join(''));
- else if(scene===24||view===14&&scene<6)h='<div class="cards">'+metrics(visible(),d).map(([k,v])=>box(k+'<h2>'+fa(v)+'</h2>')).join('')+'</div>';
- else h=inbox();
+ else if(scene===24||view===14&&scene<6)h=viewScope(14)+'<div class="cards">'+metrics(visible(),d).map(([k,v])=>box(k+'<h2>'+fa(v)+'</h2>')).join('')+'</div>';
+ else h=viewScope(view)+inbox();
  $('view').innerHTML=h;
 }
 function nav(i){

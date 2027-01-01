@@ -64,7 +64,8 @@ def main():
                 item = zipfile.ZipInfo('rtl-vibe-ui/' + name, (2020, 1, 1, 0, 0, 0))
                 item.create_system = 3
                 item.external_attr = 0o100644 << 16
-                package.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED)
+                # Keep the release byte-identical across Python and zlib builds.
+                package.writestr(item, data, compress_type=zipfile.ZIP_STORED)
     with zipfile.ZipFile(artifact) as package:
         if sorted(package.namelist()) != sorted('rtl-vibe-ui/' + name for name in entries):
             raise ValueError('Archive file list mismatch')

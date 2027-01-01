@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=new URL('../skills/rtl-vibe-ui/examples/',import.meta.url);
 const out=new URL('../docs/report-review/',import.meta.url);
-const b=await chromium.launch({channel:'chrome'});
+const b=await chromium.launch(process.env.CI ? {} : {channel:'chrome'});
 try{
  const p=await b.newPage();
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -18,9 +18,14 @@ try{
  await p.evaluate(()=>document.fonts.ready);
  await p.goto(new URL('forms-lab.html',root).href);
  await p.click('#sample');await p.click('#submit');await p.waitForFunction(()=>document.querySelector('#phase').textContent.includes('بررسی مدیر'));
+ assert(await p.isHidden('#reportDemo'));
  await p.selectOption('#role',{index:1});await p.click('#approve');await p.click('#reportDemo');
  await p.click('#sampleInvoice a');
  await p.waitForSelector('article .total');assert.equal(await p.evaluate(()=>current.rows[0].at(-1)),900000);
+ await p.goto(new URL('forms-lab.html?demoSales=11110&demoScope=test&demoAccess=10',root).href);
+ await p.click('#sample');await p.click('#submit');await p.waitForFunction(()=>doc().state===1);
+ await p.selectOption('#role',{index:1});await p.click('#approve');
+ assert(await p.evaluate(()=>doc().state===3&&$('reportDemo').hidden),'report-14');
  await p.goto(new URL('report-lab.html',root).href);await p.evaluate(()=>document.fonts.ready);
  const results=await p.evaluate(async()=>{
   const results=[];
@@ -37,10 +42,24 @@ try{
   }
   sel('kind',8);for(const i of [6,7]){sel('size',i);prepare();if(!$('pages').childElementCount)throw Error('slip')}
   check(10,true);
+  sel('kind',2);
+  check('report-12',current.rows.map(r=>r.at(-1)).join()===['120000','0','360000','120000','720000','360000','1200000','720000'].join());
   sel('kind',4);sel('count',1);sel('group',1);prepare();
   check(11,document.querySelectorAll('thead').length===6);
+  for(const table of $('pages').querySelectorAll('table')){
+   check('report-03',Array.from(table.tHead.rows[0].cells,c=>c.textContent).join()===current.columns.join());
+   const [heading,first]=table.tBodies[0].rows;
+   const product=first.cells[0].textContent;
+   const item=current.rows.find(r=>r[0]===product);
+   check('report-09',item&&heading.cells[0].tagName==='TH'&&heading.textContent.startsWith(item.cat)&&
+    heading.textContent.includes('/ '+product)&&first.cells.length===current.columns.length);
+  }
   check(12,[...document.querySelectorAll('tbody')].every(t=>t.rows[0].cells[0].tagName==='TH'&&t.rows[t.rows.length-1].cells[0].tagName==='TD'));
-  const old=current.blocks[0][1][0];current.blocks[0][1][0]='طولانی'.repeat(500);prepare();check(13,!$('pages').childElementCount);current.blocks[0][1][0]=old;refresh();prepare();
+  const old=current.blocks[0][1][0];current.blocks[0][1][0]='طولانی'.repeat(500);prepare();check(13,!$('pages').childElementCount);
+  const print=window.print;let prints=0;
+  try{window.print=()=>prints++;await $('print').onclick();check('report-06',prints===0)}
+  finally{window.print=print}
+  current.blocks[0][1][0]=old;refresh();prepare();
   check(14,[...document.querySelectorAll('footer')].every((e,i)=>e.textContent.includes(fa(i+1)+' از ۶')));
   check(15,[...document.querySelectorAll('article')].every(a=>a.querySelector('td')));
   check(27,current.rows.length===100&&current.totals.at(-1)===40657000);
@@ -48,7 +67,12 @@ try{
   HTMLAnchorElement.prototype.click=()=>clicks++;
   let pending=$('excel').onclick();sel('filter',1);await pending;
   check(28,!clicks&&current.rows.length===50);
-  for(const key of ['org','branch','year','role']){pending=$('excel').onclick();sel(key,1);await pending}
+  for(const key of ['org','branch','year','role']){
+   check('ready-'+key,!$('excel').disabled);
+   pending=$('excel').onclick();sel(key,1);await pending;
+   check('report-04-'+key,!clicks&&$('excel').disabled===(key==='role'));
+   check('report-13-'+key,$('pages').querySelector('.brand b').innerText===val('org')+' / '+val('branch'));
+  }
   sel('kind',7);check(29,!current&&!clicks&&$('excel').disabled&&!$('pages').children.length);
   sel('role',0);pending=$('excel').onclick();$('stop').click();await pending;
   if(clicks)throw Error('cancel');

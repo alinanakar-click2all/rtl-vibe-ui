@@ -9,6 +9,20 @@ Fixed، Security.
 
 ## [Unreleased]
 
+## [1.3.2] - 2027-01-01
+
+### Fixed
+
+- Keep calendar deadlines fixed when rescheduling, preserve the selected date and restore keyboard focus after closing the navigation menu.
+- Submit only active customer fields in the local example. Keep personnel files out of customer selections and show document paths after tree selection.
+- Separate projected handoffs from recorded decisions. Clarify role differences, attachment names, chart controls and motion measurements.
+- Keep draft labels clear of printed totals and show separate human-readable QR and barcode identifiers.
+
+### Changed
+
+- Store ZIP entries without compression for reproducible packaging. CI retains the verified archive and checksum together.
+- [Release notes and verification scope](docs/release-1.3.2.md)
+
 ## [1.3.1] - 2026-12-31
 
 ### Fixed

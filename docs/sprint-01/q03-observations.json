@@ -1,0 +1,46 @@
+{
+  "browser": "159.0.8154.113",
+  "communication-19": "پیش‌نمایش پیوست ساختگی\nسند ۰۰۱۲۵ / شرکت نقش آبی / ۹۰۰٬۰۰۰ تومان\nبستن",
+  "forms-09": {
+    "active": [
+      "company",
+      "reg",
+      "phone"
+    ],
+    "draftKeys": [
+      "name",
+      "code",
+      "phone",
+      "note",
+      "type",
+      "company",
+      "reg"
+    ],
+    "state": 1,
+    "requests": []
+  },
+  "navigation-15": {
+    "viewport": [320, 480],
+    "test": "NAV-4 context placement",
+    "clickThenEscape": {"chromium": "passed", "firefox": "passed", "webkit": "failed"},
+    "replay": {
+      "engine": "WebKit 27.2",
+      "delayAfterCloseMs": 600,
+      "activeElementAfterEscape": [
+        {"openedBy": "click", "focus": "body"},
+        {"openedBy": "Enter", "focus": "#actions"},
+        {"openedBy": "click", "focus": "body"}
+      ]
+    }
+  },
+  "navigation-18": [
+    {
+      "dir": "rtl",
+      "value": "INV-00125"
+    },
+    {
+      "dir": "ltr",
+      "value": "INV-00125"
+    }
+  ]
+}

@@ -31,11 +31,13 @@ try{
  check('W2-revised',changed.every(x=>x===42000000),changed);
  await click('sign');await click('sign');await click('register');
  check('W1-renewed',await p.evaluate(()=>!!db().letter.number&&db().letters.length===1&&db().letter.body.includes('۴۲٬۰۰۰٬۰۰۰')));
+ const preview=p.locator('#view .letter');
+ check('W2-preview',await preview.isVisible()&&(await preview.innerText()).includes('۴۲٬۰۰۰٬۰۰۰'));
  const dl=p.waitForEvent('download');await click('excel');await (await dl).saveAs(join(dir,'revised.xlsx'));
  await p.reload();await click('pause');await nav(20);await click('day');await nav(1);await click('resume');
  const due=await p.evaluate(()=>{const d=db(),x=d.items[0];return [Math.floor(x.due/1440)-base,x.due%1440,work(d.p,Math.floor(x.due/1440))]});
  check('W3-working-time',due[0]===4&&due[1]===600&&due[2]===8,due);
- await nav(21);check('W4-active',await p.locator('[data-op=open][data-id="131"]').count()===0&&await p.locator('[data-op=open]').count()>0);
+ await nav(21);check('W4-active',await p.locator('[data-op=open][data-id="131"]').count()===0&&await p.locator('[data-op=open][data-id="125"]').first().isVisible());
  await p.reload();await click('star');await role(1);check('W5-private',await p.evaluate(()=>!list(4).some(x=>x.id===125)));
  await role(0);check('W5-restored',await p.evaluate(()=>list(4).some(x=>x.id===125)));
  for(const limit of [150000000,250000000]){

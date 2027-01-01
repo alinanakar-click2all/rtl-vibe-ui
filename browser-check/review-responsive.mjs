@@ -1,4 +1,5 @@
 import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,6 +55,15 @@ try{
    const rect=await page.locator('#picker').boundingBox();
    console.log(mode,width,rect,errors);
    await page.screenshot({path:join(dir,mode+'-'+width+'.png')});
+   if(mode==='after'){
+    await page.click('#close-picker');
+    await page.waitForFunction(()=>!document.querySelector('#picker').open&&document.activeElement.id==='open-picker');
+    assert(await page.evaluate(()=>{
+     const button=document.activeElement,r=button.getBoundingClientRect();
+     return r.top>=0&&r.bottom<=innerHeight&&button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }),'responsive-02 '+width+'x'+height);
+    assert.deepEqual(errors,[]);
+   }
    await page.close();
   }
  }
@@ -88,6 +98,30 @@ try{
  const preview=await browser.newPage();
  await preview.goto(new URL('../skills/rtl-vibe-ui/examples/responsive-lab.html',import.meta.url).href);
  await preview.evaluate(()=>document.fonts.ready);
+ // Inspect each catalog control after bringing it into view. Verify the
+ // diagnostic with a temporary obstruction and a deliberately small target.
+ const inspect=()=>preview.evaluate(()=>{
+  const findings=[];
+  for(const el of document.querySelectorAll('#view button,#view input,#view select,#view summary')){
+   if(!el.getClientRects().length)continue;
+   el.scrollIntoView({block:'center',behavior:'instant'});
+   const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+   const id=el.id||el.textContent.trim()||el.tagName;
+   if(r.width<44||r.height<44)findings.push({id,issue:'small',width:r.width,height:r.height});
+   if(!el.contains(hit))findings.push({id,issue:'covered',by:hit?.id||hit?.tagName});
+  }
+  return findings;
+ });
+ await preview.setViewportSize({width:390,height:844});
+ await preview.selectOption('#widths','320');
+ const faults=await inspect();
+ assert.deepEqual(faults,[],'responsive-08 '+JSON.stringify(faults));
+ const probe=await preview.addStyleTag({content:'#find{min-height:0!important;height:30px!important;pointer-events:none!important}'});
+ const injected=await inspect();
+ assert.deepEqual(injected.filter(x=>x.id==='find').map(x=>x.issue).sort(),['covered','small']);
+ console.log('responsive-08 control probe',injected);
+ await probe.evaluate(el=>el.remove());
+ await preview.reload();await preview.evaluate(()=>document.fonts.ready);
  for(const width of [390,1280]){
   await preview.setViewportSize({width,height:900});
   await preview.screenshot({path:join(dir,'shop-'+width+'.png'),fullPage:true});
@@ -110,6 +144,7 @@ try{
    return transitions;
   });
   console.log({scale,changes});
+  assert(changes.some(c=>c.columns===1)&&changes.some(c=>c.columns===2),'responsive-07 breakpoint');
   if(changes.some(c=>c.overflow))throw Error('Catalog overflow');
  }
 }finally{await browser.close()}

@@ -152,6 +152,13 @@ function field(k){
  return '<label>'+labels[k]+'<input id="'+k+'" data-field="'+k+'" value="'+esc(doc().v[k])+'" '+(numeric?'dir="ltr" inputmode="numeric"':'dir="auto"')+(['start','end'].includes(k)?' placeholder="۱۴۰۴/۰۱/۰۱"':'')+'></label>';
 }
 function active(){return index===0&&doc().v.type==='org'?['company','reg','phone']:schema[index]}
+// Keep inactive answers in the draft only. The host receives a snapshot of
+// the active customer fields after the local transition succeeds.
+function customerBody(){
+ const v=doc().v;
+ return JSON.stringify({type:v.type==='org'?'org':'person',
+  ...Object.fromEntries(active().map(k=>[k,v[k]])),note:v.note??''});
+}
 function scaled(x){
  const s=norm(x).replace('٫','.');
  return /^\d+(\.\d{1,2})?$/.test(s)?BigInt(s.split('.')[0])*100n+BigInt(((s.split('.')[1]||'')+'00').slice(0,2)):null;
@@ -287,9 +294,15 @@ $('form').onsubmit=e=>{
  e.preventDefault();
  if(!canEdit()||!validate())return;
  const d=doc(),t=++token;
+ const customer=index===0?customerBody():null;
  d.finance=index===6||(index===3&&BigInt(norm(d.v.amount))>BigInt(norm($('limit').value)));
  pending=true;panel();$('status').textContent='در حال ارسال آزمایشی…';
- setTimeout(()=>{if(t!==token)return;pending=false;$('status').textContent='';transition(1);panel()},$('delay').checked?900:30);
+ setTimeout(()=>{
+  if(t!==token)return;
+  pending=false;$('status').textContent='';
+  const accepted=transition(1);panel();
+  if(accepted&&customer!==null)$('form').dispatchEvent(new CustomEvent('customer-submitted',{detail:customer}));
+ },$('delay').checked?900:30);
 };
 $('approve').onclick=()=>transition(doc().state===1&&doc().finance?2:3);
 $('reject').onclick=()=>transition(5,$('reason').value);
