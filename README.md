@@ -34,6 +34,12 @@
 
 [مقایسهٔ خدمات](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html#plans) · برای چند نقش، زبان یا مسیر، [درخواست سازمانی](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html#enterprise) بدهید. دامنه، زمان و مبلغ جداگانه بررسی می‌شوند.
 
+### نمونهٔ قبل و بعد در عرض ۳۲۰ پیکسل
+
+در [فرم تمرینی خرید](https://alinanakar-click2all.github.io/rtl-vibe-ui/sales.html) بین «قبل از اصلاح» و «بعد از اصلاح» جابه‌جا شوید. در این مثال، با حذف حداقل عرض ثابت متن، سرریز افقی از ۸۶ پیکسل به صفر می‌رسد. این اعداد برای نمایش مسئله‌اند و از محصول مشتری گرفته نشده‌اند.
+
+[شرح یک‌صفحه‌ای خدمت](docs/services/rtl-audit/offer.pdf) · [درخواست برآورد برای سه گام](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit.html#quote)
+
 ## تغییرات ۱٫۴٫۰
 
 نسخهٔ ۱٫۴٫۰ برای درخواست‌های فارسی و عربی از میان ۲۰ مرجع تخصصی انتخاب می‌کند. در پیش‌نمایش، پیمایش با صفحه‌کلید و بازگشت تمرکز پس از تغییر زبان بهبود یافته است. [دریافت نسخهٔ ۱٫۴٫۰](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/tag/v1.4.0) · [راهنمای بررسی بسته](docs/release-1.4.0.md)

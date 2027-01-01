@@ -16,6 +16,12 @@ At 320px, two order IDs can look identical when the final letter disappears. Ask
 
 [Compare services](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit-en.html#plans) · For multiple roles, languages or journeys, [request a custom Enterprise review](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit-en.html#enterprise). Scope, timing and fees are assessed separately.
 
+## See a fix at 320 pixels
+
+The [interactive checkout example in Persian](https://alinanakar-click2all.github.io/rtl-vibe-ui/sales.html) shows how removing a fixed minimum text width can reduce horizontal overflow from 86 pixels to zero. The values illustrate a training scenario. They are not customer results.
+
+[Request a private quote](https://alinanakar-click2all.github.io/rtl-vibe-ui/audit-en.html#quote) for three steps in one journey. Include the role, language and target date. Keep customer data and credentials out of the email. You can review the draft before sending it.
+
 ## Install in Codex
 
 1. Open the [latest published release](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest). Download the skill ZIP and SHA256SUMS.txt from the same release. For 1.4.0, verify the SHA-256 of `rtl-vibe-ui-1.4.0.zip` before extracting it.
