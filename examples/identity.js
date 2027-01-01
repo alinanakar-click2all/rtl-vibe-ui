@@ -131,9 +131,10 @@ function list(){
  $('list').innerHTML=users.map((u,i)=>!fold(u.name).includes(q)?'':'<div class="member"><label><input type="checkbox" data-user="'+i+'" '+(selected.has(i)?'checked':'')+'>'+u.name+'</label><span>'+roles[u.role]+'</span><span>'+(u.active?'فعال':'تعلیق')+'</span><button data-person="'+i+'">پروندهٔ '+u.name+'</button></div>').join('')||'نتیجه‌ای نیست';
 }
 function matrix(){
- $('matrix').innerHTML='<table><caption>انتخاب نقش اول، متن زیر هر خانه برای نقش دوم</caption><thead><tr><th>ماژول</th>'+actions.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr></thead><tbody>'+modules.map((m,i)=>'<tr><th scope="row"><label><input data-group="'+i+'" type="checkbox">'+m+'</label></th>'+actions.map((a,j)=>{
+ $('matrix').innerHTML='<table><caption>انتخاب‌ها برای '+roles[editing]+' و متن زیر هر خانه برای '+roles[compare]+' است</caption><thead><tr><th>ماژول</th>'+actions.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr></thead><tbody>'+modules.map((m,i)=>'<tr><th scope="row"><label><input data-group="'+i+'" type="checkbox">'+m+'</label></th>'+actions.map((a,j)=>{
   const id=i*5+j,second=grants[compare].includes(id),first=draft.includes(id);
-  return '<td class="'+(first!==second?'diff':'')+'"><input aria-label="'+a+' '+m+'" type="checkbox" data-id="'+id+'" '+(first?'checked':'')+'><small>'+(second?'مجاز':'ندارد')+'</small></td>';
+  const different=first!==second;
+  return '<td class="'+(different?'diff':'')+'"><input aria-label="'+a+' '+m+'" aria-describedby="comparison-'+id+'" type="checkbox" data-id="'+id+'" '+(first?'checked':'')+'><small id="comparison-'+id+'">'+(different?'تفاوت • ':'')+(second?'مجاز':'ندارد')+'</small></td>';
  }).join('')+'</tr>').join('')+'</tbody></table>';
  document.querySelectorAll('[data-group]').forEach((el,i)=>{
   const n=draft.filter(x=>Math.floor(x/5)===i).length;el.checked=n===5;el.indeterminate=n>0&&n<5;

@@ -12,6 +12,13 @@
 <button data-go="18" class="primary">گردش خرید</button></header>
 <div class="layout"><nav id="nav" aria-label="نمونه‌ها"></nav>
 <main><small>آزمایشگاه محلی اسناد / فقط فایل ساختگی انتخاب کنید</small><h1 id="title" tabindex="-1">مدیریت فایل</h1>
+<div class="row"><label>نوع کار <select id="task">
+<option value="file">دریافت فایل</option><option value="photo">مرور تصاویر</option>
+<option value="large">انتقال فایل بزرگ</option><option value="invoice">پیوست به فاکتور</option>
+<option value="line">پیوست به ردیف</option><option value="staff">مدارک پرسنل</option>
+<option value="customer">مدارک مشتری</option><option value="camera">اسکن سند</option>
+<option value="contract">پیگیری قرارداد</option><option value="archive">مرور بایگانی</option>
+</select></label><button id="openTask">باز کردن</button></div>
 <div id="status" role="status" aria-atomic="true"></div>
 <section id="view"></section></main></div>
 <dialog id="modal" aria-labelledby="heading"><button id="close" autofocus>بستن</button><h2 id="heading"></h2><div id="body"></div></dialog>

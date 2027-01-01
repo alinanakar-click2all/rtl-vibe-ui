@@ -28,6 +28,8 @@ function db(){if(!dbs.has(scope()))dbs.set(scope(),make());return dbs.get(scope(
 const find=id=>db().files.find(f=>f.id===id&&visible(f)),valid=f=>visible(f)&&!f.deleted&&!f.blocked;
 function note(t){$('status').textContent=t;db().log.unshift(t)}
 function choose(kind){return ({photo:1,large:4,invoice:5,line:6,staff:7,customer:8,camera:10,contract:12,archive:14})[kind]??2}
+const personnel=f=>f.private||f.dir===2;
+const linkable=f=>valid(f)&&(scene!==8||!personnel(f));
 function icon(f){const e=ext(f.name);if(f.thumb&&!f.blocked)return '<img class="thumb" alt="" width="62" height="62" src="'+f.thumb+'">';return '<span class="ext '+(e==='pdf'?'':e==='xlsx'?'xls':'pic')+'">'+esc(e.toUpperCase())+'</span>'}
 const searchKeys=new WeakMap();
 function searchKey(f){
@@ -42,6 +44,7 @@ function feed(){
  const d=db(),arr=list(),f=arr.find(x=>x.id===current)||arr[0];
  current=f?.id||0;
  $('results').innerHTML=arr.slice(0,limit).map(x=>'<article class="file '+(x===f?'active':'')+'"><input type="checkbox" aria-label="انتخاب '+esc(x.name)+'" data-check="'+x.id+'" '+(d.selected.has(x.id)?'checked':'')+'>'+icon(x)+'<div class="grow"><button class="name" data-op="select" data-id="'+x.id+'">'+nameOf(x.name)+'</button><small>'+esc(policy.folders[x.dir])+' • '+esc(x.code)+' • '+types[x.type]+'</small></div><span class="tag">'+(x.blocked?'قرنطینه':x.deleted?'حذف شده':x.hold?'حفظ اصل':'ثبت شده')+'</span></article>').join('')+(arr.length>limit?b('more','نمایش بیشتر'):'')||'موردی پیدا نشد.';
+ if(scene===14)$('trail').innerHTML=!f||trash?'':'<ol id="path" aria-label="مسیر سند"><li>'+esc($('org').value)+'</li><li>'+esc(policy.folders[f.dir])+'</li><li aria-current="page">'+nameOf(f.name)+'</li></ol>';
  $('count').textContent=fa(arr.length)+' سند • '+fa(d.selected.size)+' انتخاب';
  $('detail').innerHTML=!f?'':box('<small>برگهٔ سند / '+esc(f.code)+'</small><div class="sheet">'+icon(f)+'<b>'+nameOf(f.name)+'</b>'+esc(policy.folders[f.dir])+' • '+(f.file?fa(f.file.size)+' بایت':'نمونهٔ نمایشی')+'</div>'+
  (trash?(manager()?b('restore','بازیابی'):''):f.blocked?'فایل در دسترس نیست':row(b('preview','مشاهده','primary'),go(16,'مجوز'))+
@@ -51,7 +54,7 @@ function feed(){
 }
 function explorer(){
  return (scene===14?'<details><summary>درخت بایگانی / '+esc($('org').value)+'</summary>'+row(...policy.folders.map((name,i)=>'<details><summary>'+name+'</summary>'+db().files.filter(f=>valid(f)&&f.dir===i).map(f=>act('tree',f.id,nameOf(f.name))).join('')+'</details>'))+'</details>':'')+row('<input id="search" aria-label="جست‌وجو" placeholder="نام، کد یا مشخصات سند" value="'+esc(q)+'">',pick('folder','پوشه',['همه',...policy.folders],folder),b('trash',trash?'بازگشت':'بازیافت'),go(3,'＋ بارگذاری'))+
- '<small id="count"></small><div class="split"><div id="results" class="files"></div><aside id="detail"></aside></div>';
+ '<div id="trail"></div><small id="count"></small><div class="split"><div id="results" class="files"></div><aside id="detail"></aside></div>';
 }
 const safeName=n=>n.length<=180&&n.lastIndexOf('.')>0&&!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069/\\]/.test(n)&&policy.allow.includes(ext(n));
 function queue(files){
@@ -136,10 +139,10 @@ function draw(){
  case 2:case 3:case 4:h=transfer();break;
  case 5:case 6:case 8:case 9:{
   const keys=scene===6?['ردیف سفال','ردیف گلدان']:[scene===8?'مشتری نقش آبی':'فاکتور ۰۰۱۲۵'];
-  h=row(pick('linkFile','سند',docs.map(f=>f.name)),b('show','مشاهده'),go(3))+(scene===9?'':keys.map((k,i)=>box('<h2>'+k+'</h2>'+ (d.bindings[k]||[]).map(id=>find(id)).filter(valid).map(f=>nameOf(f.name)).join(' • ')+(manager()?row(act('bind',i,'اتصال سند'),act('unbind',i,'حذف ارتباط')):''))).join(''));
+  h=row(pick('linkFile','سند',docs.filter(linkable).map(f=>f.name)),b('show','مشاهده'),go(3))+(scene===9?'':keys.map((k,i)=>box('<h2>'+k+'</h2>'+ (d.bindings[k]||[]).map(id=>find(id)).filter(linkable).map(f=>nameOf(f.name)).join(' • ')+(manager()?row(act('bind',i,'اتصال سند'),act('unbind',i,'حذف ارتباط')):''))).join(''));
   break;
  }
- case 7:h='<h2>تکمیل پرونده • '+fa(d.docs.filter(x=>x==='تأیید شد').length)+' از '+fa(policy.required.length)+'</h2>'+policy.required.map((s,i)=>box(s+' • '+d.docs[i]+row(act('verify',i,'تأیید نمونه'),act('missing',i,'نیاز به اصلاح')))).join('')+'<button id="submit" '+(d.docs.every(x=>x==='تأیید شد')?'':'disabled')+'>ثبت نهایی</button>';break;
+ case 7:h='<section id="staffFiles"><h2>اسناد پرسنلی</h2>'+(docs.filter(personnel).map(f=>nameOf(f.name)).join(' • ')||'سندی ثبت نشده است')+'</section><h2>تکمیل پرونده • '+fa(d.docs.filter(x=>x==='تأیید شد').length)+' از '+fa(policy.required.length)+'</h2>'+policy.required.map((s,i)=>box(s+' • '+d.docs[i]+row(act('verify',i,'تأیید نمونه'),act('missing',i,'نیاز به اصلاح')))).join('')+'<button id="submit" '+(d.docs.every(x=>x==='تأیید شد')?'':'disabled')+'>ثبت نهایی</button>';break;
  case 10:h=row('<label>تصویر ساختگی <input id="camera" type="file" accept="image/png,image/jpeg" capture="environment"></label>',b('rotate','چرخش'),b('saveScan','افزودن به صف'))+'<canvas id="scan" aria-label="تصویر سند"></canvas>';break;
  case 11:h='<div class="split">'+sheet()+box('بازبینی دادهٔ ساختگی'+row(field('amount','مبلغ • اطمینان پایین',d.ocr||'90000'),b('correct','ثبت اصلاح'))+'مبلغ ثبت‌شده '+esc(d.ocr||'—'))+'</div>';break;
  case 12:h=box('قرارداد • '+(d.day>=10?'منقضی':'اعتبار باقی‌مانده '+fa(10-d.day)+' روز')+row(b('day','یک روز جلو'),b('lock',d.lock?'آزادسازی':'قفل'),go(13))+field('revision','متن نسخهٔ تازه')+b('revise','ثبت نسخه')+v.map((s,i)=>row('نسخهٔ '+fa(i+1)+' • '+esc(s),act('recover',i,'بازیابی به‌عنوان نسخهٔ جدید'))).join(''));break;
@@ -210,12 +213,13 @@ function jobAction(j,op){
 }
 document.onclick=({target})=>{
  const t=target.closest('button');if(!t||t.disabled||t.id==='close')return;
+ if(t.id==='openTask')return navigate(choose($('task').value));
  if(t.dataset.go!=null)return navigate(+t.dataset.go);
  const {op}=t.dataset,id=+t.dataset.id,d=db(),f=find(current),j=d.jobs.find(x=>x.id===id);
- if(op==='tree'){folder=find(id).dir+1;current=id;q='';trash=false;draw();return}
+ if(op==='tree'){folder=find(id).dir+1;current=id;q='';trash=false;draw();$('path').tabIndex=-1;$('path').focus();return}
  if(op==='select'){current=id;feed();$('results').querySelector('[data-op="select"][data-id="'+id+'"]').focus();return}
  if(t.id==='preview')return preview(f);
- if(t.id==='show')return preview(d.files.filter(valid)[$('linkFile').selectedIndex]);
+ if(t.id==='show')return preview(d.files.filter(linkable)[$('linkFile').selectedIndex]);
  if(t.id==='more'){limit+=40;feed();return}
  if(t.id==='trash'){trash=!trash;d.selected.clear();draw();return}
  if(t.id==='revoke'){revoked=!revoked;d.share=0;return reset()}
@@ -223,7 +227,7 @@ document.onclick=({target})=>{
  if(j&&op)jobAction(j,op);
  if(['bind','unbind'].includes(op)){
   const key=scene===6?['ردیف سفال','ردیف گلدان'][id]:scene===8?'مشتری نقش آبی':'فاکتور ۰۰۱۲۵';
-  const file=d.files.filter(valid)[$('linkFile').selectedIndex];if(!file)return;
+  const file=d.files.filter(linkable)[$('linkFile').selectedIndex];if(!file)return;
   const a=new Set(d.bindings[key]);if(op==='bind')a.add(file.id);else a.delete(file.id);d.bindings[key]=[...a];note('ارتباط سند تغییر کرد');
  }
  if(op==='verify'||op==='missing')d.docs[id]=op==='verify'?'تأیید شد':'ناقص';

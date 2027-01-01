@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;text-align:center}
 caption{text-align:start;color:#46606c;margin-bottom:12px}
 th,td{border-bottom:1px solid #d1dede;padding:8px;min-width:74px}
 thead{background:#16414b;color:white}tbody th{white-space:nowrap}
-.diff{background:#fff1d2}small{display:block}
+.diff{background:#fff1d2;color:#583900}.diff small{font-weight:bold}small{display:block}
 #changes,#reason{background:#e7f4ef;padding:14px;border-radius:12px;margin:12px 0}
 a{display:inline-block;color:#075d56;padding:6px}
 #status{width:fit-content;max-width:100%;overflow-wrap:anywhere;margin:12px auto;background:#183c46;color:white;border-radius:12px}

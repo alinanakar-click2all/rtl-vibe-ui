@@ -147,12 +147,14 @@ function preview(){
  const s=compose(store().tpl);
  $('preview').innerHTML=s===null?'<p role="alert">قالب خالی است یا متغیر ناشناخته دارد.</p>':'<div class="grid">'+channels.map((c,i)=>'<article><small>'+c+'</small><p dir="auto">'+(i===2||i===3||i===4?'یک پیام جدید دارید. برای بررسی وارد سامانه شوید.':i===7?'event = review.requested':esc(s))+'</p></article>').join('')+'</div>';
 }
+const attachmentName='invoice-00125.pdf';
+const attachmentLabel='<bdi dir="ltr">'+esc(attachmentName)+'</bdi>';
 function chat(){
  const list=store().chats[scene-6];
  return '<div class="row">'+[6,7,8].map(i=>go(i)).join('')+'</div>'+
  (scene===8?'<div class="paper">فاکتور ۰۰۱۲۵ • شرکت نقش آبی • ۹۰۰٬۰۰۰ تومان / '+(store().approved?'تأیید شد':'در انتظار بررسی')+'</div>':'')+
  '<div class="thread"><small>سارا • '+(online?'آنلاین':'آفلاین')+'</small>'+list.map(m=>'<article class="bubble '+(m.mine?'mine':'')+'"><strong>'+m.author+'</strong>'+(m.reply?'<small>پاسخ به پیام '+fa(m.reply)+'</small>':'')+'<p dir="auto">'+esc(m.text)+'</p><small>'+m.state+'</small><div class="tools">'+(m.deleted?'':action('reply',m.id,'پاسخ')+action('react',m.id,m.like?'پسندیدید':'پسند')+action('task',m.id,'وظیفه')+(m.mine?action('edit',m.id,'ویرایش')+action('delete',m.id,'حذف'):'')+(m.state==='ناموفق'?action('retry',m.id,'تلاش مجدد'):''))+'</div></article>').join('')+'</div>'+
- '<label id="writing">پیام آزمایشی<textarea id="message" maxlength="400" placeholder="پیام خود را بنویسید"></textarea></label><small id="typing"></small><div class="row">'+button('send','ارسال محلی','accent')+button('mention','@علی')+button('attach','پیوست نمونه')+button('network',online?'قطع ارتباط':'اتصال مجدد')+button('failed','نمونهٔ ارسال ناموفق')+'</div><p id="tasks">وظیفه‌ها '+fa(store().tasks.length)+'</p>';
+ '<label id="writing">پیام آزمایشی<textarea id="message" maxlength="400" placeholder="پیام خود را بنویسید"></textarea></label><small id="typing"></small><div class="row">'+button('send','ارسال محلی','accent')+button('mention','@علی')+button('attach','پیوست نمونه '+attachmentLabel)+button('network',online?'قطع ارتباط':'اتصال مجدد')+button('failed','نمونهٔ ارسال ناموفق')+'</div><p id="tasks">وظیفه‌ها '+fa(store().tasks.length)+'</p>';
 }
 function advance(minutes){
  now+=minutes;
@@ -291,7 +293,7 @@ document.addEventListener('click',e=>{
  case 'digest':return modal('خلاصهٔ امروز',db.items.filter(x=>active(x)&&x.at>=now-1440).map(x=>'<p>'+esc(x.title)+badgeText(x)+'</p>').join('')||'موردی نیست');
  case 'mention':$('message').value+='@علی ';$('message').focus();return;
  case 'send':case 'failed':return send(t.id==='failed');
- case 'attach':return modal('پیش‌نمایش پیوست ساختگی','سند ۰۰۱۲۵ / شرکت نقش آبی / ۹۰۰٬۰۰۰ تومان');
+ case 'attach':return modal('پیش‌نمایش پیوست ساختگی','<p>نام فایل '+attachmentLabel+'</p>سند ۰۰۱۲۵ / شرکت نقش آبی / ۹۰۰٬۰۰۰ تومان');
  case 'network':{
   const draft=$('message')?.value;
   switchNetwork();draw();if(draft)$('message').value=draft;return

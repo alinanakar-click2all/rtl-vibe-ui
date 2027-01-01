@@ -65,7 +65,8 @@ function afterPause(p,paused,resumed,due){
 function sample(){
  const p=policyFor();p.closed=new Set(policy.closed);
  const entries=['خرید تجهیزات اداری','تمدید قرارداد پشتیبانی','پرداخت صورت‌وضعیت','مرخصی استحقاقی','تأمین اقلام انبار','گزارش مغایرت مالی','درخواست مأموریت','استعلام قیمت تجهیزات','تغییر سطح دسترسی','بررسی نامهٔ محرمانه'];
- const items=entries.map((name,i)=>({id:125+i,name,value:[185,90,120,0,45,20,5,85,0,10][i]*1000000,unit:['فناوری اطلاعات','حقوقی','مالی','منابع انسانی','انبار'][i%5],state:[0,0,2,1,0,7,5,4,0,0][i],owner:[0,0,2,1,null,2,0,5,0,5][i],private:i===9,creator:1,version:1,form:1,plan:plan(),votes:[],log:[],read:[],stars:[],urgent:i<2,files:3,created:base*1440+480,due:i===1?base*1440+540:dueAt(base,policy.hours+i,p)}));
+ const purposes=['جایگزینی رایانه‌های فرسوده','ادامهٔ خدمات پشتیبانی','تسویهٔ کار انجام‌شده','استفاده از ماندهٔ مرخصی','جبران کسری موجودی','تطبیق ماندهٔ حساب','بازدید از شعبه','مقایسهٔ پیشنهادها','تغییر وظایف شغلی','پاسخ به مکاتبهٔ محرمانه'];
+ const items=entries.map((name,i)=>({id:125+i,name,purpose:purposes[i],value:[185,90,120,0,45,20,5,85,0,10][i]*1000000,unit:['فناوری اطلاعات','حقوقی','مالی','منابع انسانی','انبار'][i%5],state:[0,0,2,1,0,7,5,4,0,0][i],owner:[0,0,2,1,null,2,0,5,0,5][i],private:i===9,creator:1,version:1,form:1,plan:plan(),votes:[],log:[],read:[],stars:[],urgent:i<2,files:3,created:base*1440+480,due:i===1?base*1440+540:dueAt(base,policy.hours+i,p)}));
  return {items,p,clock:base*1440+600,delegate:null,disabled:[],commands:new Map(),published:plan(),draft:plan(),letters:[],serial:0,log:[],stage:0,notices:[],letter:{to:'مدیریت محترم شرکت نقش آبی',title:'سفارش تجهیزات اداری',body:'با سلام و احترام\nلطفاً شرایط تحویل تجهیزات اداری به مبلغ {مبلغ} تومان را تا {مهلت} اعلام کنید.',type:1,sign:0,revision:1},lines:[{name:'رایانه',count:4,price:40000000},{name:'نمایشگر',count:5,price:5000000}]};
 }
 const total=d=>d.lines.reduce((a,x)=>a+x.count*x.price,0);

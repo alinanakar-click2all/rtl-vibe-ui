@@ -220,7 +220,8 @@ function resetArt(){
 function play(direction=0){
   stopMotion();resetArt();cancelDrag();
   const n=level(),duration=340+160*n;
-  $('mode').textContent=preferred.matches?'کاهش حرکت دستگاه فعال است':'شدت مؤثر '+fa(n)+' از ۴';
+  const sceneName=document.querySelector('[data-scene="'+active+'"]').textContent;
+  $('mode').textContent=sceneName+' • '+(preferred.matches?'کاهش حرکت دستگاه فعال است':'شدت مؤثر '+fa(n)+' از ۴');
   if(n){
     if(direction){
       const dx=direction*(document.documentElement.dir==='rtl'?-1:1)*n*10;

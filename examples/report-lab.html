@@ -104,6 +104,7 @@ function model(k=idx('kind'),n=+val('count')){
  return {...short(columns,rows,[columns.length-2,columns.length-1]),grouped:!invoice&&idx('group')===1};
 }
 function label(){
+ const barcode='00125',sku='SKU-'+barcode;
  const bits='111111100101101111111100000100111001000001101110101101101011101101110100101001011101101110100010101011101100000100000101000001111111101010101111111000000001101100000000111011111111011000100010010001000001101110011011111110100010001111100011110001100110101100101110101011101000000001111010110100111111101111011000010100000101001110101010101110101011011000111101110100010001011010101110101000100110101100000101000001001011111111101110101010101';
  let path='',x=10;
  for(const c of 'BaAbCbBaBbBbAaBbCbAaDaCaBaCbAbCaAaDaBcCaAaB'){
@@ -111,7 +112,7 @@ function label(){
   if(c<'a')path+='M'+x+' 0h'+w+'v22h-'+w+'Z';
   x+=w;
  }
- return '<div class="label"><svg aria-label="SKU-00125" viewBox="-4 -4 29 29"><path d="'+[...bits].map((v,i)=>v==='1'?'M'+i%21+' '+Math.floor(i/21)+'h1v1h-1Z':'').join('')+'"/></svg><div>گلدان سفالی<br>۳۲۵٬۰۰۰ تومان<svg aria-label="00125" viewBox="0 0 '+(x+10)+' 22"><path d="'+path+'"/></svg><bdi>SKU-00125</bdi></div></div>';
+ return '<div class="label"><div><svg role="img" aria-label="'+sku+'" viewBox="-4 -4 29 29"><path d="'+[...bits].map((v,i)=>v==='1'?'M'+i%21+' '+Math.floor(i/21)+'h1v1h-1Z':'').join('')+'"/></svg><bdi dir="ltr">'+sku+'</bdi></div><div>گلدان سفالی<br>۳۲۵٬۰۰۰ تومان<svg role="img" aria-label="'+barcode+'" viewBox="0 0 '+(x+10)+' 22"><path d="'+path+'"/></svg><bdi dir="ltr">'+barcode+'</bdi></div></div>';
 }
 function plan(data){
  const [w,h]=papers[val('size')],small=w<130;
@@ -152,7 +153,6 @@ function sheet(i){
  const foot='<footer>گزارشگر   /   '+fa(i+1)+' از '+fa(d.blocks.length)+'</footer>';
  const who=linked?.[2]?'خریدار شرکت نقش آبی، تخفیف ۱۰٪':['خریدار   شرکت سرو','شرکت سرو   اعتبار تا پایان خرداد','شرکت سرو','آزمایشی','بهار '+val('year'),'گلدان سفالی','زمستان و بهار','نیروی نمونه ۰۰۱۲۵','فروش نقدی',''][k];
  el.innerHTML=k===9?label():head+'<p>'+who+'</p>'+bars+table+(i===d.blocks.length-1?'<div class="total">'+d.label+'  '+totals+'</div>'+($('sign').checked&&w>=130?'<p class="sign">تهیه‌کننده                   تأییدکننده</p>':''):'')+foot;
- if(tag!=='نمونه'&&k!==9)el.insertAdjacentHTML('beforeend','<div class="mark">'+tag+'</div>');
  return el;
 }
 function show(){

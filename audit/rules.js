@@ -31,11 +31,14 @@ const rtlRules=(()=>{
   if(files.size>data.scanned||errors!==data.errors||findings.length-errors!==data.warnings)throw Error('json');
   return {version,mode:'cli',scanned:data.scanned,findings};
  }
- function fromDocument(doc){
+ function fromDocument(doc,onMatch){
   const findings=[];
   const root=doc.documentElement;
   const rtl=/^(fa|ar)(-|$)/i.test(root.lang.trim());
-  const add=(rule,element,index,severity='warning')=>findings.push({rule,severity,element,index});
+  const add=(rule,element,index,severity='warning',target=root)=>{
+   findings.push({rule,severity,element,index});
+   onMatch?.(rule,target);
+  };
   if(!root.lang.trim())add('html-missing-lang','html',1);
   if(rtl&&root.dir!=='rtl')add(root.hasAttribute('dir')?'html-direction-review':'html-missing-dir','html',1,root.hasAttribute('dir')?'warning':'error');
   const counts=new Map();
@@ -47,14 +50,14 @@ const rtlRules=(()=>{
    const index=(counts.get(tag)||0)+1;
    counts.set(tag,index);
    if(el.hasAttribute('tabindex'))tabIndex++;
-   if(el.hasAttribute('tabindex')&&el.tabIndex>0)add('positive-tabindex','[tabindex]',tabIndex);
+   if(el.hasAttribute('tabindex')&&el.tabIndex>0)add('positive-tabindex','[tabindex]',tabIndex,'warning',el);
    if(tag==='input'&&['email','url','tel'].includes(el.type)&&!el.dir){
     const parent=el.parentElement?.closest('[dir]');
-    if(parent?parent.dir==='rtl':rtl)add('input-direction-review','input',index);
+    if(parent?parent.dir==='rtl':rtl)add('input-direction-review','input',index,'warning',el);
    }
    if(tag==='table'&&!['none','presentation'].includes(el.getAttribute('role'))){
     const cells=Array.from(el.querySelectorAll('th,td')).filter(c=>c.closest('table')===el);
-    if(cells.length&&!cells.some(c=>c.localName==='th'))add('table-headers','table',index);
+    if(cells.length&&!cells.some(c=>c.localName==='th'))add('table-headers','table',index,'warning',el);
    }
   }
   const walker=doc.createTreeWalker(doc.body,4);
@@ -63,7 +66,7 @@ const rtlRules=(()=>{
    if(walker.currentNode.parentElement.closest('style,script,noscript'))continue;
    if(!walker.currentNode.data.trim())continue;
    textIndex++;
-   if(/[\u202d\u202e]/u.test(walker.currentNode.data))add('bidi-override','text',textIndex);
+   if(/[\u202d\u202e]/u.test(walker.currentNode.data))add('bidi-override','text',textIndex,'warning',walker.currentNode);
   }
   return {version,mode:'html',scanned:1,findings};
  }
