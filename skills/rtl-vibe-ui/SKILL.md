@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: "علی نعناکار"
-  version: "1.3.1"
+  version: "1.3.2"
   repository: "https://github.com/alinanakar-click2all/rtl-vibe-ui"
 ---
 

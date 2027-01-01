@@ -40,9 +40,19 @@ try{
  ok(13,parseDay('۱۴۰۵/۰۲/۱۵')===base);ok(14,parseDay('١۴۰5-۲-15')===base);
  ok(15,parseDay('14050215')===base);ok(16,parseDay('05/2/15')===null&&parseDay('1405/2-15')===null);
  ok(17,parseDay('فردا')===base+1);
+ ok('calendar-04',parseDay('۱۴۰۵۰۲۱۵')===base);
+ navigate(0);
+ for(const zone of ['UTC','Asia/Tehran']){
+  $('zone').value=zone;$('zone').dispatchEvent(new Event('change',{bubbles:true}));
+  const expected=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'short',timeStyle:'short',timeZone:zone}).format(Date.UTC(2026,4,5,19,50));
+  ok('calendar-09',$('localTime').textContent.endsWith(expected));
+ }
  navigate(2);$('from').value='1405/02/18';$('to').value='1405/02/15';$('range').click();ok(18,$('status').textContent.includes('نامعتبر'));
  $('to').value='1405/02/20';$('range').click();ok(19,db().range[1]===base+5);
  ok(20,period(civil(1405,1,1),4).year===1404&&period(base).quarter===1);
+ $('from').value=$('to').value='۱۴۰۵/۰۲/۱۵';$('range').click();
+ ok('calendar-05',db().range.every(day=>day===base)&&$('view').innerText.includes('۱ روز کاری'));
+ ok('calendar-08',period(base,4).quarter===4);
  const h=policyFor();ok(21,weekday(base)===3&&work(h,base)===8);ok(22,work(h,base+2)===4);ok(23,!work(h,base+3));
  h.closed.add(base+4);ok(24,addWork(h,base+2,1)===base+6);ok(25,addWork(h,base+6,-1)===base+2);ok(26,addWork(h,high,1)===null);
  const n=civil(1405,6,31);
@@ -55,25 +65,76 @@ try{
  ok(35,!overlap(e,{start:e.end,end:e.end+5}));ok(36,overlap(e,{start:e.end,end:e.end+5},5));
  ok(37,conflicts([e],{...e,people:[2]}).length===1);ok(38,conflicts([e],{...e,room:0}).length===1);
  const d=make(),options=slots(d.p,d.events,base,[0,1,2],60);
+ ok('calendar-06',!slots(d.p,[],base+3,[0],60).length);
+ ok('calendar-14',options.every(s=>s.end-s.start===60&&s.people.join()==='0,1,2'&&
+  !d.events.some(v=>v.start<s.end&&v.end>s.start&&(v.room===s.room||v.people.some(person=>s.people.includes(person))))));
+ const conflictCase=make();
+ conflictCase.events=[e];
+ ok('calendar-13',!reserve(conflictCase,{...e,room:0})&&!reserve(conflictCase,{...e,people:[2]})&&conflictCase.events.length===1);
  ok(39,options.length&&!options.some(x=>x.start===base*1440+600));ok(40,!slots(d.p,[],base,Array(11).fill(0),30).length);
  ok(41,reserve(d,options[0])&&!reserve(d,options[0]));
+ const booked=d.events.at(-1);
+ ok('calendar-16',booked.room===options[0].room&&booked.start===options[0].start&&booked.end-booked.start===60);
+ const nextSlots=slots(d.p,d.events,base,[0,1,2],60);
+ ok('calendar-15',nextSlots.length>0&&!nextSlots.some(s=>s.start===booked.start&&s.room===booked.room));
  navigate(6);$('shift').click();ok(42,db().events.at(-1).end-db().events.at(-1).start===480);$('shift').click();ok(42,db().shifts.length===1);
+ ok('calendar-17',db().events.at(-1).end===(selected+1)*1440+360);
+ ok('calendar-23',!moveTask(d,d.tasks[2],2)&&d.tasks[2].state===0);
  ok(43,!moveTask(d,d.tasks[2],1));ok(44,moveTask(d,d.tasks[1],2)&&moveTask(d,d.tasks[2],1));d.p.quota=1;
  const t=addTask(d,'نمونه',0,base);ok(45,!moveTask(d,t,1));
  ok(46,critical(d.tasks).cost===11);let cycle=false;try{critical([{id:1,dep:[1]}])}catch{cycle=true}ok(47,cycle);
- navigate(10);$('task').value='پژوهش';$('add').click();ok(48,db().tasks.at(-1).name==='پژوهش');
+ navigate(10);$('task').value='پژوهش';$('owner').selectedIndex=1;
+ $('taskEnd').value=jal(base-1);$('add').click();
+ ok('calendar-20-range',db().tasks.length===5&&document.activeElement===$('taskEnd'));
+ $('taskEnd').value=jal(base+1);$('deadline').value='۱۴۰۴/۱۲/۳۰';$('add').click();
+ ok('calendar-20-invalid',db().tasks.length===5&&document.activeElement===$('deadline'));
+ $('deadline').value=dayText(base+2);$('add').click();ok(48,db().tasks.at(-1).name==='پژوهش');
+ const created=db().tasks.at(-1);
+ ok('calendar-20',created.owner===1&&created.start===base&&created.days===2&&created.deadline===base+2&&
+  document.querySelector('[data-id="6"]').innerText.includes('مهلت نهایی '+dayText(base+2)));
  navigate(12);document.querySelector('[data-op=later][data-i="6"]').click();ok(49,eventsOn(base+1).some(x=>x[0]==='پژوهش'));
+ const gantt=()=>document.querySelector('[data-op=later][data-i="6"]').closest('.gantt').innerText;
+ ok('calendar-22-end',gantt().includes('پایان برنامه '+dayText(base+2))&&!gantt().includes('پس از مهلت'));
+ document.querySelector('[data-op=later][data-i="6"]').click();
+ ok('calendar-22-late',created.deadline===base+2&&gantt().includes('پایان برنامه '+dayText(base+3))&&
+  gantt().includes('مهلت نهایی '+dayText(base+2))&&gantt().includes('پس از مهلت'));
+ document.querySelector('[data-op=earlier][data-i="6"]').click();
  navigate(11);document.querySelector('[data-op=hour][data-i="1"]').click();ok(50,db().tasks[0].actual===1);
- navigate(15);$('plan').click();ok(51,scene===16&&db().meet);
+ ok('calendar-22',created.start===base+1&&created.deadline===base+2&&
+  document.querySelector('[data-id="6"]').innerText.includes('مهلت نهایی '+dayText(base+2))&&!ganttWarning());
+ function ganttWarning(){return document.querySelector('[data-id="6"]').innerText.includes('پس از مهلت')}
+ const taskButton=op=>document.querySelector('[data-op='+op+'][data-i="6"]').click();
+ taskButton('forward');ok('calendar-12-button',db().tasks[5].state===1);taskButton('back');
+ const transfer=new DataTransfer();
+ document.querySelector('[data-id="6"]').dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:transfer}));
+ document.querySelector('[data-lane="1"]').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:transfer}));
+ ok('calendar-12-drop',db().tasks[5].state===1&&document.querySelector('[data-lane="1"] [data-id="6"]'));
+ navigate(15);$('agenda').value='بررسی بودجه';$('plan').click();ok(51,scene===16&&db().meet);
+ ok('calendar-29',$('view').innerText.includes('بررسی بودجه'));
  $('timer').click();ok(52,db().startTime>0);$('timer').click();
+ const stopped=db().elapsed;
+ const now=Date.now;
+ try{
+  Date.now=()=>now()+5000;clock();
+  ok('calendar-31',!db().startTime&&db().elapsed===stopped&&$('clock').innerText===fa(Math.floor(stopped/1000))+' ثانیه');
+ }finally{Date.now=now}
  $('approve').click();ok(53,!db().approved);
  const vote=i=>document.querySelector('[data-op=yes][data-i="'+i+'"]').click();
  vote(2);ok(54,db().votes[2]===0);vote(0);vote(1);ok(55,passed(db()));
+ const attendance=()=>document.querySelector('[data-op=attend][data-i="1"]').click();
+ attendance();$('approve').click();ok('calendar-30',!passed(db())&&!db().approved);
+ attendance();vote(1);
  $('approve').click();ok(56,db().approved&&scene===17);
+ ok('calendar-33',$('print')&&$('paper').innerText.includes('بررسی بودجه'));
+ navigate(15);ok('calendar-34',!$('agenda')&&!$('plan')&&db().agenda==='بررسی بودجه');
  navigate(18);$('convert').click();$('convert').click();ok(57,db().tasks.length===7);
+ const actionId=db().action.id;
  $('remind').click();ok(58,db().notifications.length===1);
+ ok('calendar-36',db().action.id===actionId&&db().tasks.filter(t=>t.id===actionId&&t.name===db().decision).length===1);
+ ok('calendar-37',$('view').innerText.includes('پیگیری مصوبه • '+teams[db().owner]));
  const set=(id,i)=>{$(id).selectedIndex=i;$(id).onchange()};
  set('role',1);ok(59,!$('view').textContent.includes('قرار شخصی')&&$('view').textContent.includes('مشغول'));navigate(17);ok(60,!$('xlsx')&&!$('paper').textContent);
+ ok('calendar-33-limited',!$('print'));
  set('role',0);set('org',1);ok(61,!db().approved);set('branch',1);ok(62,scope()==='1-1'&&!db().action);
  return days;
  },years));

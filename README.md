@@ -1,10 +1,12 @@
 # RTL Vibe UI
 
+[نقشهٔ راه](ROADMAP.md) · [فهرست کارها](docs/backlog.md) · [گزارش اسپرینت اول](docs/sprint-01/README.md)
+
 **اسکیل طراحی، پیاده‌سازی و بازبینی رابط‌های فارسی، عربی و دوزبانه برای ایجنت‌های کدنویسی**
 
 [![Validate Skill](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/workflows/validate-skill.yml/badge.svg?branch=main)](https://github.com/alinanakar-click2all/rtl-vibe-ui/actions/workflows/validate-skill.yml) [![Release](https://img.shields.io/github/v/release/alinanakar-click2all/rtl-vibe-ui)](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) [![License](https://img.shields.io/badge/license-MIT-146454)](LICENSE)
 
-[دریافت نسخهٔ ۱٫۳٫۱](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.1/rtl-vibe-ui-1.3.1.zip) · [نصب](#نصب) · [اجرای سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html) · [همهٔ آزمایشگاه‌ها](https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs) · [English guide](docs/english.md)
+[دریافت نسخهٔ پایدار](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest) · [نصب](#نصب) · [اجرای سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html) · [همهٔ آزمایشگاه‌ها](https://alinanakar-click2all.github.io/rtl-vibe-ui/#labs) · [English guide](docs/english.md)
 
 با یک درخواست شروع کنید. اسکیل ساختار پروژه را بررسی می‌کند و متناسب با کار، از میان ۲۰ راهنمای تخصصی الگوهای مناسب را انتخاب می‌کند. می‌توانید چیدمان، متن چندجهته، فرم‌ها و فرایندهای سازمانی را در چارچوب طراحی فعلی محصول بررسی کنید.
 
@@ -12,7 +14,11 @@
 
 [![کارتابل سه‌ستونهٔ روند در نسخهٔ ۱٫۳٫۱](docs/verification-1.3.1/office-after-1366.png)](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/office-lab.html)
 
-## تازه‌های نسخهٔ ۱٫۳٫۱
+## تغییرات ۱٫۳٫۲
+
+[یادداشت نسخه و روش بررسی بسته](docs/release-1.3.2.md) را بخوانید. در این نسخه مهلت تقویم هنگام جابه‌جایی برنامه ثابت می‌ماند، مدارک پرسنلی از انتخاب مشتری جدا شده‌اند و وضعیت پیش‌نویس در سربرگ چاپ قرار دارد. برای نصب عمومی فقط از نسخه‌های منتشرشده استفاده کنید.
+
+## آزمایشگاه‌های سازمانی
 
 **[گردش خرید سازمان](https://alinanakar-click2all.github.io/rtl-vibe-ui/examples/organization.html)** را باز کنید. از داخل آن پیام، گاهیار، بایگان و دیدبان را در برگه‌های جدا باز نگه دارید. با نقش پیش‌فرض گام‌ها را جلو ببرید تا اصلاح مبلغ، رأی موازی، ثبت نامه و نتیجهٔ خرید را ببینید.
 
@@ -70,7 +76,7 @@
 
 ## نصب
 
-برای نصب نسخهٔ مشخص، [بستهٔ اسکیل 1.3.1](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/download/v1.3.1/rtl-vibe-ui-1.3.1.zip) را استخراج کنید. پوشهٔ `rtl-vibe-ui` را همراه تمام محتویات در مسیر اسکیل‌های میزبان قرار دهید. در Codex مسیر پیش‌فرض `~/.codex/skills/rtl-vibe-ui/SKILL.md` است. پیش از ارتقا از نسخهٔ قبلی و تغییرات محلی خود نسخهٔ پشتیبان بگیرید. پس از نصب، Codex را دوباره راه‌اندازی کنید.
+در [صفحهٔ انتشار](https://github.com/alinanakar-click2all/rtl-vibe-ui/releases/latest)، بستهٔ اسکیل و فایل `SHA256SUMS.txt` را از همان نسخه دریافت کنید. برای ۱٫۳٫۲ نام بسته `rtl-vibe-ui-1.3.2.zip` است. پس از تطبیق SHA-256، بسته را استخراج کنید. پوشهٔ `rtl-vibe-ui` را همراه تمام محتویات در مسیر اسکیل‌های میزبان قرار دهید. در Codex مسیر پیش‌فرض `~/.codex/skills/rtl-vibe-ui/SKILL.md` است. پیش از ارتقا از نسخهٔ قبلی و تغییرات محلی خود نسخهٔ پشتیبان بگیرید. پس از نصب، Codex را دوباره راه‌اندازی کنید.
 
 ```bash
 # با GitHub CLI (≥ 2.90.0)

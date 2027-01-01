@@ -99,7 +99,6 @@ try{
     }
     await page.close();
   }
-  writeFileSync(file(phase+'.json'),JSON.stringify(report,null,2)+'\n');
   console.table(report.samples);
   for(const s of report.samples){
     if(s.hintContrast<4.5) console.warn('Inspect search placeholder',s.width,s.theme);
@@ -107,14 +106,18 @@ try{
   }
   if(phase==='after'&&existsSync(file('before.json'))){
     const baseline=JSON.parse(readFileSync(file('before.json')));
+    assert.equal(report.samples.length,baseline.samples.length);
     assert.equal(report.browser,baseline.browser,'Recapture both states with the same browser');
     for(const [i,s] of report.samples.entries()){
       const old=baseline.samples[i];
       for(const key of ['width','height','theme'])assert.equal(s[key],old[key]);
-      if(old.firstViewAction&&!s.firstViewAction||s.rowsVisible<old.rowsVisible)
+      s.lostAction=Boolean(old.firstViewAction&&!s.firstViewAction);
+      s.lostRows=Math.max(0,old.rowsVisible-s.rowsVisible);
+      if(s.lostAction||s.lostRows)
         console.warn('Review lost first-screen content',s.width,s.theme);
     }
   }
+  writeFileSync(file(phase+'.json'),JSON.stringify(report,null,2)+'\n');
   for(const s of report.samples){
     assert.ok(s.font);assert.equal(s.overflow,0);assert.deepEqual(s.clipped,[]);
     if(phase!=='before')assert.ok(s.hintContrast>=4.5);

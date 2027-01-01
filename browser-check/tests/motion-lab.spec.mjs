@@ -13,6 +13,9 @@ test('motion lab preserves the outcome with system or local reduced motion',asyn
   await page.locator('#level').selectOption('4');
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('#mode')).toContainText('دستگاه');
+  await page.selectOption('#curve','linear');
+  await page.selectOption('#level','3');
+  await page.click('#play');
   expect(await count(page)).toBe(0);
   await scene(page,'chart');
   await page.locator('#period').click();
@@ -37,6 +40,14 @@ test('motion lab switches logical travel, keeps totals final and supports histor
       return new DOMMatrix(getComputedStyle(el).transform).m41;
     });
     expect(Math.sign(x)).toBe(rtl?-1:1);
+    await expect(page.locator('#total')).toContainText('۴۱۸');
+    const bars=()=>page.locator('#chart .bar').evaluateAll(nodes=>nodes.map(n=>[
+      n.querySelector('b').textContent,n.querySelector('i').style.height
+    ]));
+    const initial=await bars();
+    expect(initial).toEqual([38,54,42,68,57,73,86].map(n=>[n.toLocaleString('fa-IR'),n+'%']));
+    await page.evaluate(()=>document.getAnimations().forEach(a=>a.finish()));
+    expect(await bars()).toEqual(initial);
     await expect(page.locator('#total')).toContainText('۴۱۸');
     await page.goBack();
     await expect(page.locator('#hero')).toBeVisible();
@@ -74,9 +85,16 @@ test('motion lab suppresses pointer and scroll effects on reduction',async({page
   await page.setViewportSize({width:1100,height:660});
   await page.locator('#art').hover({position:{x:60,y:90}});
   await expect(page.locator('#art')).not.toHaveCSS('transform','none');
+  const light=page.locator('#art .light');
+  await expect(light).toHaveCSS('opacity','1');
+  await page.mouse.move(0,0);
+  await expect(light).toHaveCSS('opacity','0');
+  await expect(page.locator('#art')).toHaveCSS('transform','none');
   await page.evaluate(()=>scrollTo(0,120));
   await expect(page.locator('#ridges')).not.toHaveCSS('transform','none');
   await page.locator('#reduce').check();
+  await page.locator('#art').hover({position:{x:60,y:90}});
+  await expect(light).toHaveCSS('opacity','0');
   for(const id of ['art','ridges'])await expect(page.locator('#'+id)).toHaveCSS('transform','none');
   await page.locator('#phone').click();
   expect((await page.locator('#stage').boundingBox()).width).toBe(390);
@@ -92,6 +110,21 @@ test('motion lab reflows all scenes and interrupts playback without hiding conte
       await page.locator('#play').click();
       await page.locator('#level').selectOption('0');
       expect(await count(page)).toBe(0);
+      const heading=card.locator('h2');
+      await expect(heading).toBeVisible();
+      // Glyphs can extend beyond the line box. Check the text against actual clipping ancestors.
+      expect(await heading.evaluate(h=>{
+        const range=document.createRange();range.selectNodeContents(h);
+        const text=range.getBoundingClientRect();
+        if(!/\p{Script=Arabic}/u.test(h.innerText)||!text.height||text.left< -1||text.right>innerWidth+1)return false;
+        for(let el=h;el;el=el.parentElement){
+          const style=getComputedStyle(el),box=el.getBoundingClientRect();
+          if(style.opacity==='0'||style.visibility==='hidden')return false;
+          if(style.overflowY!=='visible'&&(text.top<box.top-1||text.bottom>box.bottom+1))return false;
+          if(style.overflowX!=='visible'&&(text.left<box.left-1||text.right>box.right+1))return false;
+        }
+        return true;
+      })).toBe(true);
       expect(await card.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
       await page.locator('#level').selectOption('4');

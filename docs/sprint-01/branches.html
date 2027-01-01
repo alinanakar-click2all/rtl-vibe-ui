@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقایسهٔ فروش شعبه‌ها | اسپرینت اول</title>
+<link rel="stylesheet" href="../../skills/rtl-vibe-ui/assets/fonts/vazirmatn.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ed;color:#173338;font:16px/1.85 Vazirmatn,sans-serif}
+main{width:min(980px,94%);margin:32px auto}
+header{background:#123d40;color:white;padding:22px 5%;border-radius:16px}
+header small{color:#b7e5d6}h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,32px)}
+h2{font-size:19px;margin:22px 0 6px}
+section{padding:10px 0;border-bottom:1px solid #becdc8}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input{width:21px;height:21px;accent-color:#146958}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(196px,100%),1fr));gap:12px}
+figure{margin:0;padding:10px;border:1px solid transparent;text-align:center}
+.framed figure{background:white;border-color:#aec6bf;border-radius:12px}
+svg{display:block;width:100%;max-width:320px;margin:auto}
+text{font:14px Vazirmatn,sans-serif;fill:#173338}
+circle+text{paint-order:stroke;stroke:#f4f4ed;stroke-width:4px;stroke-linejoin:round}
+.framed circle+text{stroke:white}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:8px;border-block-end:1px solid #c8d2cf}
+thead{background:#e2ebe6}
+.bar{display:grid;grid-template-columns:4em 1fr 3em;gap:10px;align-items:center}
+.bar div{direction:ltr;background:#d4dfd9}
+.bar i{display:block;height:16px;background:#126754}
+footer{padding:22px 0;color:#154f45}
+@media(max-width:520px){body{font-size:14px}th,td{padding:6px 2px}main{margin:12px auto}}
+</style>
+<main>
+<header><small>شواهد طراحی • دادهٔ ساختگی • بهار ۱۴۰۵</small>
+<h1>کدام شعبه در بهار بیشترین فروش را داشت؟</h1>
+<p>مبالغ به میلیون تومان است. برای هر سه طرح، فروش سه ماه کامل را مقایسه کنید.</p></header>
+<section>
+<h2>۱. روند هر شعبه در سه ماه</h2>
+<p>محور عمودی از صفر تا ۶۰، با فاصلهٔ ۳۰ میلیون تومان. زمان از راست به چپ پیش می‌رود.</p>
+<label><input type="checkbox" id="frame" checked>نمایش قاب دور هر شعبه</label>
+<div id="panels" class="framed"></div>
+<p>با برداشتن قاب، خطوط و اعداد جابه‌جا نمی‌شوند. قاب، عنوان و ماه‌ها را به همان شعبه پیوند می‌دهد و در نمایش چندردیفی مفید است.</p>
+</section>
+<section>
+<h2>۲. جدول مقایسهٔ مبالغ</h2>
+<table><thead><tr><th>شعبه</th><th>فروردین</th><th>اردیبهشت</th><th>خرداد</th><th>جمع</th></tr></thead><tbody id="grid"></tbody></table>
+</section>
+<section>
+<h2>۳. رتبه‌بندی فروش بهار</h2>
+<p>هر نوار از صفر تا سقف مشترک ۱۸۰ میلیون تومان رسم می‌شود.</p>
+<div id="ranking"></div>
+</section>
+<footer><strong>انتخاب برای این تصمیم، طرح سوم است.</strong> تهران با ۱۴۰ میلیون تومان، ۵ میلیون از شیراز جلوتر است. با وجود فروش بیشتر شیراز در خرداد، مجموع فصل کمتر است. برای تشخیص ماه تغییر از طرح اول و برای کنترل جمع از جدول استفاده کنید.</footer>
+</main>
+<script>
+const data=[['تهران',40,45,55],['شیراز',35,40,60],['تبریز',20,30,40],['یزد',30,25,20]]
+const fa=n=>n.toLocaleString('fa-IR')
+const byId=id=>document.getElementById(id)
+const months=['فرو','ارد','خرد']
+const total=row=>row.slice(1).reduce((a,b)=>a+b,0)
+const x=i=>174-67*i,y=n=>124-1.6*n
+byId('panels').innerHTML=data.map(([name,...nums])=>
+ '<figure><figcaption>'+name+'</figcaption><svg viewBox="0 0 210 157" role="img" aria-label="'+name+'، فروش به ترتیب ماه‌ها '+nums.map(fa).join('، ')+' میلیون تومان">'+
+ [0,30,60].map(n=>'<path stroke="#b3c9c4" d="M25 '+y(n)+'H196"/><text x="12" y="'+(y(n)+5)+'" text-anchor="middle">'+fa(n)+'</text>').join('')+
+ '<polyline stroke="#126754" stroke-width="3" fill="none" points="'+nums.map((n,i)=>x(i)+','+y(n)).join(' ')+'"/>'+
+ nums.map((n,i)=>'<circle cx="'+x(i)+'" cy="'+y(n)+'" r="4" fill="#126754"/><text x="'+x(i)+'" y="'+(y(n)-9)+'" text-anchor="middle">'+fa(n)+'</text><text x="'+x(i)+'" y="146" text-anchor="middle">'+months[i]+'</text>').join('')+'</svg></figure>').join('')
+byId('grid').innerHTML=data.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+[...r.slice(1),total(r)].map(n=>'<td>'+fa(n)+'</td>').join('')+'</tr>').join('')
+byId('ranking').innerHTML=[...data].sort((a,b)=>total(b)-total(a)).map(r=>'<div class="bar"><span>'+r[0]+'</span><div><i style="width:'+total(r)/180*100+'%"></i></div><b>'+fa(total(r))+'</b></div>').join('')
+byId('frame').onchange=e=>byId('panels').classList.toggle('framed',e.target.checked)
+</script>
+</html>

@@ -2,8 +2,9 @@ name: Validate Skill
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/1.3.2']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -47,14 +48,8 @@ jobs:
           grep -Fq "## [$VERSION]" CHANGELOG.md
           echo "Version $VERSION found in CHANGELOG."
 
-      - name: Check packaged skill contract
-        run: node --test tests/skill-contract.test.mjs tests/release-labs.test.mjs tests/capability-ledger.test.mjs
-
-      - name: Run RTL audit tests
-        run: node --test tests/audit-rtl.test.mjs
-
-      - name: Run fictional operational UI fixture tests
-        run: node --test tests/operational-ui.test.mjs tests/recovery-ui.test.mjs
+      - name: Run all repository Node tests
+        run: node --test tests/*.test.mjs
 
       - name: Run RTL audit
         run: node scripts/audit-rtl.mjs skills/rtl-vibe-ui/assets --check
@@ -69,12 +64,47 @@ jobs:
           node-version: "24"
       - run: npm ci && npx playwright install --with-deps chromium
         working-directory: browser-check
-      - name: Exercise all six enterprise labs in the disposable checkout
+      - name: Exercise identity, communication, archive and calendar
         run: |
           set -e
-          for lab in identity communication archive calendar office report; do
+          for lab in identity communication archive calendar; do
             node "browser-check/review-$lab.mjs"
           done
+
+  export-files:
+    name: Generate and verify report and office files
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          # Exclude committed exports so missing downloads cannot pass as fresh files.
+          sparse-checkout: |
+            skills
+            browser-check
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: python -m pip install -r browser-check/requirements-exports.txt
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: browser-check
+      - name: Generate reports and exercise export scenarios
+        run: |
+          test ! -e docs/report-review
+          node browser-check/review-report.mjs
+          node browser-check/report-cases.mjs
+      - name: Reconcile PDF, XLSX and literal cell values
+        run: python browser-check/report-files.py
+      - name: Exercise office workflow and generate downloads
+        run: |
+          test ! -e docs/office-review
+          node browser-check/review-office.mjs
+      - name: Verify PDF, DOCX, XLSX and process JSON
+        run: python browser-check/office-files.py
 
   packaged-workflows:
     name: Extracted ZIP and enterprise regressions
@@ -101,6 +131,20 @@ jobs:
       - run: node browser-check/enterprise-journey.mjs
       - run: node browser-check/report-volume.mjs
       - run: python browser-check/report-volume.py
+      - name: Verify the tested ZIP and retain its exact bytes
+        working-directory: browser-check/artifacts/release
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          if [[ "$GITHUB_REF" == "refs/heads/release/1.3.2" ]]; then
+            sha256sum --check "$GITHUB_WORKSPACE/docs/sprint-01/1.3.2.sha256"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-skill-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            browser-check/artifacts/release/rtl-vibe-ui-*.zip
+            browser-check/artifacts/release/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -124,9 +168,6 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: browser-check/package-lock.json
-
-      - name: Test legacy preview and official demo promotion
-        run: node --test tests/demo-preview-build.test.mjs tests/promote-demo.test.mjs tests/build-visual-preview.test.mjs tests/promote-visual.test.mjs tests/build-mobile-table-trial.test.mjs tests/promote-mobile-table.test.mjs
 
       - name: Verify official demo structure and linked assets
         run: node scripts/promote-demo.mjs --check

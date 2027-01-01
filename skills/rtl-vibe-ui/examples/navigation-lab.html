@@ -335,7 +335,8 @@ function palette(){
 }
 let trigger;
 function popup(kind,g){
- trigger=document.activeElement;
+ // WebKit can leave focus on the body when a button is clicked.
+ trigger=kind==='context'?$('actions'):document.activeElement;
  const d=$('pop');
  d.className=kind;
  $('query').hidden=kind!=='search';

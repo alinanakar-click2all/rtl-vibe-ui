@@ -18,6 +18,7 @@ let scene=1,selected=base,epoch=0,mode=4;
 const stores=new Map();
 function make(){
  const tasks=['بررسی پیشنهادها','ارزیابی تأمین‌کننده','تهیهٔ قرارداد','بازبینی حقوقی','ثبت سفارش'].map((name,i)=>({name,id:i+1,owner:i%3,start:base-4+i*2,days:i===2?3:2,hours:6+i*3,actual:0,dep:i?[i]:[],state:[2,1,0,0,0][i],priority:i%4}));
+ for(const task of tasks)task.deadline=plannedEnd(task);
  const events=[[-12,'آغاز پروژه',9,0],[-9,'نشست فروش',10,1],[-5,'تحویل نمونه',11,0],[-2,'آموزش',12,1],[0,'جلسهٔ مالی',10,1],[0,'قرار شخصی',13,0],[1,'بررسی موجودی',11,0],[4,'تحویل سفارش',9,1],[8,'شورای اداری',9,1],[12,'مرور بودجه',9,0]].map(([delta,title,h,room],i)=>({title,room,people:[i%3],start:(base+delta)*1440+h*60,end:(base+delta)*1440+h*60+60,private:i===5}));
  return {p:policyFor(),tasks,events,shifts:[],imports:new Set(),duration:60,people:[0,1,2],type:3,agenda:'انتخاب تأمین‌کننده',decision:'مقایسهٔ پیشنهادها و ثبت سفارش',owner:1,attendance:[true,true,false],votes:[0,0,0],due:base+4,step:0,log:[],startTime:0,elapsed:0,notifications:[],range:[base,base+7],layer:0,repeat:0};
 }
@@ -58,9 +59,16 @@ function reserve(d,x){
  if(!x||!x.people.length||x.start>=x.end||conflicts(d.events,x,d.p.buffer).length||d.p.capacity[x.room]<x.people.length)return false;
  d.events.push({...x,people:[...x.people],title:'رزرو '+d.p.rooms[x.room]});return true;
 }
+// Inclusive civil dates. Moving the plan never renegotiates the deadline.
+const plannedEnd=t=>t.start+t.days-1;
+function taskDates(t){
+ const end=plannedEnd(t);
+ return 'شروع '+dayText(t.start)+' • پایان برنامه '+dayText(end)+' • مهلت نهایی '+dayText(t.deadline)+
+  (end>t.deadline?' • پایان برنامه پس از مهلت است':'');
+}
 function taskView(){
  const d=db(),a=d.tasks;
- const card=t=>'<article draggable="true" data-id="'+t.id+'"><small>'+teams[t.owner]+' • '+dayText(t.start)+'</small><h3>'+esc(t.name)+'</h3>'+states[t.state]+row(act('back',t.id,'قبلی'),act('forward',t.id,'بعدی'),act('hour',t.id,'یک ساعت +'))+'<small>صرف شده '+fa(t.actual)+' از '+fa(t.hours)+' ساعت</small></article>';
+ const card=t=>'<article draggable="true" data-id="'+t.id+'"><small>'+teams[t.owner]+' • '+taskDates(t)+'</small><h3>'+esc(t.name)+'</h3>'+states[t.state]+row(act('back',t.id,'قبلی'),act('forward',t.id,'بعدی'),act('hour',t.id,'یک ساعت +'))+'<small>صرف شده '+fa(t.actual)+' از '+fa(t.hours)+' ساعت</small></article>';
  let h=row(...[10,11,12,13,14].map(go));
  if(scene===11||scene===14){
   const lanes=scene===11?states:['فوری و مهم','مهم','فوری','سایر'];
@@ -68,10 +76,12 @@ function taskView(){
  }
  if(scene===12){
   const cp=critical(a),first=Math.min(...a.map(t=>t.start)),width=Math.max(...a.map(t=>t.start+t.days))-first;
-  return h+box('طول زنجیرهٔ وابستگی '+fa(cp.cost)+' روز • بدون احتساب تعطیلات'+a.map(t=>'<div class="gantt"><b>'+esc(t.name)+'</b><small>'+dayText(t.start)+' • '+fa(t.days)+' روز • پیش‌نیاز '+fa(t.dep.join('،')||'—')+'</small><div class="track"><div class="bar '+(cp.path.includes(t.id)?'critical':'')+'" style="margin-inline-start:'+100*(t.start-first)/width+'%;width:'+100*t.days/width+'%"></div></div>'+row(act('earlier',t.id,'یک روز قبل'),act('later',t.id,'یک روز بعد'))+'</div>').join(''));
+  return h+box('طول زنجیرهٔ وابستگی '+fa(cp.cost)+' روز • بدون احتساب تعطیلات'+a.map(t=>'<div class="gantt"><b>'+esc(t.name)+'</b><small>'+taskDates(t)+' • '+fa(t.days)+' روز • پیش‌نیاز '+fa(t.dep.join('،')||'—')+'</small><div class="track"><div class="bar '+(cp.path.includes(t.id)?'critical':'')+'" style="margin-inline-start:'+100*(t.start-first)/width+'%;width:'+100*t.days/width+'%"></div></div>'+row(act('earlier',t.id,'یک روز قبل'),act('later',t.id,'یک روز بعد'))+'</div>').join(''));
  }
  if(scene===13)return h+'<div class="grid">'+teams.map((s,i)=>{const n=a.filter(x=>x.owner===i&&x.state!==2).reduce((v,x)=>v+x.hours,0);return box('<h2>'+s+'</h2>'+fa(n)+' از '+fa(d.p.weekly)+' ساعت<progress max="'+d.p.weekly+'" value="'+n+'" aria-label="'+s+'"></progress>'+(n>d.p.weekly?'اضافه‌بار':'ظرفیت باقی‌مانده '+fa(d.p.weekly-n)))}).join('')+'</div>';
- return h+row(field('task','عنوان'),pick('owner','مسئول',teams),pick('parent','پیش‌نیاز',['مستقل',...a.map(t=>esc(t.name))]),button('add','افزودن','key'))+'<div class="grid">'+a.map(card).join('')+'</div>';
+ return h+row(field('task','عنوان'),pick('owner','مسئول',teams),pick('parent','پیش‌نیاز',['مستقل',...a.map(t=>esc(t.name))]))+
+  row(field('taskStart','شروع برنامه',jal(selected)),field('taskEnd','پایان برنامه',jal(selected)),field('deadline','مهلت نهایی',jal(selected)),button('add','افزودن','key'))+
+  '<div class="grid">'+a.map(card).join('')+'</div>';
 }
 function moveTask(d,t,state){
  if(!t||state<0||state>2)return false;
@@ -80,8 +90,8 @@ function moveTask(d,t,state){
  if(state!==2&&d.tasks.some(x=>x.dep.includes(t.id)&&x.state>0))return false;
  t.state=state;return true;
 }
-function addTask(d,name,owner,start,dep=[]){
- const t={id:d.tasks.length+1,name,owner,start,dep,days:1,hours:4,actual:0,state:0,priority:0};d.tasks.push(t);return t;
+function addTask(d,name,owner,start,dep=[],end=start,deadline=end){
+ const t={id:d.tasks.length+1,name,owner,start,dep,days:end-start+1,deadline,hours:4,actual:0,state:0,priority:0};d.tasks.push(t);return t;
 }
 const stages='ورود دبیر|انتخاب شرکت و شعبه|مرور تقویم|تعریف کمیتهٔ خرید|انتخاب اعضا|جست‌وجوی زمان آزاد|ثبت تداخل ساعت ۱۰|پیشنهاد جایگزین|رزرو اتاق|تنظیم دستور|پیوند پیش‌فاکتور نمونه|دعوت محلی|پاسخ اعضا|یادآوری|ثبت حضور|شروع زمان‌سنج|بررسی پیشنهادها|ثبت رأی|تعیین مسئول و مهلت|تهیهٔ صورت‌جلسه|تأیید|ساخت وظیفه|همگام‌سازی نماها|تکمیل و تأیید نتیجه|بایگانی و گزارش'.split('|');
 function passed(d){return d.votes.filter((v,i)=>v===1&&d.attendance[i]).length>=d.p.required}
@@ -162,7 +172,7 @@ function draw(){
  case 4:{
   const [year]=parts(selected),count=[1,3,7,5,0,0,0,30,7,7,7,7,7,0,0][mode];
   const choices=['روز','سه روز','هفته','هفتهٔ کاری','ماه','فصل','سال','دستور کار','خط زمان','زمان منابع','ماتریس افراد','شیفت','آزاد','تراکم','کوچک'];
-  h=row(pick('mode','نمای تقویم',choices,mode),button('today','روز مبنا'),go(1));
+  h=row(pick('mode','نمای تقویم',choices,mode),mode===4||mode===14?'':button('today','روز مبنا'),go(1));
   if(mode===4||mode===14){h+='<div class="'+(mode===14?'mini':'')+'">'+month()+'</div>';break}
   if(!count){
    const initial=mode===5?Math.floor((parts(selected)[1]-1)/3)*3:0;
@@ -184,7 +194,7 @@ function draw(){
    if(mode===9||mode===10)body=(mode===9?p.rooms:teams).map((s,k)=>'<p>'+s+' • '+(ev.filter(e=>mode===9?e.room===k:e.people.includes(k)).map(item).join('، ')||'آزاد')+'</p>').join('');
    if(mode===11)body=ev.filter(e=>e.title.startsWith('شیفت')).map(item).join('، ');
    if(mode===12)body=fa(slots(p,d.events,n,d.people,d.duration).length)+' گزینهٔ رزرو';
-   return box('<h3>'+dateLine(n)+'</h3>'+(body||'—'));
+   return box((n===selected?'<h3 aria-current="date">روز انتخابی • ':'<h3>')+dateLine(n)+'</h3>'+(body||'—'));
   }).join('');break;
  }
  case 2:{const [s,e]=d.range;let n=0,hours=0;for(let i=s;i<=e;i++){if(work(p,i))n++;hours+=work(p,i)}
@@ -281,7 +291,7 @@ document.onclick=async({target})=>{
  if(op==='forward'||op==='back')if(!moveTask(d,task,task.state+(op==='forward'?1:-1)))return say('محدوده، پیش‌نیاز یا ظرفیت ستون را بررسی کنید.');
  if(op==='hour')task.actual++;
  if(op==='later'||op==='earlier'){
-  const n=task.start+(op==='later'?1:-1);if(n<low||n>high)return say('خارج از بازه');task.start=n;
+  const n=task.start+(op==='later'?1:-1);if(n<low||n+task.days-1>high)return say('خارج از بازه');task.start=n;
  }
  if(op==='attend'){d.attendance[k]=!d.attendance[k];d.votes[k]=0}
  if(op==='yes'||op==='no'){if(!d.attendance[k])return say('عضو غایب است');d.votes[k]=op==='yes'?1:2}
@@ -293,7 +303,15 @@ document.onclick=async({target})=>{
   const start=selected*1440+a,end=selected*1440+z+(z<a?1440:0),x={start,end,people:[k],title:'شیفت '+teams[k]};
   if(conflicts(d.events,x).length)return say('شیفت متداخل است');
   d.events.push(x);d.shifts.push(x.title+' • '+dayText(selected)+' • '+fa((end-start)/60)+' ساعت');break}
- case 'add':{const v=$('task').value.trim(),parent=$('parent').selectedIndex;if(!v)return say('عنوان لازم است');addTask(d,v,$('owner').selectedIndex,selected,parent?[parent]:[]);break}
+ case 'add':{
+  const invalid=(id,msg)=>{$(id).focus();say(msg)};
+  const v=$('task').value.trim(),parent=$('parent').selectedIndex;
+  if(!v)return invalid('task','عنوان لازم است');
+  const start=parseDay($('taskStart').value),end=parseDay($('taskEnd').value),deadline=parseDay($('deadline').value);
+  if(start==null)return invalid('taskStart','تاریخ شروع معتبر وارد کنید');
+  if(end==null||end<start)return invalid('taskEnd','پایان برنامه باید در روز شروع یا پس از آن باشد');
+  if(deadline==null)return invalid('deadline','مهلت نهایی معتبر وارد کنید');
+  addTask(d,v,$('owner').selectedIndex,start,parent?[parent]:[],end,deadline);break}
  case 'plan':{
   const due=parseDay($('due').value),x=slots(d.p,d.events,selected,d.people,d.duration)[0];
   if(!due||due<(d.meet?Math.floor(d.meet.start/1440):selected)||!$('decision').value.trim()||!$('agenda').value.trim())return say('عنوان و مهلت را بررسی کنید');
